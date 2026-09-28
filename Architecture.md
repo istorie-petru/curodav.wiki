@@ -1,8 +1,8 @@
 # Architecture
 
-This is the rulebook: how the data model works, how a feature gets built, and the design-system contract every screen follows. Read it before touching code in `webapp/`, the app's sole client. If something here conflicts with what you remember from an older version of the app, this document wins — this app has been rebuilt more than once, and this describes what exists today.
+This is the rulebook: how the data model works, how a feature gets built, and the design-system contract every screen follows. Read it before touching code in `webapp/`, the app's sole client. To find the files for a specific feature, see the [Feature Map](Feature-Map). If something here conflicts with what you remember from an older version of the app, this document wins — this app has been rebuilt more than once, and this describes what exists today.
 
-The guiding rule, stated once so it can be referenced everywhere else: **tasks, events, and contacts are the primary objects. A label is a name they point at, not an entity with its own lifecycle.** Everything else — Spaces, Projects, Published Lists — is a *behavior* over that pool, never a new kind of object. And: prefer deleting code over extending it; never grow a compatibility layer alongside a new one.
+The guiding rule, stated once so it can be referenced everywhere else: **tasks, events, and contacts are the primary objects. A label is a name they point at, not an entity with its own lifecycle.** Everything else, including Groups, Projects and Published Lists, is a *behavior* over that pool, never a new kind of object. And: prefer deleting code over extending it; never grow a compatibility layer alongside a new one.
 
 ## 1. The data model
 
@@ -30,7 +30,7 @@ Anything that isn't a synced object or a label is a plain local table, tied into
 
 ### 1.5 What's deliberately not here
 
-A few capabilities that an earlier, now-deleted desktop client had were consciously not carried forward: file attachments, and a general links/backlinks graph beyond curated task↔event relations. There's no global search/command-palette in the old sense either (a scoped in-app search exists — see the Tasks feature page). These are documented decisions, not gaps waiting to be filled by accident.
+A few capabilities that an earlier, now-deleted desktop client had were consciously not carried forward: file attachments, and a general links/backlinks graph beyond curated task↔event relations. The in-app search (`Ctrl/Cmd-K`, `routers/search.py` + `static/command_palette.js`) searches the pool; it isn't a general command system. These are documented decisions, not gaps waiting to be filled by accident.
 
 ## 2. How a feature gets built
 
@@ -62,7 +62,7 @@ Every modal in the app follows one shape: a plain title, a body that's either a 
 
 ## 4. Navigation and the app shell
 
-Home, Calendar, Tasks, Schedule, Contacts, and Settings are the app's top-level destinations. Settings is a hub that links out to management pages (Labels, Published Lists, Habits, and so on) rather than duplicating their forms. A generated label page is reached from wherever it's linked, not from the tab bar itself.
+Home, Calendar, Planner (the Week view), Tasks, Habits, Contacts, Search, and Settings are the app's top-level destinations (`templates/base.html`). Settings is a hub that links out to management pages (Labels, Published Lists, and so on) rather than duplicating their forms. A generated label page is reached from wherever it's linked, not from the tab bar itself.
 
 **Rule:** a new screen hangs off an existing tab, or off Settings' hub — it doesn't get a new top-level destination.
 
@@ -75,7 +75,7 @@ Most actions in the app (creating a task, checking off a habit, dragging a calen
 Every feature gets a test file. Tests seed data, call the router function directly (no real browser involved), and assert on the observable result and what actually landed in the database — testing the outcome, not the internal plumbing. The whole suite has to be green before a change counts as done:
 
 ```bash
-cd webapp && PYTHONPATH=src .venv/bin/python -m pytest -q
+cd webapp && PYTHONPATH=src uv run python -m pytest -q
 ```
 
 Deleting a feature deletes or rewrites the tests that exercised it in the same change — there's no such thing as an orphaned test file left behind on purpose.

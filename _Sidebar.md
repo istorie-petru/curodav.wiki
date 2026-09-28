@@ -1,0 +1,15 @@
+**[Home](Home)**
+
+**Running it**
+- [Getting Started](Getting-Started)
+- [Deploying with curodav-ctl](Deploying-with-curodav-ctl)
+- [Deploying with Docker](Deploying-with-Docker)
+- [Configuration](Configuration)
+- [Maintenance & Troubleshooting](Maintenance-and-Troubleshooting)
+- [Flairs](Flairs)
+
+**Changing the code**
+- [Architecture](Architecture)
+- [Feature Map](Feature-Map)
+- [Code Style & Structure](Code-Style-and-Structure)
+- [UI Design Guide](UI-Design-Guide)

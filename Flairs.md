@@ -1,39 +1,32 @@
-# Flairs — default cover photos
+# Flairs: default cover photos
 
-"Flairs" are automatic default cover photos: create a label, group, project, event, task, or habit named something like "Yoga" or "Weekly board game night", and it gets a matching photo as its banner automatically, before you ever upload one of your own. Google Calendar has the same feature under the same internal name — Curodav's version works the same way, matched against your own photos.
+A flair is a default banner photo chosen by keyword. If a label, group, project, event, task or habit is named something like "Yoga" or "Weekly board game night", it gets the matching photo as its cover until you upload one of your own.
 
-## Why no photos ship with the app
+**No photos ship with the app.** The keyword list was built against Google Calendar's flair images, which are copyrighted, so only the keyword data is included. You supply the images. Flairs are entirely optional: with an empty folder the feature does nothing.
 
-The keyword list this feature is built on was originally matched against Google's own production flair images, and those images are Google's copyrighted material. Curodav has no license to redistribute them, so **no photo files ship with the app at all** — only the keyword data (which name matches which flair id). The actual photo for each id is something you supply yourself. A fresh install has zero flairs configured until you add some, exactly like a fresh install has no uploaded banners either. Entirely optional.
+## Setting it up
 
-## Adding your own photos
+Photos go in the `CC_FLAIRS_DIR` folder (see [Configuration](Configuration#variables)). It sits outside the installed app, so updates never touch it.
 
-Flairs are read from a folder outside the installed app itself, so updating the app never touches your photos. The folder is controlled by the `CC_FLAIRS_DIR` setting (default: a `flairs` folder next to your database).
+| Install | Folder | How to add photos |
+|---|---|---|
+| curodav-ctl | `/srv/curodav/shared/data/flairs/` | New installs create it. For older installs, run `sudo curodav-ctl flairs`, which creates the folder, adds `CC_FLAIRS_DIR` to `.env` and prints the path. Copy files in, then run `sudo chown curodav: /srv/curodav/shared/data/flairs/*` |
+| Docker | `/data/flairs/` in the `app_data` volume | `docker compose exec app mkdir -p /data/flairs`, then `docker compose cp yoga.jpg app:/data/flairs/` |
+| Local run | `~/.command_center_web/flairs/` | Create the folder and copy the files in |
 
-**If you deployed with `curodav-ctl`:** run `sudo curodav-ctl flairs` — it creates the folder with the right permissions, wires up the setting if it isn't already there, and prints the path back to you. A brand-new install already does this automatically; the standalone command is for upgrading an existing deployment in place. Safe to run any time.
+Rules for the files:
 
-**Any other install:** create the folder yourself and drop image files into it, named after the flair id you want to supply:
+- Name each file after a flair **id** from the table below, for example `yoga.jpg` or `game-night.webp`. The name before the extension has to match exactly.
+- The formats are `.jpg`, `.jpeg`, `.png` and `.webp`. A wide image of about 3:1 (e.g. 1200×400) fits best.
+- You only need to add the ones you want. A missing id isn't an error; that item falls back to its label's banner, or to a plain gradient.
+- The folder is read on every page load, so you don't need to restart.
 
-```
-~/.command_center_web/flairs/
-  basketball.jpg
-  yoga.png
-  cinema.webp
-```
+## Which item gets which photo
 
-- The filename (before the extension) has to exactly match one of the ids in the table below.
-- Supported formats: `.jpg`, `.jpeg`, `.png`, `.webp`.
-- No particular size is required, but a wide banner shape (roughly 3:1, like 1200×400) matches the rest of the app's banners best.
-- You don't have to supply all of them — add only the ones you care about. A missing id just means that flair never shows; it's not an error, it falls through to the label's own group banner, then a plain gradient.
-- The folder is read fresh on every page load, so new files show up without a restart.
-
-## How matching works
-
-- Matching is a case-insensitive substring match — "Weekly yoga class" matches the `yoga` flair the same as something literally named "Yoga".
-- **Labels, groups, and projects** try to match their own name first, as a default you start with — uploading a real banner always overrides it, and "Clear banner" can force a blank cover even when the name matches a keyword. Flairs are a default, never something you're stuck with.
-- **Events, tasks, and habits** only try their own name if they carry no label/project, or if the label/project they carry has no banner of its own. Otherwise they inherit whatever their label or project already shows.
-- **Contacts are excluded** — a person's name containing a keyword says nothing real about them.
-- If a name matches more than one flair's keywords, the lower-priority-number match wins.
+- Matching is **case-insensitive and substring-based**, so "Weekly yoga class" matches `yoga`. If a name matches several flairs, an internal priority taken from the reference data decides first, then the longest keyword. That priority isn't visible in the table, so the result isn't always the most specific one: "Christmas dinner" picks `dinner`, not `christmas-meal`.
+- **Labels, groups and projects** match on their own name. An uploaded banner always takes precedence, and "Clear banner" forces a blank cover.
+- **Events, tasks and habits** use their own name only when their label or project has no banner. Otherwise they inherit that banner.
+- **Contacts** never get flairs.
 
 ## Supported flair ids and keywords
 

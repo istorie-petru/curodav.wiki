@@ -1,0 +1,71 @@
+# Feature map
+
+This page shows where each feature lives in `webapp/src/`, plus the few rules that aren't obvious from the code. Read [Architecture](Architecture) first, because this page assumes you know its vertical-slice shape (`db.py` → optional pure module → router → template → optional JS → test).
+
+Paths are relative to `webapp/src/`, and tests live in `webapp/tests/test_<feature>_*.py`. When this page and the code disagree, the code is right, so please fix this page.
+
+## Repository layout
+
+```
+webapp/        the app (FastAPI), the only client
+  src/         routers, db layer, pure logic modules, templates, static assets
+  tests/       pytest suite
+  scripts/     maintenance CLIs (see below)
+  run.sh       one-command local start
+deploy/        Radicale, nginx, Cloudflare Tunnel, firewall (used by `curodav-ctl install --dav`)
+  docker/      Docker Compose deploy
+scripts/       curodav-ctl (the systemd installer/updater)
+assets/        default banner/avatar photos, seeded on first run
+.github/       CI (tests), deploy and rollback workflows
+pyproject.toml, uv.lock   the uv workspace; `webapp` is its only member
+```
+
+## Shared foundation
+
+| What | Where |
+|---|---|
+| App startup, router registration, the background Published-List loop | `main.py` |
+| Settings from environment variables | `config.py` (see [Configuration](Configuration)) |
+| Every table and every accessor | `db.py` |
+| The per-request DB connection and the Radicale bridge | `deps.py` |
+| Page shell and navigation | `templates/base.html` |
+| Design tokens and all CSS | `static/style.css` |
+| Icons (one sprite, never inline SVG) | `templates/_icons_sprite.html` |
+| Modal skeleton and footer | `static/modal.js`, `templates/_modal_footer.html` |
+| Partial page updates after a write | `static/async_crud.js`, `static/async_calendar.js` |
+
+## Features
+
+| Feature | Files | Rules to respect |
+|---|---|---|
+| **Dashboard & widgets** | `routers/dashboard.py`, `templates/dashboard*.html`, `templates/_widget_*.html`, `static/dashboard_widget_preview.js` | A widget type is one entry in `WIDGET_TYPES` plus its `_widget_<type>.html` partial. The add/move/stack/delete machinery is generic, so don't special-case it. The masonry packing runs client-side in `static/app.js` |
+| **Calendar** | `routers/calendar.py`, `recurrence_expand.py`, `grid_layout.py`, `templates/calendar_*.html` + `_calendar_*`, `static/calendar*.js` | An event's color comes from its first label, alphabetically. Holiday calendars and weekend exclusion apply when recurrences are expanded, never baked into the stored RRULE. Single-occurrence edits use standard RECURRENCE-ID overrides |
+| **Planner** (Week view, work sessions) | `routers/calendar.py`, `routers/tasks.py` (`/work-allocations`), `static/project_calendar.js`, `templates/_unscheduled_task_item.html` | A work session is an ordinary event linked to a task, and its title *is* the task's title. Unscheduling clears the time slot without deleting the session |
+| **Tasks** | `routers/tasks.py`, `derived_state.py`, `templates/_task_*.html`, `templates/_tasks_*.html`, `static/tasks_table.js` | The Tasks page is a table only. `/tasks/board` and `/tasks/timeline` are redirects, and the kanban board now appears only on label pages (`static/tasks_board.js`). Virtual states such as Today and This Week are computed on read |
+| **Habits** | `routers/habits.py`, `habit_schedule.py`, `habit_view.py`, `habit_heatmap.py`, `templates/_habit*.html`, `static/habit_*.js` | A habit is **a task carrying the configured habit label** (default `Habit`, stored in `task_habit_settings`), never a separate object type. Streaks count *due windows*, not calendar days, and are never stored |
+| **Labels, groups, projects** | `routers/labels.py`, `routers/label_pages.py` (`/labels/{name}`), `templates/_label_*.html`, `templates/labels_manage.html` | A project is a label with a deadline, and a group is a shared `label_group` value. `routers/projects.py` and `routers/spaces.py` contain only redirects for old URLs. Labels never get a delete endpoint (see Architecture §1.2) |
+| **Contacts** | `routers/contacts.py`, `vcard_rows.py`, `image_convert.py`, `image_sniff.py`, `templates/contact*.html` | Photos are re-encoded to WebP and cached in `CC_PHOTO_CACHE_DIR`. A birthday generates a real yearly all-day event, kept in sync when the contact is saved or deleted |
+| **Notes** | `routers/notes.py`, `templates/notes.html`, `templates/note_form.html`, `static/notes_list.js` | There's no title field: the first non-blank line is the title |
+| **Search & Quick Capture** | `routers/search.py`, `quick_capture.py` (a pure parser), `routers/quick_capture.py`, `static/command_palette.js`, `static/quick_add.js` | The parser has no I/O, so put new syntax there and unit-test it there |
+| **Published Lists** | `published_lists.py`, `routers/published_lists.py`, `routers/public_lists.py` (`/public/…`), `caldav_bridge.py`, `sync.py`, `ical_rows.py`, `vcard_rows.py` | This is **Radicale's only job.** Feeds are one-way and rebuilt periodically by `sync.run_periodic`. Public links are served from SQLite with no Radicale involved |
+| **Offline / PWA** | `offline_sync.py`, `routers/sync_api.py`, `routers/pwa.py`, `static/sw.js`, `static/pwa.js` | Offline edits are field-level operations with hybrid-logical-clock timestamps, and the newest write to each field wins. Deletes are tombstones until `sync-gc`. Two conflict types (moving the same event, a task's project) are recorded for review in Settings |
+| **Login & security** | `auth.py`, `routers/auth.py`, `security_headers.py` | Every route is protected by middleware, and `PUBLIC_PATHS` plus `/static/` and `/public/` are the only exceptions. Keep it that way, and don't add per-route opt-ins |
+| **Settings & data health** | `routers/settings.py`, `data_health.py`, `env_file.py`, `static/data_maintenance.js`, `scripts/data_health.py` | The Settings UI and the CLI call the same `data_health` functions, so never write a second implementation. Follow the Settings layout canon in the [UI Design Guide](UI-Design-Guide#settings-gets-its-own-stricter-canon) |
+| **Export / import** | `routers/export.py`, `ical_rows.py`, `vcard_rows.py` | The full JSON backup format is the same one used by Settings → Backup and the CLI |
+| **Banners & flairs** | `routers/banners.py`, `flairs.py`, `routers/flairs.py`, `templates/banner_editor.html` | Keyword data lives in `flairs.py`, and image files come from `CC_FLAIRS_DIR` (see [Flairs](Flairs)). Never commit flair images |
+| **Push notifications & reminders** | `push.py`, `reminders.py`, `routers/push.py`, `static/push_settings.js`, `static/reminders_picker.js` | A VAPID key pair is generated once per install and stored in `app_meta` |
+
+## Dead code still on disk
+
+`timeline_layout.py` and `static/timeline.js` belonged to the retired Timeline view. Nothing imports or loads them. Per Architecture's "prefer deleting code" rule, they're candidates for removal in a dedicated change.
+
+## Other scripts
+
+In `webapp/scripts/`:
+
+| Script | Purpose |
+|---|---|
+| `data_health.py` | The backup, verify, restore and integrity CLI (see [Maintenance](Maintenance-and-Troubleshooting#backups)) |
+| `seed_preview.py` | Fills a throwaway database with realistic data for UI work (see [Getting Started](Getting-Started#a-database-with-sample-data)) |
+| `find_corrupt_items.py` | Read-only scan of Radicale storage for unparseable items |
+| `migrate_labels.py` | A one-time historical migration to the label model. You won't need it for new installs |

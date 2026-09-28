@@ -1,0 +1,91 @@
+# Deploying with curodav-ctl
+
+[`scripts/curodav-ctl`](https://github.com/istorie-petru/curodav/blob/main/scripts/curodav-ctl) installs Curodav as a systemd service on **Debian 12** and handles its whole lifecycle: install, update, rollback and removal. This is the recommended path.
+
+## What you need
+
+- A Debian 12 machine (bare metal, VM or LXC) where you have `sudo`, and SSH access to it.
+- A plan for reaching it afterward: your LAN, [Tailscale](https://tailscale.com/) (recommended), or a public domain. See [Configuration → Exposing it safely](Configuration#exposing-it-safely).
+- For public phone sync only: a domain whose DNS is managed by Cloudflare. See [Adding phone sync](#adding-phone-sync-install---dav) below.
+
+## Install
+
+```bash
+git clone https://github.com/istorie-petru/curodav.git /tmp/bootstrap
+sudo /tmp/bootstrap/scripts/curodav-ctl install
+rm -rf /tmp/bootstrap
+```
+
+You run the script from a clone because it records that clone's remote URL as the repository future updates pull from. To deploy from a fork, override it: `sudo CURODAV_REPO_URL=<url> -E /tmp/bootstrap/scripts/curodav-ctl install`.
+
+`install` does the following, in order:
+
+1. Copies itself to `/usr/local/bin/curodav-ctl`, so later commands work from anywhere.
+2. Creates a `curodav` system user and the `/srv/curodav` layout (shown below).
+3. Installs `uv` if it's missing.
+4. Writes `/srv/curodav/shared/.env`, the one config file. It sets the database, backup and flairs paths, a random `CC_AUTH_SECRET` and `CC_DEPLOY_MODE=production`, and includes the optional settings as commented-out examples. If the file already exists, it's left untouched.
+5. Writes and enables `curodav.service`.
+6. Builds and starts the first release, the same way `update` does.
+7. **Asks for an admin username.** You can leave it blank to create the account in the browser instead (recommended, because the password is then stored hashed in the database rather than in plain text in `.env`).
+8. **Asks whether to set up public CalDAV/CardDAV now.** Answering "no" is fine, and you can add it later with `install --dav`.
+
+When it finishes, the app listens on port **8000** on all interfaces. Open `http://<server>:8000`. If you skipped step 7, you'll get a one-time **/setup** page where you choose your username and password.
+
+### The layout on disk
+
+```
+/srv/curodav/
+  releases/release_<timestamp>/   one full checkout + .venv per deploy (the last 5 are kept)
+  current  -> releases/…          the release systemd runs
+  previous -> releases/…          what `revert` switches back to
+  shared/
+    .env                          config (root:curodav, 0660)
+    deploy.env                    answers from `install --dav`
+    data/cache.sqlite             ALL your data
+    data/backups/                 backups created from Settings or the CLI
+    data/flairs/                  your own flair photos (see the Flairs page)
+```
+
+Nothing under `shared/` is touched by an update or a rollback.
+
+## Commands
+
+| Command | What it does | Needs sudo |
+|---|---|---|
+| `install` | First install (see above) | yes |
+| `install --dav [--proxy=cloudflare\|manual] [--reconfigure]` | Adds Radicale and public HTTPS (see below). A re-run reuses your earlier answers unless you pass `--reconfigure` | yes |
+| `update` | Deploys the latest `main`: builds a new release, switches `current` to it, restarts, then health-checks it. If the check fails, it switches back automatically and exits non-zero | yes |
+| `revert` | Switches `current` back to `previous`, restarts and health-checks. It isn't a redo stack, so running it twice doesn't undo the first revert | yes |
+| `status` | Read-only reachability and consistency checks: the Radicale port, the nginx route, the public hostname, and whether the env vars agree | no |
+| `flairs` | Creates `shared/data/flairs/` and adds `CC_FLAIRS_DIR` to `.env`, for installs made before flairs existed | yes |
+| `remove` | Deletes the service, the user and **all of `/srv/curodav`, including your data**. Asks you to type `yes` first | yes |
+
+To change configuration, edit `/srv/curodav/shared/.env` with `sudo nano` and then run `sudo systemctl restart curodav`. [Configuration](Configuration) lists every variable.
+
+## Adding phone sync (`install --dav`)
+
+This makes Radicale, and the app itself, reachable at `https://<your-domain>` through a Cloudflare Tunnel. The server connects out to Cloudflare, so you don't forward any ports or manage certificates.
+
+```bash
+sudo curodav-ctl install --dav
+```
+
+It asks for your domain, a tunnel name, a Radicale username and password, then:
+
+- installs Radicale on `127.0.0.1:5232`, a local nginx on `127.0.0.1:8080` that routes `/radicale/*` to Radicale and everything else to the app, and `cloudflared`;
+- pauses once to print a Cloudflare login link, which you open in any browser;
+- writes the `CC_RADICALE_*` variables into `.env` and restarts the app;
+- **turns on a ufw firewall that leaves only SSH open.** Port 8000 stops being reachable directly, and from then on you open the app at `https://<your-domain>`.
+
+If you already run your own reverse proxy or tunnel, use `--proxy=manual`. Everything except Cloudflare is still set up, and you point your proxy at `127.0.0.1:8080` and handle TLS yourself.
+
+Full details, including the exact DAVx5 account fields, rotating the Radicale password and rate limiting, are in [`deploy/README.md`](https://github.com/istorie-petru/curodav/blob/main/deploy/README.md).
+
+## Automatic deploys from GitHub (optional)
+
+The repository ships two workflows:
+
+- [`deploy.yml`](https://github.com/istorie-petru/curodav/blob/main/.github/workflows/deploy.yml) runs `sudo /usr/local/bin/curodav-ctl update` over SSH on every push to `main`.
+- [`rollback.yml`](https://github.com/istorie-petru/curodav/blob/main/.github/workflows/rollback.yml) is a manual button that switches `current` back to `previous`. **It doesn't health-check first**, so use it only to undo a deploy you already know is broken.
+
+To use them on your fork, add three repository secrets: `LXC_IP` (the server address), `LXC_USER` (an SSH user) and `SSH_KEY` (that user's private key). The user needs passwordless `sudo` for `curodav-ctl`. Use a dedicated key with nothing else authorized, and keep the server reachable from GitHub's runners only if you accept that exposure. If you don't want automatic deploys, disable the workflow in your fork's Actions tab.

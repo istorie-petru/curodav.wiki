@@ -88,12 +88,12 @@ A rough test before adding any comment: if you deleted it, would a careful reade
 
 ## Making a small, safe edit
 
-1. Find the feature's five files — grep for the feature name, or just open the router file that matches the URL prefix you saw in the browser.
+1. Find the feature's files. The [Feature Map](Feature-Map) lists them, or you can open the router file that matches the URL prefix you saw in the browser.
 2. Read the router function the URL maps to. Trace what it calls in `db.py` and which template it renders.
 3. Make the smallest change that fixes the thing. Don't restructure files while fixing a bug — separate concerns are easier to undo if something's wrong.
 4. If you changed behavior, add or update a test in the matching `tests/test_<feature>.py` file. Copy the shape of an existing test in the same file.
 5. Run the whole suite before you trust the change — a red test elsewhere in the suite often means a shared dependency broke, even if you didn't touch it directly:
    ```bash
-   cd webapp && PYTHONPATH=src .venv/bin/python -m pytest -q
+   cd webapp && PYTHONPATH=src uv run python -m pytest -q
    ```
 6. Commit with a message that says what changed and why, in the same spirit as the in-code comments above.

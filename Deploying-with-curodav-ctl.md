@@ -58,6 +58,7 @@ Nothing under `shared/` is touched by an update or a rollback.
 | `revert` | Switches `current` back to `previous`, restarts and health-checks. It isn't a redo stack, so running it twice doesn't undo the first revert | yes |
 | `status` | Read-only reachability and consistency checks: the Radicale port, the nginx route, the public hostname, and whether the env vars agree | no |
 | `flairs` | Creates `shared/data/flairs/` and adds `CC_FLAIRS_DIR` to `.env`, for installs made before flairs existed | yes |
+| `password-reset` | Asks for the recovery token (Settings → Your Profile), a new username and a new password, then restarts the app. See Maintenance & Troubleshooting | yes |
 | `remove` | Deletes the service, the user and **all of `/srv/curodav`, including your data**. Asks you to type `yes` first | yes |
 
 To change configuration, edit `/srv/curodav/shared/.env` with `sudo nano` and then run `sudo systemctl restart curodav`. [Configuration](Configuration) lists every variable.

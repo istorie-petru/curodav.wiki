@@ -72,3 +72,7 @@ There's no self-service password reset. You need shell access to the server:
 | Logged out unexpectedly | `CC_AUTH_SECRET` changed, or the 30-day session expired |
 
 If none of these helps, [open an issue](https://github.com/istorie-petru/curodav/issues) and include the relevant log lines, with any secrets removed.
+
+## Forgot the password
+
+Settings → Your Profile shows a recovery token (and can make a new one). Keep a copy somewhere safe. If you are locked out, run `sudo curodav-ctl password-reset` on the server (or `python webapp/scripts/password_reset.py` in a manual install), enter the token, then a new username and password. Every session is logged out, the old token stops working, and you get a new one. On a local dev build, `python scripts/password_reset.py --dev-clear` deletes the stored login instead. A login set through `CC_AUTH_USERNAME` and `CC_AUTH_PASSWORD` in the environment overrides the stored one, so change those instead.

@@ -4,7 +4,21 @@ The app has one design system, and every screen is meant to look like it came fr
 
 **The short version:** before adding a new CSS class that's a near-copy of something that already exists — a new button style, a new card look, a new way to lay out a form — check the table for that piece below first. If nothing fits, state the case in plain language ("this needs X because Y, none of the existing patterns support it") before writing it, and add it to the relevant table in the same change once it's agreed on. This applies doubly to a quick one-off tweak "just for this screen" — that's exactly how an app ends up with five almost-identical components nobody remembers approving.
 
+## Shared pieces
+
+Reuse these before building anything new:
+
+- **Inputs.** Every form control goes through a named component in `_inputs.html` (text, number, select, checkbox, radio, textarea, file). Checkboxes are square, radios are round, and there is no placeholder text; search boxes carry a magnifier icon instead.
+- **Dropdown search.** A dropdown with more than seven items gets a search box automatically; one that can also add items merges search and add-new into a single box.
+- **Rows.** The title, date, recurrence, reminder, labels, contacts and status/type rows each exist once (`_form_rows.html`, `_labels_row.html`, `_contacts_row.html`, `_status_type_row.html`). Pages and modals compose them.
+- **Section row.** Grouped lists (Habits To do and On track, Contacts by label) use one heading from `_section_row.html`.
+- **Empty state, upload zone, pills.** One empty-state component, one drag-and-drop upload modal for every image, one set of pill tokens.
+- **Bulk select.** Bulk buttons (Clear, Edit, Merge, Delete) are icon-only with tooltips. Edit opens a modal where only the fields you fill in change.
+
 ## Cards
+
+A card is a title, a body and, when it has actions, a footer: `.card-title`, `.card-body`, `.card-footer`.
+
 
 The default is a bare `.card` — used for any plain content surface, including every Settings page. A handful of genuinely different variants exist for genuinely different reasons: a detail page's card carries a colored accent border tied to the object's own color (real information, not styling); a dashboard widget's card is really just `.card` with drag/resize positioning added; a kanban card is a small draggable list item, not a page section; the login page has its own card since it's the one screen with no app chrome around it.
 
@@ -52,6 +66,8 @@ Governed by the design-system contract in [Architecture](Architecture) — desig
 ---
 
 ## Settings gets its own, stricter canon
+
+The Settings page itself shows the Database, Backup and Sync status cards (and a warning card when something needs attention) above the list of settings. General, Your Profile, Notifications, Appearance, Data & Maintenance and Notebook open as modals that stay open while a setting autosaves (wrap the content in `<div data-keep-open>`). Lists of records (Labels, Holidays, Frontmatter) stay full pages.
 
 Settings is where visual drift shows up worst, because several pages manage the same *kind* of data using different layouts, each built without checking what a sibling page already did. Two patterns cover everything Settings needs — pick by what the data actually is, not by which page happens to need it this week.
 

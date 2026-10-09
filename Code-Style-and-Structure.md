@@ -79,6 +79,13 @@ This doesn't mean writing fewer comments overall. A project edited across many s
 
 A rough test before adding any comment: if you deleted it, would a careful reader actually misunderstand the code, or just have to think for a second? Only the first case earns a comment. A function whose comment is longer than the code it explains is a sign either the code should be simplified, or the comment has drifted into narrating history instead of stating the current reason.
 
+## Tests
+
+- A test protects one behavior and says what and why in its name; files are named by feature, never by phase or date.
+- Never assert on the text of CSS, template or script source. Check rendered output, stored data or a command's result. Rules about the code itself (no bare form controls, every modal uses the shared footer, the manifest's icons exist) are core tests in `tests/core/`, which run first.
+- "Today" comes from `src/clock.py`, not `date.today()`; tests pin it with the `frozen_today` fixture.
+- Deleting a feature deletes its tests in the same change.
+
 ## A few habits worth keeping
 
 - **A function does one job.** If you can't summarize what it does in one sentence without using "and," it's probably two functions.

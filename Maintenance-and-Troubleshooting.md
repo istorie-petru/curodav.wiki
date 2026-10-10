@@ -38,27 +38,6 @@ docker run --rm -v docker_app_data:/data -v "$PWD":/backup alpine \
 docker compose start app
 ```
 
-## Forgot the login password
-
-There's no self-service password reset. You need shell access to the server:
-
-- **If the account came from `CC_AUTH_USERNAME`/`CC_AUTH_PASSWORD`**, edit or remove them in `.env` and restart.
-- **If it came from /setup or Settings**, delete the stored account, then restart. The /setup page appears again on the next visit. Your data isn't touched, only the login.
-
-  ```bash
-  sudo apt install sqlite3        # if it isn't installed yet
-  sudo sqlite3 /srv/curodav/shared/data/cache.sqlite \
-    "DELETE FROM app_meta WHERE key IN ('auth_username','auth_password_hash');"
-  sudo systemctl restart curodav
-  ```
-
-  On Docker, the image has no `sqlite3` binary, so use Python instead:
-
-  ```bash
-  docker compose exec app python -c "import sqlite3; c=sqlite3.connect('/data/cache.sqlite'); c.execute(\"DELETE FROM app_meta WHERE key IN ('auth_username','auth_password_hash')\"); c.commit()"
-  docker compose restart app
-  ```
-
 ## Troubleshooting
 
 | Symptom | What to check |

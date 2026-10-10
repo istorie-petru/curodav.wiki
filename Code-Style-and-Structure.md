@@ -4,7 +4,7 @@ A guide for reading and writing code in this repository — how files are organi
 
 ## The shape every feature follows
 
-Every feature in the app — Notes, Habits, Tasks, whatever comes next — is built from the same five pieces, always in the same order. Once you've read one feature end to end, you can read all of them, because they're deliberately not allowed to diverge.
+Every feature in the app — Contacts, Habits, Tasks, whatever comes next — is built from the same five pieces, always in the same order. Once you've read one feature end to end, you can read all of them, because they're deliberately not allowed to diverge.
 
 | File | What it does | Think of it as |
 |---|---|---|
@@ -14,7 +14,7 @@ Every feature in the app — Notes, Habits, Tasks, whatever comes next — is bu
 | `src/templates/<feature>.html` | The HTML actually shown, written in Jinja (Python-flavored HTML). | The plate itself. |
 | `src/static/<feature>.js` *(optional)* | A small bit of browser JavaScript for drag/drop, live updates. The page still has to work with this off. | Garnish — nice, not required. |
 
-A worked example, Notes (the smallest real feature): a browser requests `/notes`, the router calls a `db.py` function that runs a SQL query and returns a list of plain dicts, the router hands that to the template, and the template loops over the list and prints table rows. Every "list this stuff" page in the app is this same trip — once you can trace it for the shortest feature, you can trace it for anything bigger, it's just the same shape with more fields.
+A worked example, a plain list page: a browser requests `/contacts`, the router calls a `db.py` function that runs a SQL query and returns a list of plain dicts, the router hands that to the template, and the template loops over the list and prints table rows. Every "list this stuff" page in the app is this same trip — once you can trace it for the shortest feature, you can trace it for anything bigger, it's just the same shape with more fields.
 
 ## Reading a Python file
 
@@ -39,7 +39,7 @@ Jinja2: `{{ }}` prints a value, `{% %}` runs logic. A full-page template extends
 | Router module | `snake_case`, matches the URL prefix it owns | `routers/habits.py` → `/habits` |
 | Template, full page | `snake_case.html` | `task_detail.html` |
 | Template, partial | leading `_`, describes its content | `_task_row.html` |
-| Python function | starts with a verb that says what happens | `get_note`, `list_notes`, `create_task`, `delete_note` |
+| Python function | starts with a verb that says what happens | `get_contact`, `list_contacts`, `create_task`, `delete_contact` |
 | "Private, don't import elsewhere" | leading underscore | `_apply_status_filter` |
 | Boolean variable | reads as a question | `is_project`, `has_conflict` — never a bare adjective |
 | Python class | `PascalCase`, a noun for a real external thing (rarely used — this app prefers plain dicts) | `CalDavBridge` |

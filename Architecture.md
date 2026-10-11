@@ -36,13 +36,13 @@ A few capabilities that an earlier, now-deleted desktop client had were consciou
 
 A feature is a vertical slice, built in this order:
 
-1. **`db.py`** — schema plus accessor functions only. No HTTP, no templates. Functions take a connection as their first argument, commit internally, and read/write plain dicts (never a custom row class or an ORM object).
+1. **`db/`** — schema plus accessor functions only, split by feature (`db/tasks.py`, `db/notebook.py` and so on, all re-exported by `db`). No HTTP, no templates. Functions take a connection as their first argument, commit internally, and read/write plain dicts (never a custom row class or an ORM object).
 2. **`src/<feature>.py`** *(optional)* — pure logic with no I/O, unit-testable in isolation. Anything that's genuinely "just math" (streak calculation, recurrence expansion, layout packing) lives here, never inline in a route handler where a test can't reach it without a full request.
 3. **`routers/<feature>.py`** — the HTTP surface. Reads use a database dependency; writes redirect back to the page the user came from (a plain HTML form never re-renders itself directly).
 4. **`templates/<feature>.html`** — server-rendered Jinja, extending the shared page shell, built from the same shared UI primitives (cards, buttons, tables) every other page uses. A create/edit template is built to work both as a full page and as an in-place modal dialog.
 5. **`static/<feature>.js`** *(optional)* — progressive enhancement only. The page has to be fully usable with JavaScript off; JS adds drag/resize/live-update behavior on top.
 
-A feature is one folder slice: a `db.py` accessor, an optional pure module, a router, a template, optional JS, and its own test file. Don't spread one feature across unrelated files, and don't bolt new behavior onto an unrelated screen's template.
+A feature is one folder slice: a `db/` accessor, an optional pure module, a router, a template, optional JS, and its own test file. Don't spread one feature across unrelated files, and don't bolt new behavior onto an unrelated screen's template.
 
 ## 3. Look and feel — the design-system contract
 

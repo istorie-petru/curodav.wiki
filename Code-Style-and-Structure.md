@@ -8,24 +8,24 @@ Every feature in the app — Contacts, Habits, Tasks, whatever comes next — is
 
 | File | What it does | Think of it as |
 |---|---|---|
-| `src/db.py` | Talks to SQLite. Plain functions: hand it a connection and some data, it reads or writes rows. | The kitchen — where data is actually stored and fetched. |
+| `src/db/` | Talks to SQLite. Plain functions: hand it a connection and some data, it reads or writes rows. | The kitchen — where data is actually stored and fetched. |
 | `src/<feature>.py` *(optional)* | Pure calculation, no database, no web. | A calculator on the counter — no fridge access, just math. |
-| `src/routers/<feature>.py` | The web layer: takes a browser request, calls into `db.py`, decides what to send back. | The waiter — takes the order, brings back the plate. |
+| `src/routers/<feature>.py` | The web layer: takes a browser request, calls into `db`, decides what to send back. | The waiter — takes the order, brings back the plate. |
 | `src/templates/<feature>.html` | The HTML actually shown, written in Jinja (Python-flavored HTML). | The plate itself. |
 | `src/static/<feature>.js` *(optional)* | A small bit of browser JavaScript for drag/drop, live updates. The page still has to work with this off. | Garnish — nice, not required. |
 
-A worked example, a plain list page: a browser requests `/contacts`, the router calls a `db.py` function that runs a SQL query and returns a list of plain dicts, the router hands that to the template, and the template loops over the list and prints table rows. Every "list this stuff" page in the app is this same trip — once you can trace it for the shortest feature, you can trace it for anything bigger, it's just the same shape with more fields.
+A worked example, a plain list page: a browser requests `/contacts`, the router calls a `db/` function that runs a SQL query and returns a list of plain dicts, the router hands that to the template, and the template loops over the list and prints table rows. Every "list this stuff" page in the app is this same trip — once you can trace it for the shortest feature, you can trace it for anything bigger, it's just the same shape with more fields.
 
 ## Reading a Python file
 
 Things that hold true everywhere, so you can rely on them without re-checking:
 
-- Functions in `db.py` always take a database connection as their first argument. A row going in or out is a plain Python dict, never a custom class or an ORM object.
+- Functions in `db/` always take a database connection as their first argument. A row going in or out is a plain Python dict, never a custom class or an ORM object.
 - A write function commits internally — you never need to commit manually after calling one.
 - Every synced row (task, event, contact...) has a `uid`, always a string, never an auto-increment integer.
 - In a router file: a page load renders a template with a dict of everything the template is allowed to see; a form submission always redirects to a fresh page load afterward, never re-renders itself directly. This is a hard rule, not a convention — it's what stops "hit refresh, it submits again."
 
-If you're only fixing a bug, you'll spend nearly all your time in one function in one router file, maybe one function in `db.py`. You rarely need to understand a whole file.
+If you're only fixing a bug, you'll spend nearly all your time in one function in one router file, maybe one function in `db/`. You rarely need to understand a whole file.
 
 ## Reading a template
 
@@ -35,7 +35,7 @@ Jinja2: `{{ }}` prints a value, `{% %}` runs logic. A full-page template extends
 
 | Type | Rule | Example |
 |---|---|---|
-| Python module | `snake_case`, a noun naming what it *contains* | `db.py`, `derived_state.py` |
+| Python module | `snake_case`, a noun naming what it *contains* | `db/`, `derived_state.py` |
 | Router module | `snake_case`, matches the URL prefix it owns | `routers/habits.py` → `/habits` |
 | Template, full page | `snake_case.html` | `task_detail.html` |
 | Template, partial | leading `_`, describes its content | `_task_row.html` |
@@ -96,7 +96,7 @@ A rough test before adding any comment: if you deleted it, would a careful reade
 ## Making a small, safe edit
 
 1. Find the feature's files. The [Feature Map](Feature-Map) lists them, or you can open the router file that matches the URL prefix you saw in the browser.
-2. Read the router function the URL maps to. Trace what it calls in `db.py` and which template it renders.
+2. Read the router function the URL maps to. Trace what it calls in `db/` and which template it renders.
 3. Make the smallest change that fixes the thing. Don't restructure files while fixing a bug — separate concerns are easier to undo if something's wrong.
 4. If you changed behavior, add or update a test in the matching `tests/test_<feature>.py` file. Copy the shape of an existing test in the same file.
 5. Run the whole suite before you trust the change — a red test elsewhere in the suite often means a shared dependency broke, even if you didn't touch it directly:

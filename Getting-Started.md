@@ -11,7 +11,7 @@ Browser / installed PWA ──► FastAPI app ──► SQLite (all your data)
                                       one-way export of Published Lists only
 ```
 
-- **SQLite is the source of truth.** Every task, event, contact and label lives in one database file. Back up that file and you have everything.
+- **SQLite is the source of truth.** Every task, event, contact and shelf lives in one database file. Back up that file and you have everything.
 - **Radicale is optional.** It's a small CalDAV/CardDAV server, used only to serve **Published Lists**: label-filtered feeds your phone's calendar or contacts app can subscribe to. A background job rebuilds those feeds every `CC_SYNC_INTERVAL` seconds. Changes made on the phone don't come back into the app.
 - If Radicale is missing or unreachable, the app still works normally. Only Published List feeds stop updating.
 

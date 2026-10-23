@@ -1,6 +1,6 @@
 # Flairs: default cover photos
 
-A flair is a default banner photo chosen by keyword. If a label, group, project, event, task or habit is named something like "Yoga" or "Weekly board game night", it gets the matching photo as its cover until you upload one of your own.
+A flair is a default banner photo chosen by keyword. If a shelf, group, project, event, task or habit is named something like "Yoga" or "Weekly board game night", it gets the matching photo as its cover until you upload one of your own.
 
 **No photos ship with the app.** The keyword list was built against Google Calendar's flair images, which are copyrighted, so only the keyword data is included. You supply the images. Flairs are entirely optional: with an empty folder the feature does nothing.
 
@@ -18,14 +18,14 @@ Rules for the files:
 
 - Name each file after a flair **id** from the table below, for example `yoga.jpg` or `game-night.webp`. The name before the extension has to match exactly.
 - The formats are `.jpg`, `.jpeg`, `.png` and `.webp`. A wide image of about 3:1 (e.g. 1200×400) fits best.
-- You only need to add the ones you want. A missing id isn't an error; that item falls back to its label's banner, or to a plain gradient.
+- You only need to add the ones you want. A missing id isn't an error; that item falls back to its shelf's banner, or to a plain gradient.
 - The folder is read on every page load, so you don't need to restart.
 
 ## Which item gets which photo
 
 - Matching is **case-insensitive and substring-based**, so "Weekly yoga class" matches `yoga`. If a name matches several flairs, an internal priority taken from the reference data decides first, then the longest keyword. That priority isn't visible in the table, so the result isn't always the most specific one: "Christmas dinner" picks `dinner`, not `christmas-meal`.
-- **Labels, groups and projects** match on their own name. An uploaded banner always takes precedence, and "Clear banner" forces a blank cover.
-- **Events, tasks and habits** use their own name only when their label or project has no banner. Otherwise they inherit that banner.
+- **Shelves, groups and projects** match on their own name. An uploaded banner always takes precedence, and "Clear banner" forces a blank cover.
+- **Events, tasks and habits** use their own name only when their shelf or project has no banner. Otherwise they inherit that banner.
 - **Contacts** never get flairs.
 
 ## Supported flair ids and keywords

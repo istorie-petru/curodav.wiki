@@ -10,8 +10,8 @@ Reuse these before building anything new:
 
 - **Inputs.** Every form control goes through a named component in `_inputs.html` (text, number, select, checkbox, radio, textarea, file). Checkboxes are square, radios are round, and there is no placeholder text; search boxes carry a magnifier icon instead.
 - **Dropdown search.** A dropdown with more than seven items gets a search box automatically; one that can also add items merges search and add-new into a single box.
-- **Rows.** The title, date, recurrence, reminder, labels, contacts and status/type rows each exist once (`_form_rows.html`, `_labels_row.html`, `_contacts_row.html`, `_status_type_row.html`). Pages and modals compose them.
-- **Section row.** Grouped lists (Habits To do and On track, Contacts by label) use one heading from `_section_row.html`.
+- **Rows.** The title, date, recurrence, reminder, shelves, contacts and status/type rows each exist once (`_form_rows.html`, `_labels_row.html`, `_contacts_row.html`, `_status_type_row.html`). Pages and modals compose them.
+- **Section row.** Grouped lists (Habits To do and On track, Contacts by shelf) use one heading from `_section_row.html`.
 - **Empty state, upload zone, pills.** One empty-state component, one drag-and-drop upload modal for every image, one set of pill tokens.
 - **Bulk select.** Bulk buttons (Clear, Edit, Merge, Delete) are icon-only with tooltips. Edit opens a modal where only the fields you fill in change.
 
@@ -28,7 +28,7 @@ One shape, two modifiers: `.btn primary` for the single confirming action in a v
 
 ## Form fields
 
-One wrapper, `.field`, holding a label and one input. A checkbox/switch row uses `.field-toggle` (label sits inline instead of above); two fields side by side use `.field-grid`. A helper line under an input is one short `.field-hint`, not a paragraph of inline instructions.
+One wrapper, `.field`, holding a shelf and one input. A checkbox/switch row uses `.field-toggle` (shelf sits inline instead of above); two fields side by side use `.field-grid`. A helper line under an input is one short `.field-hint`, not a paragraph of inline instructions.
 
 ## Lists: table vs. checklist
 
@@ -45,7 +45,7 @@ Every modal follows the same skeleton: an overlay, a header, a body, and a foote
 
 ## Tags, pills, and status badges
 
-The one place real hex colors are allowed at all: a shared identity palette (16 colors) for labels and calendars, since these are user-chosen identity colors, not UI chrome. A read-only status value renders as a static pill from that same palette; an interactive one (a status dropdown disguised as a pill) is the same look with a click handler. Don't invent a new colored-badge style for a new feature's "status" concept — if it's a small colored label, it's a pill.
+The one place real hex colors are allowed at all: a shared identity palette (16 colors) for shelves and calendars, since these are user-chosen identity colors, not UI chrome. A read-only status value renders as a static pill from that same palette; an interactive one (a status dropdown disguised as a pill) is the same look with a click handler. Don't invent a new colored-badge style for a new feature's "status" concept — if it's a small colored shelf, it's a pill.
 
 ## Toolbars & page headers
 
@@ -67,7 +67,7 @@ Governed by the design-system contract in [Architecture](Architecture) — desig
 
 ## Settings gets its own, stricter canon
 
-The Settings page itself shows the Database, Backup and Sync status cards (and a warning card when something needs attention) above the list of settings. General, Your Profile, Notifications, Appearance, Data & Maintenance and Notebook open as modals that stay open while a setting autosaves (wrap the content in `<div data-keep-open>`). Lists of records (Labels, Holidays, Frontmatter) stay full pages.
+The Settings page itself shows the Database, Backup and Sync status cards (and a warning card when something needs attention) above the list of settings. General, Your Profile, Notifications, Appearance, Data & Maintenance and Notebook open as modals that stay open while a setting autosaves (wrap the content in `<div data-keep-open>`). Lists of records (Shelves, Holidays, Frontmatter) stay full pages.
 
 Settings is where visual drift shows up worst, because several pages manage the same *kind* of data using different layouts, each built without checking what a sibling page already did. Two patterns cover everything Settings needs — pick by what the data actually is, not by which page happens to need it this week.
 
@@ -77,7 +77,7 @@ A plain `.card` holding a stack of label-and-control rows, each posting its chan
 
 ### B. A short list of user-created records
 
-For anything shaped like "a few named things the user creates, edits, and deletes" — a holiday, a recurring time block, a label: a grouped list of plain rows (name plus the one or two facts that matter at a glance), each with a single Edit action that opens a modal form, plus one "+ Add" entry point into the same modal, empty. Not inline per-cell editing, not a separate always-visible add-form card.
+For anything shaped like "a few named things the user creates, edits, and deletes" — a holiday, a recurring time block, a shelf: a grouped list of plain rows (name plus the one or two facts that matter at a glance), each with a single Edit action that opens a modal form, plus one "+ Add" entry point into the same modal, empty. Not inline per-cell editing, not a separate always-visible add-form card.
 
 ### A third, narrower shape: link rows
 

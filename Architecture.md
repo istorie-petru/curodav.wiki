@@ -2,7 +2,7 @@
 
 This is the rulebook: how the data model works, how a feature gets built, and the design-system contract every screen follows. Read it before touching code in `webapp/`, the app's sole client. To find the files for a specific feature, see the [Feature Map](Feature-Map). If something here conflicts with what you remember from an older version of the app, this document wins — this app has been rebuilt more than once, and this describes what exists today.
 
-The guiding rule, stated once so it can be referenced everywhere else: **tasks, events, and contacts are the primary objects. A label is a name they point at, not an entity with its own lifecycle.** Everything else, including Groups, Projects and Published Lists, is a *behavior* over that pool, never a new kind of object. And: prefer deleting code over extending it; never grow a compatibility layer alongside a new one.
+The guiding rule, stated once so it can be referenced everywhere else: **tasks, events, and contacts are the primary objects. A shelf is a name they point at, not an entity with its own lifecycle.** Everything else, including Groups, Projects and Published Lists, is a *behavior* over that pool, never a new kind of object. And: prefer deleting code over extending it; never grow a compatibility layer alongside a new one.
 
 ## 1. The data model
 
@@ -10,23 +10,23 @@ The guiding rule, stated once so it can be referenced everywhere else: **tasks, 
 
 `tasks`, `events`, and `contacts` are plain SQL rows — one pool per type, never partitioned by "which calendar/list this lives in." Creating a task never requires picking a list. These rows aren't tied to Radicale directly (no `href`/`etag`/`calendar_path`); the app is a single central server and the web UI is the only way in, so there's no multi-device-via-Radicale problem to solve for the base pool. Every row still carries enough shape to serialize into a valid iCalendar/vCard object on demand, for export and for Published Lists (below), but ordinary reads and writes never touch Radicale at all.
 
-### 1.2 Labels — the one organizing mechanism
+### 1.2 Shelves — the one organizing mechanism
 
 Everything that used to be "which calendar, which list, which tag, which project, which space" is now one mechanism:
 
-- **`object_labels`** — the only join table (object type, object id, label name). A label's name is the key, not a surrogate id something holds a hard reference to. A label isn't created or deleted as its own workflow; "deleting" one just means nothing points at it anymore.
-- **`label_config`** — optional, sparse settings keyed by name (color, icon, description, parent, whether it generates a page). A label with none of this still works fine — default color, no generated page, just a name.
-- Labels can nest for organization, and a label can generate its own page. A generated page aggregates only what's *directly* tagged with that label, never transitively through a parent.
+- **`object_labels`** — the only join table (object type, object id, shelf name). A shelf's name is the key, not a surrogate id something holds a hard reference to. A shelf isn't created or deleted as its own workflow; "deleting" one just means nothing points at it anymore.
+- **`label_config`** — optional, sparse settings keyed by name (color, icon, description, parent, whether it generates a page). A shelf with none of this still works fine — default color, no generated page, just a name.
+- Shelves can nest for organization, and a shelf can generate its own page. A generated page aggregates only what's *directly* tagged with that shelf, never transitively through a parent.
 
-**Rule of thumb:** don't reintroduce per-calendar/per-list partitioning, and never give a label a delete endpoint or a lifecycle of its own — it empties naturally once nothing points at it.
+**Rule of thumb:** don't reintroduce per-calendar/per-list partitioning, and never give a shelf a delete endpoint or a lifecycle of its own — it empties naturally once nothing points at it.
 
 ### 1.3 Radicale's one job: Published Lists
 
-Radicale (CalDAV/CardDAV) is not the source of truth for the base pool — see 1.1. It's used for exactly one feature: **Published Lists**, a saved label filter that materializes into a real Radicale collection with a syncable URL, so a phone calendar app can subscribe to just the events matching that filter. Materialization is diff-based and runs on a periodic background tick, not on every write.
+Radicale (CalDAV/CardDAV) is not the source of truth for the base pool — see 1.1. It's used for exactly one feature: **Published Lists**, a saved shelf filter that materializes into a real Radicale collection with a syncable URL, so a phone calendar app can subscribe to just the events matching that filter. Materialization is diff-based and runs on a periodic background tick, not on every write.
 
 ### 1.4 Local-only modules
 
-Anything that isn't a synced object or a label is a plain local table, tied into the pool only through `object_labels` (task checklist items, per-task completion records, and similar). The rule: if new data can be derived from the pool, or is a preference/annotation, keep it local-only. If it genuinely needs to sync, it has to round-trip through a real iCalendar/vCard property — extend the existing pool, don't invent a parallel synced store.
+Anything that isn't a synced object or a shelf is a plain local table, tied into the pool only through `object_labels` (task checklist items, per-task completion records, and similar). The rule: if new data can be derived from the pool, or is a preference/annotation, keep it local-only. If it genuinely needs to sync, it has to round-trip through a real iCalendar/vCard property — extend the existing pool, don't invent a parallel synced store.
 
 ### 1.5 What's deliberately not here
 
@@ -62,7 +62,7 @@ Every modal in the app follows one shape: a plain title, a body that's either a 
 
 ## 4. Navigation and the app shell
 
-Home, Calendar, Planner (the Week view), Tasks, Habits, Contacts, Search, and Settings are the app's top-level destinations (`templates/base.html`). Settings is a hub that links out to management pages (Labels, Published Lists, and so on) rather than duplicating their forms. A generated label page is reached from wherever it's linked, not from the tab bar itself.
+Home, Calendar, Planner (the Week view), Tasks, Habits, Contacts, Search, and Settings are the app's top-level destinations (`templates/base.html`). Settings is a hub that links out to management pages (Shelves, Published Lists, and so on) rather than duplicating their forms. A generated shelf page is reached from wherever it's linked, not from the tab bar itself.
 
 **Rule:** a new screen hangs off an existing tab, or off Settings' hub — it doesn't get a new top-level destination.
 
@@ -83,8 +83,8 @@ Deleting a feature deletes or rewrites the tests that exercised it in the same c
 ## 7. Don't / never
 
 - **No compatibility layer.** Migrate and delete the superseded path; don't keep two versions of the same thing alive side by side.
-- **Don't reintroduce per-calendar/per-list partitioning** on tasks, events, or contacts — organization is 100% by label.
-- **Don't give a label a delete endpoint or a lifecycle** — see 1.2.
+- **Don't reintroduce per-calendar/per-list partitioning** on tasks, events, or contacts — organization is 100% by shelf.
+- **Don't give a shelf a delete endpoint or a lifecycle** — see 1.2.
 - **Don't grow the navigation** — new screens attach to an existing tab or Settings' hub.
 - **Don't store a value that can be computed on read** (a progress percentage, a streak count) — compute it fresh every time.
 - **Don't hard-code a color** where a design token already exists.

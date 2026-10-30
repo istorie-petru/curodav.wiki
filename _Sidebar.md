@@ -1,5 +1,8 @@
 **[Home](Home)**
 
+**Using it**
+- [Library, bibliography and media](Library-and-Media)
+
 **Running it**
 - [Getting Started](Getting-Started)
 - [Deploying with curodav-ctl](Deploying-with-curodav-ctl)

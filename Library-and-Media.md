@@ -24,6 +24,10 @@ Add from the web searches Open Library for books, Crossref for articles and DOIs
 
 Only books and manga keep files, and they live in a Calibre library. Choose its folder in Settings, Library: an empty folder becomes a new library, and an existing Calibre library is opened as it is. Calibre, Calibre-Web and e-book readers then see the same books and files. Each edition of a book is one Calibre book. Curodav's own details (status, progress, criteria, place) stay in Curodav and are never written into Calibre's database.
 
+## Reading on a phone or e-reader
+
+Any OPDS reader, such as KOReader, Moon+ Reader or Librera, can browse and download the books in your Calibre library. Add a catalogue at `https://your-curodav-address/opds` and sign in with your Curodav user name and password. The feed only answers over HTTPS.
+
 ## The bibliography
 
 A note's bibliography is the list of works that note cites. Choose them in the note's Bibliography window; for a work with several editions you can cite one edition, and its year and publisher then appear in the reference. Generated endnotes add their work to the bibliography on save. The citation format (Chicago or Academia Română) is set in Settings, Notebook.

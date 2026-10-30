@@ -83,6 +83,10 @@ If you already run your own reverse proxy or tunnel, use `--proxy=manual`. Every
 
 Full details, including the exact DAVx5 account fields, rotating the Radicale password and rate limiting, are in [`deploy/README.md`](https://github.com/istorie-petru/curodav/blob/main/deploy/README.md).
 
+## Adding the book library (`install --library`)
+
+`sudo curodav-ctl install --library` makes `/srv/curodav-library` (or the folder given with `--path=`), owned by the app user, and points the app at it with `CC_LIBRARY_PATH`. An empty folder becomes a Calibre library the first time the Library opens; a folder that already holds a Calibre library (a `metadata.db`) is used as it is, so Calibre-Web can share it. The folder sits outside `/srv/curodav`, so `remove` and `revert` never touch the books, and it cannot be under `/home`, which the service is not allowed to read. A folder chosen later in Settings, Library takes the place of this one.
+
 ## Automatic deploys from GitHub (optional)
 
 The repository ships two workflows:

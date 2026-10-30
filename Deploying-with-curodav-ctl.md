@@ -54,6 +54,7 @@ Nothing under `shared/` is touched by an update or a rollback.
 |---|---|---|
 | `install` | First install (see above) | yes |
 | `install --dav [--proxy=cloudflare\|manual] [--reconfigure]` | Adds Radicale and public HTTPS (see below). A re-run reuses your earlier answers unless you pass `--reconfigure` | yes |
+| `install --library [--path=DIR]` | Makes the book library folder (default `/srv/curodav-library`) and points the app at it (see below) | yes |
 | `update` | Deploys the latest `main`: builds a new release, switches `current` to it, restarts, then health-checks it. If the check fails, it switches back automatically and exits non-zero | yes |
 | `revert` | Switches `current` back to `previous`, restarts and health-checks. It isn't a redo stack, so running it twice doesn't undo the first revert | yes |
 | `status` | Read-only reachability and consistency checks: the Radicale port, the nginx route, the public hostname, and whether the env vars agree | no |

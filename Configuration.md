@@ -25,6 +25,9 @@ A change takes effect only after a restart.
 | `CC_CALENDAR_COLLECTION` / `CC_TASKS_COLLECTION` / `CC_CONTACTS_COLLECTION` | `calendar` / `tasks` / `contacts` | Radicale collection names |
 | `CC_SYNC_INTERVAL` | `60` | Seconds between rebuilds of Published List feeds in Radicale |
 | `CC_PUSH_CONTACT` | built-in default | A `mailto:` or `https://` contact sent to browser push services. A value set in Settings takes precedence |
+| `CC_LIBRARY_PATH` | unset | The book library folder, used when none is chosen in Settings, Library. `curodav-ctl install --library` sets it. See [Setting up the Library](Library-Setup) |
+| `CC_OCR_LANGS` | `eng` | Tesseract language codes, joined with `+`, used to make scanned PDFs searchable. `curodav-ctl install --ocr --langs=eng+ron` sets it |
+| `CC_PIPER_URL` | unset | Where the Piper read-aloud service listens (`http://127.0.0.1:5150`). Unset means espeak-ng. `curodav-ctl install --voice` sets it |
 | `CC_ENV_FILE` | unset | Set by the curodav-ctl systemd unit so Settings can write account changes back to `.env`. Don't set it yourself |
 
 If you don't set the Radicale variables, you can also enter a Radicale connection on the /setup page or in Settings. It's saved in the database and takes effect after a restart. Environment variables always take precedence over values saved there.

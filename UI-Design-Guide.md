@@ -43,13 +43,17 @@ Don't invent a third shape in between (a hand-styled grid pretending to be a tab
 
 Every modal follows the same skeleton: an overlay, a header, a body, and a footer built from the shared footer component (back link on the left, optional delete, primary action on the right). There's exactly one sanctioned size variant for a form that genuinely needs more horizontal room, and one opt-in modifier for a modal whose content changes shape after it opens without a full re-navigation (a view/edit toggle, a tab switch) so it doesn't visibly jump around. Every create/edit template has to work both as a full page and as this in-place dialog — never build a form that only works one of the two ways.
 
+A change that creates, moves or removes many rows at once is previewed first. The form submits as a GET with `data-modal-get` to a form window that states what will happen in plain counts and names anything that would be lost, and its primary button posts the same values again. Back from the preview returns to the form with what was typed. The University module's timetable, semester and import windows are the first users.
+
+A split modal's side pane can hold two views as tabs in its head, one open at a time, styled as the pane's title. A window for picking or finding things (the Library search, the book highlights) is split the other way round: the live results on the left, the search box and filters on the right, two inputs to a row.
+
 ## Tags, pills, and status badges
 
 The one place real hex colors are allowed at all: a shared identity palette (16 colors) for shelves and calendars, since these are user-chosen identity colors, not UI chrome. A read-only status value renders as a static pill from that same palette; an interactive one (a status dropdown disguised as a pill) is the same look with a click handler. Don't invent a new colored-badge style for a new feature's "status" concept — if it's a small colored shelf, it's a pill.
 
 ## Toolbars & page headers
 
-Every top-level page opens with the same header pattern: an icon and title on the left, optional page-specific actions on the right, and an optional background banner image. A secondary row below it (filters, search, a sub-navigation) is allowed, but it's never itself the page's header.
+Every top-level page opens with the same header pattern: an icon and title on the left, optional page-specific actions on the right, and an optional background banner image. A secondary row below it (filters, search, a sub-navigation) is allowed, but it's never itself the page's header. The header's buttons are 34-pixel squares centred on the bar. A long list pages at its foot, never in the header, and swaps pages in place.
 
 ## Empty states
 

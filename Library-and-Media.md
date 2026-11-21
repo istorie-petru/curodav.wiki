@@ -1,10 +1,10 @@
 # Library, bibliography, entries and media
 
-Curodav keeps four related things, and it helps to know which is which before using them.
+Curodav keeps four related things, and it helps to know which is which before using them. How to switch on each feature of the Library, step by step, is in [Setting up the Library](Library-Setup).
 
 ## The Library
 
-The Library is the one list of every work you read, watch or cite: books, manga, articles, web pages, films, TV series, anime and games. Each work appears once, however many notes use it. Open it from the sidebar or at `/library`. With nothing typed in the search box it shows what you are reading and watching; typing a search or choosing a kind lists every matching work.
+The Library is the one list of every work you read, watch or cite: books, manga, articles, web pages, films, TV series, anime and games. Each work appears once, however many notes use it. Open it from the sidebar or at `/library`. It is one list, what you are reading first and the rest by title, as a table or as cover cards. It shows as many works as fit the window, with a pager under them. The search button opens a window with a live list of matches on the left and the search box and filters on the right. Clicking a work opens its window, where status, rating, year, publisher and ISBN are edited in place; Read, Edit and Delete are in its menu.
 
 A work has two halves. The work itself holds the title, authors, original year, kind, status, progress, ratings, keywords, summary and cover. Its editions hold what differs between printings: edition, year of publishing, publisher, place, ISBN, DOI, a link and, for books and manga, the files. Films, series, anime and games have no editions; they keep a single link.
 
@@ -13,8 +13,6 @@ A work has two halves. The work itself holds the title, authors, original year, 
 Every work can be tracked. The status words follow the kind, so a book is To read, Reading or Read and an anime is To watch, Watching or Watched; On hold and Dropped exist for all of them. Progress counts pages, chapters or episodes against a total. Moving it from nothing starts the work, and reaching the total finishes it with today's date.
 
 Ratings use the scale chosen in Settings, Library (5 stars, half stars, 10 or 100 points). You can add criteria there, such as Story or Art, each with a weight and the kinds it applies to. The overall rating is the weighted mean of the criteria unless you set it by hand.
-
-The Library's opening view shows what you are reading and watching as cover cards with plus and minus buttons, then what is on hold, what is next and what you finished in the last 30 days.
 
 ## Adding works
 
@@ -32,7 +30,17 @@ The layout is Calibre's own:
 - One folder per author, and inside it one folder per book, named `Title (id)`.
 - A book's folder holds its files (`Title - Author.epub`, `.pdf`, `.mobi`), its `cover.jpg` and an `metadata.opf` file.
 
+The reader opens EPUB, MOBI, FB2, comics and PDF as they are. Word (DOCX, DOC), OpenDocument, RTF and plain-text books are converted once to EPUB first, with Calibre's `ebook-convert` (an old DOC goes through LibreOffice first), PDF search uses poppler's `pdftotext`, and a scanned PDF gets a text layer from `ocrmypdf` with tesseract (set `CC_OCR_LANGS`, for example `eng+ron`, for other languages). CBR and CB7 comics are converted to CBZ the same way. `curodav-ctl install`, `update` and `install --library` install `calibre`, `libreoffice-writer`, `poppler-utils` and `ocrmypdf` on Debian when they are missing; on another system install them yourself.
+
 Each edition of a book is one Calibre book. Curodav's own details (status, progress, criteria, place) stay in Curodav and are never written into Calibre's database. Books that are in the folder but not yet in Curodav are listed in Settings, Library, with a button to add them.
+
+## Reading in Curodav
+
+Read in a work's menu opens the book in the reader: EPUB, MOBI, AZW3, FB2, PDF and comics, and Word, OpenDocument, RTF and text files after a one-time conversion. Pages turn with the arrows, a swipe or a tap near the edge, and a progress bar marks the chapters. Text books show two justified columns; PDFs and comics show two pages with the first alone. The reader remembers where you stopped.
+
+Selecting text offers coloured highlights, Copy with citation, Define, Find in book and Search online. Highlights and their notes, bookmarks, chapters, search results and the citation are in the sidebar. Read aloud starts at the open page and turns pages by itself. It uses the server's voice: Piper, natural and offline, once `sudo curodav-ctl install --voice --voices=en_US-lessac-medium,ro_RO-mihai-medium` has added it (any voice from huggingface.co/rhasspy/piper-voices), else espeak-ng; the reader settings can switch to the browser's own voices. A scanned PDF can be made searchable. The appearance button changes the font, size, spacing, margins, theme, layout and brightness; the same settings, the online lookup sources and the library maintenance actions are in Settings, Library.
+
+In a note, the toolbar of a quote has Fill from a book highlight, which searches your highlights and puts one in the quote with its citation.
 
 ## Reading on a phone or e-reader
 

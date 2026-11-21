@@ -2,6 +2,7 @@
 
 **Using it**
 - [Library, bibliography and media](Library-and-Media)
+- [Setting up the Library](Library-Setup)
 
 **Running it**
 - [Getting Started](Getting-Started)

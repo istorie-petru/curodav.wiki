@@ -55,6 +55,8 @@ Nothing under `shared/` is touched by an update or a rollback.
 | `install` | First install (see above) | yes |
 | `install --dav [--proxy=cloudflare\|manual] [--reconfigure]` | Adds Radicale and public HTTPS (see below). A re-run reuses your earlier answers unless you pass `--reconfigure` | yes |
 | `install --library [--path=DIR]` | Makes the book library folder (default `/srv/curodav-library`) and points the app at it (see below) | yes |
+| `install --ocr [--langs=eng+ron]` | Installs ocrmypdf, tesseract and the language packs, and sets `CC_OCR_LANGS`, so scanned PDFs can be made searchable | yes |
+| `install --voice [--voices=NAME,NAME]` | Installs Piper as a `curodav-piper` service on 127.0.0.1 with the named read-aloud voices (default `en_US-lessac-medium`) and sets `CC_PIPER_URL` | yes |
 | `update` | Deploys the latest `main`: builds a new release, switches `current` to it, restarts, then health-checks it. If the check fails, it switches back automatically and exits non-zero | yes |
 | `revert` | Switches `current` back to `previous`, restarts and health-checks. It isn't a redo stack, so running it twice doesn't undo the first revert | yes |
 | `status` | Read-only reachability and consistency checks: the Radicale port, the nginx route, the public hostname, and whether the env vars agree | no |
@@ -96,3 +98,7 @@ The repository ships two workflows:
 - [`rollback.yml`](https://github.com/istorie-petru/curodav/blob/main/.github/workflows/rollback.yml) is a manual button that switches `current` back to `previous`. **It doesn't health-check first**, so use it only to undo a deploy you already know is broken.
 
 To use them on your fork, add three repository secrets: `LXC_IP` (the server address), `LXC_USER` (an SSH user) and `SSH_KEY` (that user's private key). The user needs passwordless `sudo` for `curodav-ctl`. Use a dedicated key with nothing else authorized, and keep the server reachable from GitHub's runners only if you accept that exposure. If you don't want automatic deploys, disable the workflow in your fork's Actions tab.
+
+## Book tools, OCR and read-aloud voices
+
+`install`, `update` and `install --library` also install, on Debian and Ubuntu, the tools the book reader shells out to when they are missing: `calibre` (converting Word, OpenDocument, RTF, text, CBR and CB7 books), `libreoffice-writer` (old `.doc`), `poppler-utils` (PDF search), `ocrmypdf` with English tesseract data, and `espeak-ng` (the basic read-aloud voice). A failed install only prints a warning, so an update never stops on it. `install --ocr` adds more OCR languages and `install --voice` adds the natural Piper voices; both are safe to re-run. What each one is for, and how to set them up on your own computer, is in [Setting up the Library](Library-Setup).

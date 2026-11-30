@@ -97,7 +97,7 @@ The repository ships two workflows:
 - [`deploy.yml`](https://github.com/istorie-petru/curodav/blob/main/.github/workflows/deploy.yml) runs `sudo /usr/local/bin/curodav-ctl update` over SSH on every push to `main`.
 - [`rollback.yml`](https://github.com/istorie-petru/curodav/blob/main/.github/workflows/rollback.yml) is a manual button that switches `current` back to `previous`. **It doesn't health-check first**, so use it only to undo a deploy you already know is broken.
 
-To use them on your fork, add three repository secrets: `LXC_IP` (the server address), `LXC_USER` (an SSH user) and `SSH_KEY` (that user's private key). The user needs passwordless `sudo` for `curodav-ctl`. Use a dedicated key with nothing else authorized, and keep the server reachable from GitHub's runners only if you accept that exposure. If you don't want automatic deploys, disable the workflow in your fork's Actions tab.
+To use them on your fork, add three repository secrets: `LXC_IP` (the server address), `LXC_USER` (an SSH user) and `SSH_KEY` (that user's private key). The user needs passwordless `sudo` for `curodav-ctl`. Use a dedicated key with nothing else authorized, and keep the server reachable from GitHub's runners only if you accept that exposure. Without `LXC_IP` both workflows skip with a notice instead of failing, so a fork that does not deploy needs nothing.
 
 ## Book tools, OCR and read-aloud voices
 

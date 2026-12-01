@@ -86,6 +86,8 @@ Finance, Accounts and System are not listed or readable.
 | `POST`, `PATCH`, `DELETE .../{uid}/highlights` | Highlights |
 | `POST`, `DELETE .../{uid}/bookmarks` | Bookmarks |
 | `PATCH .../{uid}/tracking` | Status, progress and rating |
+| `GET /media/browse`, `/media/search`, `/media/browse/cover` | Trending, popular and found titles |
+| `POST /media/items` | Add one of them to the library |
 | `GET /media/lookups`, `GET /media/stats` | Lookup sources and statistics |
 
 ## Music
@@ -96,7 +98,7 @@ All addresses start with `/media/music`.
 |---|---|
 | `GET /tracks`, `POST /scan` | The track list; read the folder again |
 | `GET /tracks/{id}/stream`, `/cover`, `/lyrics` | One track |
-| `PUT /lyrics-online`, `PUT /favourites`, `POST /plays` | Lyrics setting, favourites, plays |
+| `GET`, `PUT /lyrics-online`, `PUT /favourites`, `POST /plays` | Lyrics setting, favourites, plays |
 | `GET`, `POST /playlists`; `PATCH`, `DELETE /playlists/{uid}` | Playlists; `/restore` and `/picture` also exist |
 | `GET /stats` | Listening figures |
 

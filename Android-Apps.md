@@ -12,7 +12,7 @@ Four apps connect an Android phone to your Curodav server. Each one is version 1
 ## Before you install
 
 - You need Android 8.0 or newer.
-- The server must run Curodav 5.1.5 or newer.
+- The server must run Curodav 5.1.6 or newer.
 - The phone must reach the server over HTTPS. See [Exposing it safely](Configuration#exposing-it-safely).
 - Notes need the Notebook module switched on, and books, music and pictures need the Library.
 
@@ -44,7 +44,7 @@ Notes can be written offline. Task changes and habit days made offline are sent 
 
 ## Curodav Plack
 
-Plack shows your library and reads EPUB, MOBI, AZW3, FB2, PDF and comic files. It keeps your place, highlights and bookmarks in step with the web reader, counts reading time and has a Continue reading widget. Protected (DRM) books cannot be opened.
+Plack shows your library and reads EPUB, MOBI, AZW3, FB2, PDF and comic files. It keeps your place, highlights and bookmarks in step with the web reader, counts reading time and has a Continue reading widget. Protected (DRM) books cannot be opened. It also tracks titles by status and adds new ones from trending, popular and search lists. Films need a free TMDB key in the web settings.
 
 ## Curodav Sound
 

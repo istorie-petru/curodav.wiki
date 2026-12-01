@@ -1,6 +1,15 @@
 # Curodav Wiki
 
-This wiki covers two things only: **how to run Curodav** and **how to change its code**. For what the app is and a quick start, see the [repository README](https://github.com/istorie-petru/curodav#readme).
+This wiki covers how to use Curodav, **how to run it** and **how to change its code**. For what the app is and a quick start, see the [repository README](https://github.com/istorie-petru/curodav#readme).
+
+## Using it
+
+| Page | Read it when |
+|---|---|
+| [Library, bibliography and media](Library-and-Media) | You want to know what the Library holds |
+| [Setting up the Library](Library-Setup) | You're switching on Library features |
+| [Android apps](Android-Apps) | You're installing and pairing the phone apps |
+| [Syncing Pineart](Pineart-Sync) | You're bringing a Pineart collection into Curodav |
 
 ## Running it
 
@@ -25,5 +34,6 @@ Start here if you want to fix a bug or build a feature.
 | [Feature Map](Feature-Map) | You need to find which files implement a feature |
 | [Code Style & Structure](Code-Style-and-Structure) | You're about to write code: naming, comments, and making a safe edit |
 | [UI Design Guide](UI-Design-Guide) | You're about to write templates or CSS |
+| [REST API](API) | You're writing a script or an app against your server |
 
 Contribution rules and the release process are in [`CONTRIBUTING.md`](https://github.com/istorie-petru/curodav/blob/main/CONTRIBUTING.md) in the repository.

@@ -4,37 +4,69 @@
 
 ## Install
 
+You need Docker with Compose v2 (Docker Desktop on Windows and macOS, Docker Engine on Linux) and Git. There are three steps: get the files, fill in a small `.env` file, start it.
+
+### Linux and macOS
+
 ```bash
 git clone https://github.com/istorie-petru/curodav.git
 cd curodav/deploy/docker
 cp .env.example .env
-nano .env
 ```
 
-Set these in `.env`:
-
-| Variable | What to put |
-|---|---|
-| `RADICALE_PASSWORD` | A strong password for the internal Radicale account |
-| `CC_AUTH_SECRET` | The output of `openssl rand -hex 32`. It signs login cookies |
-| `APP_PORT` | The host port for the app (default `8000`) |
-| `RADICALE_USER` | Optional, default `curodav` |
-
-Then:
+Generate the login secret and put it in `.env` as `CC_AUTH_SECRET`:
 
 ```bash
-./create-radicale-user.sh      # one-time: writes Radicale's password file
+openssl rand -hex 32
+```
+
+Edit `.env` (`nano .env`), then start it:
+
+```bash
 docker compose up -d --build
 ```
 
-Open `http://<host>:<APP_PORT>`. The first visit shows the one-time **/setup** page where you create your login, because the container runs with `CC_DEPLOY_MODE=production`.
+### Windows (PowerShell)
+
+Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) with the WSL 2 backend and [Git for Windows](https://git-scm.com/download/win), start Docker Desktop, then open PowerShell:
+
+```powershell
+git clone https://github.com/istorie-petru/curodav.git
+cd curodav\deploy\docker
+Copy-Item .env.example .env
+```
+
+Generate the login secret and put it in `.env` as `CC_AUTH_SECRET`:
+
+```powershell
+$b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); ($b | ForEach-Object { $_.ToString('x2') }) -join ''
+```
+
+Edit `.env` (`notepad .env`), then start it:
+
+```powershell
+docker compose up -d --build
+```
+
+The first build downloads the base image and takes a few minutes. Windows Firewall may ask once whether Docker may listen on the network; allow it for private networks if you want to reach Curodav from your phone.
+
+### What goes in `.env`
+
+| Variable | What to put |
+|---|---|
+| `RADICALE_PASSWORD` | A strong password for the internal Radicale account. Changing it later and running `docker compose up -d` is all it takes |
+| `CC_AUTH_SECRET` | The generated secret above. It signs login cookies |
+| `APP_PORT` | The host port for the app (default `8000`) |
+| `RADICALE_USER` | Optional, default `curodav` |
+
+Open `http://localhost:8000` (or `http://<host>:<APP_PORT>`). The first visit shows the one-time **/setup** page where you create your login, because the container runs with `CC_DEPLOY_MODE=production`.
 
 ## What runs where
 
 | | app | radicale |
 |---|---|---|
 | Port on the host | `APP_PORT` → 8000, **on all interfaces** | none (internal network only) |
-| Data volume | `app_data` → `/data` (database, backups, flairs, photo cache) | `radicale_data` → `/data` |
+| Data volume | `app_data` → `/data` (database, backups, photo cache) | `radicale_data` → `/data` |
 | Config | `environment:` in `docker-compose.yml` plus `.env` | `radicale.config` (mounted read-only) |
 
 To add any other [configuration variable](Configuration), put it under `services.app.environment` in `docker-compose.yml` and run `docker compose up -d` again.
@@ -50,7 +82,7 @@ To add any other [configuration variable](Configuration), put it under `services
 
 ## Everyday commands
 
-Run these from `curodav/deploy/docker`:
+Run these from `curodav/deploy/docker` (the same commands work in PowerShell):
 
 ```bash
 git pull && docker compose up -d --build   # update to the latest main

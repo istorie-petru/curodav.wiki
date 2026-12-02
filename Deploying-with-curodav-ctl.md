@@ -23,7 +23,7 @@ You run the script from a clone because it records that clone's remote URL as th
 1. Copies itself to `/usr/local/bin/curodav-ctl`, so later commands work from anywhere.
 2. Creates a `curodav` system user and the `/srv/curodav` layout (shown below).
 3. Installs `uv` if it's missing.
-4. Writes `/srv/curodav/shared/.env`, the one config file. It sets the database, backup and flairs paths, a random `CC_AUTH_SECRET` and `CC_DEPLOY_MODE=production`, and includes the optional settings as commented-out examples. If the file already exists, it's left untouched.
+4. Writes `/srv/curodav/shared/.env`, the one config file. It sets the database, and backup paths, a random `CC_AUTH_SECRET` and `CC_DEPLOY_MODE=production`, and includes the optional settings as commented-out examples. If the file already exists, it's left untouched.
 5. Writes and enables `curodav.service`.
 6. Builds and starts the first release, the same way `update` does.
 7. **Asks for an admin username.** You can leave it blank to create the account in the browser instead (recommended, because the password is then stored hashed in the database rather than in plain text in `.env`).
@@ -43,7 +43,6 @@ When it finishes, the app listens on port **8000** on all interfaces. Open `http
     deploy.env                    answers from `install --dav`
     data/cache.sqlite             ALL your data
     data/backups/                 backups created from Settings or the CLI
-    data/flairs/                  your own flair photos (see the Flairs page)
 ```
 
 Nothing under `shared/` is touched by an update or a rollback.
@@ -60,7 +59,6 @@ Nothing under `shared/` is touched by an update or a rollback.
 | `update` | Deploys the latest `main`: builds a new release, switches `current` to it, restarts, then health-checks it. If the check fails, it switches back automatically and exits non-zero | yes |
 | `revert` | Switches `current` back to `previous`, restarts and health-checks. It isn't a redo stack, so running it twice doesn't undo the first revert | yes |
 | `status` | Read-only reachability and consistency checks: the Radicale port, the nginx route, the public hostname, and whether the env vars agree | no |
-| `flairs` | Creates `shared/data/flairs/` and adds `CC_FLAIRS_DIR` to `.env`, for installs made before flairs existed | yes |
 | `password-reset` | Asks for the recovery token, a new username and a new password, then restarts the app. See Maintenance & Troubleshooting | yes |
 | `token [--new]` | Prints the recovery token, or replaces it with `--new`. The browser never shows it | yes |
 | `remove` | Deletes the service, the user and **all of `/srv/curodav`, including your data**. Asks you to type `yes` first | yes |

@@ -12,7 +12,6 @@
 - [Deploying with Docker](Deploying-with-Docker)
 - [Configuration](Configuration)
 - [Maintenance & Troubleshooting](Maintenance-and-Troubleshooting)
-- [Flairs](Flairs)
 
 **Changing the code**
 - [Architecture](Architecture)

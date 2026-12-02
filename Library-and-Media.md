@@ -4,9 +4,9 @@ Curodav keeps four related things, and it helps to know which is which before us
 
 ## The Library
 
-The Library is the one list of every work you read, watch or cite: books, manga, articles, web pages, films, TV series, anime and games. Each work appears once, however many notes use it. Open it from the sidebar or at `/library`. It is one list, what you are reading first and the rest by title, as a table or as cover cards. It shows as many works as fit the window, with a pager under them. The search button opens a window with a live list of matches on the left and the search box and filters on the right. Clicking a work opens its window, where status, rating, year, publisher and ISBN are edited in place; Read, Edit and Delete are in its menu.
+The Library is the one list of every work you read, watch or cite: books, manga, articles, web pages, films, TV series, anime and games. Each work appears once, however many notes use it. Open it from the sidebar or at `/library`. It is one list, what you are reading first and the rest by title, as a table or as cover cards. It shows as many works as fit the window, with a pager under them. The search button opens a window with a live list of matches on the left and the search box and filters on the right. Clicking a work opens its window, where every row edits in place and a change saves as it is made; Read and Delete are in its menu.
 
-A work has two halves. The work itself holds the title, authors, original year, kind, status, progress, ratings, keywords, summary and cover. Its editions hold what differs between printings: edition, year of publishing, publisher, place, ISBN, DOI, a link and, for books and manga, the files. Films, series, anime and games have no editions; they keep a single link.
+One entry is one edition with one file. Its window shows the title, author, kind, original year, status, publisher, year of this edition, file, then series, volume and ISBN for books or DOI for articles, keywords and space. Another edition of the same work is an entry of its own, told apart by publisher and year. Films, series, anime and games have no editions; they keep a single link.
 
 ## Media tracking
 
@@ -48,7 +48,7 @@ Any OPDS reader, such as KOReader, Moon+ Reader or Librera, can browse and downl
 
 ## The bibliography
 
-A note's bibliography is the list of works that note cites. Choose them in the note's Bibliography window; for a work with several editions you can cite one edition, and its year and publisher then appear in the reference. Generated endnotes add their work to the bibliography on save. The citation format (Chicago or Academia Română) is set in Settings, Notebook.
+A note's bibliography is the list of works that note cites. Choose them in the note's Bibliography window; an entry's year and publisher appear in the reference. Generated endnotes add their work to the bibliography on save. The citation format (Chicago or Academia Română) is set in Settings, Notebook.
 
 ## Entries
 

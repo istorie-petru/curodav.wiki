@@ -84,15 +84,15 @@ To clean up a library that was imported badly, run Check for duplicates, read th
 
 ## Adding books
 
-Open **Add books** at `/library/add-books` (the address; a menu entry for it is planned) and drop one or many book files at once. For a single book, the **+** in the Library's header opens the usual add window, where **Attached as**, **Local file** attaches a file. Each file becomes an entry and is written into the Calibre library. The title and author are read from inside the file when Calibre's `ebook-meta` command is installed, and otherwise from the file name: `Author - Title.epub` or `Title (Author).epub`.
+Open **Add books** at `/library/add-books` (the address; a menu entry for it is planned) and drop one or many book files at once. For a single book, the **+** in the Library's header opens a new entry, whose **File** row attaches a file. Each file becomes an entry and is written into the Calibre library. The title and author are read from inside the file when Calibre's `ebook-meta` command is installed, and otherwise from the file name: `Author - Title.epub` or `Title (Author).epub`.
 
 Files up to 200 MB are accepted. The formats are the ones Calibre knows: PDF, EPUB, MOBI, AZW3, FB2, CBZ, CBR, CB7, DJVU, TXT, Markdown, DOC, DOCX, ODT, RTF and a few more. Video and audio files are not books and are refused.
 
-To attach a file to an entry that already exists, open its edit window and use the **Attached file** section.
+To attach a file to an entry that already exists, open it and use its **File** row. Any readable file or a link can be attached to an entry that is not a film or game; an entry holds one file.
 
 ## Finding details and covers
 
-Open an entry's edit window and use the **Find details** tab in the side pane. It searches the sources that suit the kind: Open Library for books, Crossref for articles, AniList for anime and manga, TVmaze for series, TMDB and iTunes for films. Pick a result and it fills the window's fields and sets the cover.
+While adding an entry, use **Find details**. It searches the sources that suit the kind: Open Library for books, Crossref for articles, AniList for anime and manga, TVmaze for series, TMDB and iTunes for films. Pick a result and it fills the entry's rows and sets the cover.
 
 In **Settings, Library, Find details** you can switch each source off, and choose whether Find details also sets covers. Films need a TMDB key:
 

@@ -22,7 +22,6 @@ Start here if you want to install Curodav for yourself.
 | [Deploying with Docker](Deploying-with-Docker) | You're installing with Docker Compose |
 | [Configuration](Configuration) | You need to know what an environment variable does, how login works, or how to expose the app safely |
 | [Maintenance & Troubleshooting](Maintenance-and-Troubleshooting) | You're updating, backing up, restoring, resetting a password, or something is broken |
-| [Flairs](Flairs) | You want to add your own default cover photos |
 
 ## Changing the code
 

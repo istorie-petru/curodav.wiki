@@ -14,7 +14,6 @@ A change takes effect only after a restart.
 |---|---|---|
 | `CC_DB_PATH` | `~/.command_center_web/cache.sqlite` | The SQLite database, which holds **all** your data |
 | `CC_BACKUP_DIR` | `backups/` next to the database | Where Settings → Data & Maintenance and the backup CLI write backups |
-| `CC_FLAIRS_DIR` | `flairs/` next to the database | Your own [flair photos](Flairs) |
 | `CC_PHOTO_CACHE_DIR` | `photo_cache/` next to the database | A cache of resized contact photos. It's safe to delete |
 | `CC_DEPLOY_MODE` | `local` | Set to `production` to force the one-time /setup page until an account exists (see [Login](#login)). Both install paths set it for you |
 | `CC_AUTH_USERNAME` / `CC_AUTH_PASSWORD` | unset | Optional: a login account defined in config instead of through /setup. Stored in plain text |

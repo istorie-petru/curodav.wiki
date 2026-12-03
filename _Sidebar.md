@@ -4,6 +4,7 @@
 - [Library, bibliography and media](Library-and-Media)
 - [Setting up the Library](Library-Setup)
 - [Android apps](Android-Apps)
+- [Sound and Pineart](Sound-and-Pineart)
 - [Syncing Pineart](Pineart-Sync)
 
 **Running it**

@@ -1,6 +1,6 @@
 # Android apps
 
-Four apps connect an Android phone to your Curodav server. Each one is version 1.0.
+Five apps connect an Android phone to your Curodav server. Each one is version 1.1.
 
 | App | What it does |
 |---|---|
@@ -8,13 +8,14 @@ Four apps connect an Android phone to your Curodav server. Each one is version 1
 | Curodav Plack | Books, films and series, with a reader |
 | Curodav Sound | Music |
 | Curodav Pineart | Pictures, boards and keywords |
+| Curodav Purse | Money: expenses, accounts and scheduled payments |
 
 ## Before you install
 
 - You need Android 8.0 or newer.
-- The server must run Curodav 5.1.6 or newer.
+- The server must run Curodav 5.1.6 or newer. Purse and the dictionary in Plack need 5.3.0.
 - The phone must reach the server over HTTPS. See [Exposing it safely](Configuration#exposing-it-safely).
-- Notes need the Notebook module switched on, and books, music and pictures need the Library.
+- Notes need the Notebook module switched on, books, music and pictures need the Library, and Purse needs Finance.
 
 The apps keep a cache on the phone. Your data stays on the server.
 
@@ -55,3 +56,7 @@ Sound plays your music in the background. It has playlists and collections, sync
 Pineart shows your pictures as a feed, with boards, links and keywords. Keywords can be grouped into categories and drawn as a graph. Pictures marked as sensitive stay hidden unless you ask for them. You can save a picture shared from another app.
 
 If you already use Pineart, see [Syncing Pineart](Pineart-Sync).
+
+## Curodav Purse
+
+Purse records expenses, income and transfers, offline too, shows account balances and spending by tag, and reminds you of scheduled payments. It has widgets and can be locked. Accounts are made in the web app.

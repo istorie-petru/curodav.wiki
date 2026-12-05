@@ -39,13 +39,13 @@ When it finishes, the app listens on port **8000** on all interfaces. Open `http
   current  -> releases/…          the release systemd runs
   previous -> releases/…          what `revert` switches back to
   shared/
-    .env                          config (root:curodav, 0660)
+    .env                          config (curodav, 0660)
     deploy.env                    answers from `install --dav`
     data/cache.sqlite             ALL your data
     data/backups/                 backups created from Settings or the CLI
 ```
 
-Nothing under `shared/` is touched by an update or a rollback.
+Releases and the installer's own files (`repo_url`, `deploy.env`) belong to root; the app owns its data and `.env`. A rollback or `revert` puts the data back as it was before that update.
 
 ## Commands
 
@@ -56,9 +56,11 @@ Nothing under `shared/` is touched by an update or a rollback.
 | `install --library [--path=DIR]` | Makes the book library folder (default `/srv/curodav-library`) and points the app at it (see below) | yes |
 | `install --ocr [--langs=eng+ron]` | Installs ocrmypdf, tesseract and the language packs, and sets `CC_OCR_LANGS`, so scanned PDFs can be made searchable | yes |
 | `install --voice [--voices=NAME,NAME]` | Installs Piper as a `curodav-piper` service on 127.0.0.1 with the named read-aloud voices (default `en_US-lessac-medium`) and sets `CC_PIPER_URL` | yes |
-| `update` | Deploys the latest `main`: builds a new release, switches `current` to it, restarts, then health-checks it. If the check fails, it switches back automatically and exits non-zero | yes |
-| `revert` | Switches `current` back to `previous`, restarts and health-checks. It isn't a redo stack, so running it twice doesn't undo the first revert | yes |
-| `status` | Read-only reachability and consistency checks: the Radicale port, the nginx route, the public hostname, and whether the env vars agree | no |
+| `install --texign [--dry-run]` | PDF export through [Texign](https://github.com/istorie-petru/texign): TeX Live, the fonts and Texign itself (several GB). On Debian 12 the IBM Plex Math font is downloaded from IBM; `update` then keeps it current | yes |
+| `update [--force]` | Adds missing tools, builds a new release, tries its migrations on a copy of the data, snapshots the data, switches `current`, restarts and health-checks. If the check fails, code and data go back and it exits non-zero. When the latest release is already running, nothing is redeployed unless `--force` | yes |
+| `update --dry-run` | Says what an update would do and tries the migrations on a copy; deploys nothing | yes |
+| `revert [--yes] [--keep-data]` | Switches `current` back to `previous` and restores the data from before that update, so it asks first. There is no redo | yes |
+| `status` | Read-only: the release, the services, missing tools, and the CalDAV checks | no |
 | `password-reset` | Asks for the recovery token, a new username and a new password, then restarts the app. See Maintenance & Troubleshooting | yes |
 | `token [--new]` | Prints the recovery token, or replaces it with `--new`. The browser never shows it | yes |
 | `remove` | Deletes the service, the user and **all of `/srv/curodav`, including your data**. Asks you to type `yes` first | yes |

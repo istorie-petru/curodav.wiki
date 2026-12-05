@@ -116,6 +116,19 @@ All addresses start with `/media/art`.
 | `/keywords/{name}`, `/categories/{name}`, `/rules` | Keywords, categories and graph rules |
 | `/boards`, `/links`, `/profile` | Boards, saved links and the profile |
 
+## Documents
+
+All under `/api/v1/documents`, while the Texign module is on. Reading needs `read:notes` (recipes need `read:files`); building or changing needs `read:notes` and `write:files`.
+
+| Call | Does |
+|---|---|
+| `POST /documents` | Queues a build from a spec, `{"text": ...}` or `{"recipe": name}`; answers 202 |
+| `GET /documents/jobs`, `GET /documents/jobs/{id}` | Recent builds, or one with its state and file |
+| `GET /documents/options` | Allowed choices, defaults and themes |
+| `PATCH /documents/settings` | Changes the defaults |
+| `PUT`, `DELETE /documents/themes/{name}` | Saves or removes a custom theme |
+| `GET /documents/recipes`, `PUT`, `DELETE /documents/recipes/{name}` | Saved specs |
+
 ## Connecting AI tools
 
 The MCP address, `/mcp`, is shown on the same Settings page. It uses the same tokens, or signs in through OAuth.

@@ -18,7 +18,7 @@ Start here if you want to install Curodav for yourself.
 | Page | Read it when |
 |---|---|
 | [Getting Started](Getting-Started) | You want to try it locally, or choose between the two install paths |
-| [Deploying with curodav-ctl](Deploying-with-curodav-ctl) | You're installing on Debian 12 as a systemd service (the recommended path) |
+| [Deploying with curodav-ctl](Deploying-with-curodav-ctl) | You're installing on Debian 13 as a systemd service (the recommended path) |
 | [Deploying with Docker](Deploying-with-Docker) | You're installing with Docker Compose |
 | [Configuration](Configuration) | You need to know what an environment variable does, how login works, or how to expose the app safely |
 | [Maintenance & Troubleshooting](Maintenance-and-Troubleshooting) | You're updating, backing up, restoring, resetting a password, or something is broken |

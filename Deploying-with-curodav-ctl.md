@@ -1,10 +1,10 @@
 # Deploying with curodav-ctl
 
-[`scripts/curodav-ctl`](https://github.com/istorie-petru/curodav/blob/main/scripts/curodav-ctl) installs Curodav as a systemd service on **Debian 12** and handles its whole lifecycle: install, update, rollback and removal. This is the recommended path.
+[`scripts/curodav-ctl`](https://github.com/istorie-petru/curodav/blob/main/scripts/curodav-ctl) installs Curodav as a systemd service on **Debian 13** and handles its whole lifecycle: install, update, rollback and removal. This is the recommended path.
 
 ## What you need
 
-- A Debian 12 machine (bare metal, VM or LXC) where you have `sudo`, and SSH access to it.
+- A Debian 13 machine (bare metal, VM or LXC) where you have `sudo`, and SSH access to it.
 - A plan for reaching it afterward: your LAN, [Tailscale](https://tailscale.com/) (recommended), or a public domain. See [Configuration → Exposing it safely](Configuration#exposing-it-safely).
 - For public phone sync only: a domain whose DNS is managed by Cloudflare. See [Adding phone sync](#adding-phone-sync-install---dav) below.
 
@@ -56,7 +56,7 @@ Releases and the installer's own files (`repo_url`, `deploy.env`) belong to root
 | `install --library [--path=DIR]` | Makes the book library folder (default `/srv/curodav-library`) and points the app at it (see below) | yes |
 | `install --ocr [--langs=eng+ron]` | Installs ocrmypdf, tesseract and the language packs, and sets `CC_OCR_LANGS`, so scanned PDFs can be made searchable | yes |
 | `install --voice [--voices=NAME,NAME]` | Installs Piper as a `curodav-piper` service on 127.0.0.1 with the named read-aloud voices (default `en_US-lessac-medium`) and sets `CC_PIPER_URL` | yes |
-| `install --texign [--dry-run]` | PDF export through [Texign](https://github.com/istorie-petru/texign): TeX Live, the fonts and Texign itself (several GB). On Debian 12 the IBM Plex Math font is downloaded from IBM; `update` then keeps it current | yes |
+| `install --texign [--dry-run]` | PDF export through [Texign](https://github.com/istorie-petru/texign): TeX Live, the fonts and Texign itself (several GB). Where the packages lack the IBM Plex Math font it is downloaded from IBM; `update` then keeps it current | yes |
 | `update [--force]` | Adds missing tools, builds a new release, tries its migrations on a copy of the data, snapshots the data, switches `current`, restarts and health-checks. If the check fails, code and data go back and it exits non-zero. When the latest release is already running, nothing is redeployed unless `--force` | yes |
 | `update --dry-run` | Says what an update would do and tries the migrations on a copy; deploys nothing | yes |
 | `revert [--yes] [--keep-data]` | Switches `current` back to `previous` and restores the data from before that update, so it asks first. There is no redo | yes |

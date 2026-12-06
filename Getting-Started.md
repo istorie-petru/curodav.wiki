@@ -70,7 +70,7 @@ There are two supported install paths, and both run the same app:
 
 | | [curodav-ctl (systemd)](Deploying-with-curodav-ctl) | [Docker Compose](Deploying-with-Docker) |
 |---|---|---|
-| Host | Debian 12 (bare metal, VM or LXC) | Anything with Docker |
+| Host | Debian 13 (bare metal, VM or LXC) | Anything with Docker |
 | Updates | `curodav-ctl update`: a fresh release, health-checked, with an automatic rollback | `git pull` + rebuild in place, no rollback |
 | Radicale | Optional, installed with `install --dav` | Included as a second container |
 | Public HTTPS / phone sync from anywhere | Automated through Cloudflare Tunnel, or your own proxy | Up to you |

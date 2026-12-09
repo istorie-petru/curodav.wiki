@@ -25,7 +25,7 @@ Teaching keeps a teacher's classes, lessons and materials. It keeps no attendanc
 - Students are small contacts with notes of their own.
 - Lesson plans are notes made from a template, with their keywords on a row of their own.
 
-Worksheets are written as blocks: headings, instructions, coloured callouts with an icon, text passages and questions. A question is short or long answer with adjustable answer lines, multiple choice with the right answers ticked, or true or false.
+Worksheets are written as blocks: headings, instructions, coloured callouts with an icon, text passages and questions. A question is short or long answer with adjustable answer lines, multiple choice with the right answers ticked, or true or false. A Blank map block takes a map from [Atlas](Integrated-Apps#atlas) and numbers random places on it for each exam.
 
 The questions and texts of every worksheet form the question bank. A worksheet design picks from the bank by keyword, and Curodav makes as many variants as you need, all in the same format and with the same scoresheet. Worksheets and answer sheets export to PDF, and a course pack gathers a course's syllabus, timetable, bibliography, examinations and calendar into one PDF, leaving the students out.
 

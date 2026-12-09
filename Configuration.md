@@ -46,6 +46,7 @@ On a curodav-ctl server the database is `/srv/curodav/shared/data/cache.sqlite`,
 | `CC_OCR_LANGS` | `eng` | Tesseract language codes for scanned PDFs, joined with `+`. `curodav-ctl ocr install` sets it |
 | `CC_PIPER_URL` | unset | Where the Piper voice service listens, such as `http://127.0.0.1:5150`. Unset means espeak-ng. `curodav-ctl voice install` sets it |
 | `CC_TEXIGN_DIR` | unset | Where Texign is installed, when it is not where `curodav-ctl texign install` puts it |
+| `CC_ATLAS_PYTHON`, `CC_ATLAS_DATA` | unset | Atlas's own Python and its map data folder. `curodav-ctl atlas install` sets them |
 | `CC_PUSH_CONTACT` | built in | A `mailto:` or `https://` contact sent to browser push services. A value set in Settings wins |
 | `CC_SYNCTHING_BIN` | `syncthing` on the path | The Syncthing program Curodav runs |
 | `CC_SYNCTHING_PORT`, `CC_SYNCTHING_GUI_PORT` | `22000`, `8385` | Syncthing's sync port and its control port, which answers on the loopback address only |

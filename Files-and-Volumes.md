@@ -27,6 +27,7 @@ Each folder of C: belongs to an app, and a file dropped there is taken in by tha
 | Videos | MP4, MKV, WebM, MOV and `.srt` or `.vtt` subtitles | Sound and Plack |
 | Pictures | JPEG, PNG, WebP, GIF, AVIF, BMP, SVG | Pineart |
 | Photos | Pictures, HEIC and phone videos | Captures |
+| Maps | Map folders and finished maps: YAML, JSON, SVG, PDF, PNG, JPEG, WebP, `.bib` | Atlas |
 | Templates | Any file | New file from a template |
 
 Inside these folders you can make, rename, move and delete folders of your own, and they take the same kinds of file. Only the top folders keep their names. A file of the wrong kind is refused with a message that says where it belongs.

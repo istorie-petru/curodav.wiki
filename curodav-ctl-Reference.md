@@ -1,13 +1,13 @@
 # curodav-ctl commands
 
-Every command is `curodav-ctl PART ACTION`. `curodav-ctl help` prints them all and `curodav-ctl list` names the parts: core, network, firewall, apps, library, ocr, voice and texign. Everything but `status`, `list` and `help` needs `sudo`. How to install is in [Installing with curodav-ctl](Deploying-with-curodav-ctl).
+Every command is `curodav-ctl PART ACTION`. `curodav-ctl help` prints them all and `curodav-ctl list` names the parts: core, network, firewall, apps, library, ocr, voice, texign and atlas. Everything but `status`, `list` and `help` needs `sudo`. How to install is in [Installing with curodav-ctl](Deploying-with-curodav-ctl).
 
 ## Everything at once
 
 | Command | What it does |
 |---|---|
 | `status [PART...]` | One line per part: installed, running, problems. Read-only and works without sudo; sudo shows a little more |
-| `install all` | Every extra: library, ocr, voice and texign |
+| `install all` | Every extra: library, ocr, voice, texign and atlas |
 | `install PART...` | Those parts, for example `install ocr voice` |
 | `restart all`, `restart PART...` | Restarts the services of core, voice and network |
 | `remove PART...` | Takes those parts away |
@@ -41,7 +41,8 @@ Every command is `curodav-ctl PART ACTION`. `curodav-ctl help` prints them all a
 | `library install [--path=DIR]`, `status`, `remove` | The Calibre library folder of 5.4.0 and earlier. Since 5.4.1 books live in `C:/Books`, so a new server needs nothing here |
 | `ocr install [--langs=eng+ron]`, `status`, `remove` | OCR languages for scanned PDFs (`CC_OCR_LANGS`). `remove` goes back to English only |
 | `voice install [--voices=NAME,NAME]`, `status`, `remove` | Piper as a `curodav-piper` service on 127.0.0.1 with the named voices (default `en_US-lessac-medium`), and `CC_PIPER_URL` |
-| `texign install [--dry-run] [--source=URL\|BUNDLE] [--ref=REF]`, `status`, `remove` | PDF export: TeX Live, the fonts and Texign (several gigabytes). `update` keeps it current. `remove` leaves TeX Live installed and prints the command that removes it |
+| `texign install [--dry-run]`, `status`, `remove` | PDF export: TeX Live and the fonts (several gigabytes), then a test build of the Texign that comes with Curodav. `update` keeps it current. `remove` leaves TeX Live installed and prints the command that removes it |
+| `atlas install [--data=DIR] [--dry-run]`, `status`, `remove` | Maps: Atlas's engine and its map data (about 270 MB, in `/srv/curodav-atlas` by default). `update` refreshes it. `remove` keeps the maps and the data |
 
 ## What `deploy.env` holds
 

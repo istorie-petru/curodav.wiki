@@ -81,7 +81,8 @@ Without curodav-ctl, set the address in Settings, Web apps. A host name starting
 |---|---|
 | `sudo curodav-ctl ocr install --langs=eng+ron` | More OCR languages for scanned PDFs |
 | `sudo curodav-ctl voice install --voices=en_US-lessac-medium,ro_RO-mihai-medium` | Natural read-aloud voices: Piper as a `curodav-piper` service on 127.0.0.1 |
-| `sudo curodav-ctl texign install` | PDF export: TeX Live, the fonts and Texign (several gigabytes) |
+| `sudo curodav-ctl texign install` | PDF export: TeX Live and the fonts (several gigabytes) for the Texign that comes with Curodav |
+| `sudo curodav-ctl atlas install` | Maps: Atlas's engine and its map data (about 270 MB) |
 | `sudo curodav-ctl install all` | All of the extras |
 
 `install` and `update` already add, when they are missing, the tools the reader uses: `calibre` for converting Word, OpenDocument, RTF, text and CBR books, `libreoffice-writer` for old `.doc` files, `poppler-utils` for PDF search, `ocrmypdf` with English tesseract data, and `espeak-ng` as the basic voice. A failed tool install only prints a warning, so an update never stops on it. See [Setting up the Library](Library-Setup).

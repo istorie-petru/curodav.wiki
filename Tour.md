@@ -26,6 +26,7 @@ The sidebar opens the apps. Its order, and which apps show, are set in Settings,
 | Finance | Accounts and transactions |
 | Accounts | A password vault |
 | University and Teaching | Study and teaching modules. See [Study and teaching](Study-and-Teaching) |
+| Documents and Atlas | PDF exports with Texign, and maps. See [Integrated apps](Integrated-Apps) |
 
 The avatar at the top right opens a menu with Home, Settings, Logs and Backup, and links to the web apps. The plus button next to it adds anything from anywhere, and `Ctrl+K` searches every app.
 
@@ -41,7 +42,7 @@ Three apps have their own layout and can have their own address, such as `sound.
 
 ## Modules
 
-Some parts are modules that you switch on in Settings, Modules: Notebook, Library, Finance, Accounts, University, Teaching, Captures and Texign. A module that is off has no pages, no sidebar entry and no API routes.
+Some parts are modules that you switch on in Settings, Modules: Notebook, Library, Finance, Accounts, University, Teaching, Captures, Texign and Atlas. A module that is off has no pages, no sidebar entry and no API routes.
 
 ## The phone apps
 

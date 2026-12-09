@@ -55,7 +55,8 @@ assets/            default pictures seeded on first run
 | Curodav Markdown | `notebook_markdown*.py` | One dialect; see the notes Markdown feature document |
 | Citations, entries, mentions | `citation_formats.py`, `citation_handles.py`, `biblatex.py`, `notebook_mentions.py`, `notebook_fields.py` | Register the citation routers before the notebook one |
 | Templates and versions | `note_templates.py`, `note_versions.py` | Templates are files in `Templates/Notes` |
-| Export | `notebook_export.py`, `notebook_latex.py`, `texign/` | Builds run in the Texign worker, never in a request |
+| Export and Documents | `notebook_export.py`, `notebook_latex.py`, `texign/` | Builds run in the Texign worker, never in a request |
+| Atlas | `atlas/` (engine, repo root), `webapp/src/atlas/` (engine, maps, jobs, worker, page) | The map maker runs on 127.0.0.1 and is framed inside the page |
 
 ## Library and media
 

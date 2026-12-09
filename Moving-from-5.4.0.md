@@ -34,19 +34,22 @@ The explorer's root lists volumes instead of Collections and Home. C: is the old
 
 Curodav no longer uses Radicale or DAVx5. Curodav Mini carries contacts and the calendar, and can write a read-only copy of them into Android.
 
-On a curodav-ctl server, the update retires Radicale once by itself:
+On a curodav-ctl server, the first update retires Radicale once by itself:
 
-- Items changed on a phone through DAVx5 that Curodav does not have are brought in. Older ones that are missing are written to `radicale-leftovers.ics` and `.vcf` in the backup folder for you to check.
-- `/srv/radicale` is archived into the backup folder and kept on disk.
-- The Radicale service is stopped and removed, and nginx drops its `/radicale/` route.
+- It brings in, matched by UID, whatever Radicale holds that Curodav does not have yet. Anything you deleted in Curodav stays deleted. Items older than 2026-08-07, or unclear ones, go to `backups/radicale-leftovers.ics` and `.vcf` for you to check, with `radicale-import.txt` as the report.
+- It packs `/srv/radicale` into `backups/radicale-retired-<date>.tar.gz`. The folder itself stays on disk.
+- It removes the Radicale service and the nginx `/radicale/` route, backing up the old site first, and clears the `CC_RADICALE_*` lines from `.env`.
 
-The `CC_RADICALE_*`, `CC_SYNC_INTERVAL` and `CC_*_COLLECTION` variables are ignored and can be deleted from `.env`. A published list keeps its public read-only link; a private one has no link any more.
+If the import fails, Radicale keeps running and the next update tries again. `curodav-ctl radicale` commands now only say that Radicale was retired. The `CC_SYNC_INTERVAL` and `CC_*_COLLECTION` variables are ignored. A published list keeps its public read-only `.ics` or `.vcf` link; a private one has no link any more.
 
-On Docker, bring in what a phone changed with:
+On Docker, or by hand, run the import yourself. Add `--dry-run` to see what it would do first:
 
 ```bash
-docker compose run --rm app python -m src.radicale_import /path/to/collections
+docker compose run --rm -v docker_radicale_data:/radicale:ro app \
+  uv run python -m src.radicale_import /radicale/collections --out /data/backups
 ```
+
+On the phone, switch on Calendar in Android in Curodav Mini (More, Contacts, Settings). Once it is on, DAVx5 can be uninstalled.
 
 ### Scheduled payments are gone
 

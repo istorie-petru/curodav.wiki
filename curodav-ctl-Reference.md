@@ -67,4 +67,4 @@ The flag forms of 5.4.0 and earlier are gone, with no aliases:
 | `install --library`, `--ocr`, `--voice`, `--texign` | `library install`, `ocr install`, `voice install`, `texign install` |
 | `password-reset`, `token [--new]` | `login reset`, `login token [--new]` |
 | `remove` | `remove all`, or `remove core` |
-| `radicale install`, `password`, `status`, `remove` | Gone with Radicale; see [Moving from 5.4.0](Moving-from-5.4.0) |
+| `radicale install`, `password`, `status`, `remove` | Radicale is retired; these only say so. See [Moving from 5.4.0](Moving-from-5.4.0#radicale-is-retired) |

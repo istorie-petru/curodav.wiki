@@ -54,5 +54,5 @@ Settings has five groups:
 - General holds your profile, notifications, time zone, wording, theme and the sidebar.
 - Core holds the calendar, tasks, spaces and tags.
 - Modules switches modules on and off and holds their settings.
-- Connections pairs phones and computers, makes volumes from Syncthing folders and connects AI tools.
+- Connections pairs phones and computers, holds the On Android row, makes volumes from Syncthing folders and connects AI tools.
 - Data holds backups, export and import, maintenance, published lists and logs.

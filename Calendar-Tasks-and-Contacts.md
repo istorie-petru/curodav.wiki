@@ -36,7 +36,12 @@ Contacts has a list grouped by tag and a page for each person: home and work pho
 
 Curodav Mini shows your agenda, tasks, habits, calendar and contacts, with widgets for the agenda, the month, habits and notes. Tasks, habit days and contacts can be changed offline and are sent later.
 
-Two switches in Mini's settings write a copy of your contacts and events into Android, in a Curodav account and calendar of their own, so the phone's own apps show them. The copy is read-only: change things in Mini or in the browser. Radicale and DAVx5 are no longer used for this.
+Mini can also put your calendar and contacts into Android, in a Curodav account of their own, so the phone's own apps show them. The switches are in Mini under More, Contacts, Settings.
+
+- Calendar in Android syncs both ways, every six hours and soon after an edit. An event changed in the phone's Calendar app goes to the server. Classes and exam dates that the server protects are put back, with a note under the switch, and a repeating event made on the phone stays on the phone.
+- Contacts in Android is a one-way copy: change contacts in Mini or in the browser.
+
+Radicale and DAVx5 are no longer used. Settings, Connections has an On Android row instead.
 
 ## Sharing a calendar with someone
 

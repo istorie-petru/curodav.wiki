@@ -42,7 +42,7 @@ The app that scans the code gives every other installed Curodav app its own acce
 
 Mini is the everyday app. Today shows the agenda, tasks and habits; Notes writes notes in Markdown, offline too; Files browses the volumes, opening at C:; and More holds the calendar and contacts. It makes its own reminders, and while it does, your browsers stop getting the same ones.
 
-Two switches in its settings write a read-only copy of your contacts and events into Android, in a Curodav account and calendar of their own, so the phone's own apps show them.
+It can put your calendar into Android, synced both ways, and a read-only copy of your contacts, in a Curodav account of their own, so the phone's own apps show them. See [Calendar, tasks and contacts](Calendar-Tasks-and-Contacts#on-the-phone).
 
 ### Curodav Plack
 

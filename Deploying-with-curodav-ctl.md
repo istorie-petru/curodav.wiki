@@ -76,6 +76,7 @@ Every command is `curodav-ctl PART ACTION`. `curodav-ctl help` prints them all a
 | `logs PART [-f]` | The last 200 lines of a part's service log (core, voice, radicale, network); `-f` follows it |
 | `login reset` | Asks for the recovery token, a new username and a new password, then restarts the app. See Maintenance & Troubleshooting |
 | `login token [--new]` | Prints the recovery token, or replaces it with `--new`. The browser never shows it |
+| `adopt` | Reads how the server is set up, also by hand, into `deploy.env`; `update` runs it once by itself (see below) |
 | `remove core` | Deletes the service, the user and **all of `/srv/curodav`, including your data**. The book library, Radicale and the network side stay |
 
 `sudo curodav-update` is the short form of `update`: `--dry-run`, `--force`, `--self` and `--revert` work the same.
@@ -108,7 +109,15 @@ The flag forms of earlier versions are gone. What replaces each:
 | `password-reset`, `token [--new]` | `login reset`, `login token [--new]` |
 | `remove` | `remove all` (or `remove core`) |
 
-A server still on an older `curodav-ctl` needs nothing special: `sudo curodav-update` hands over to the new one, which fetches its parts once.
+### Coming from 5.4.0 or older
+
+A server still on an older `curodav-ctl` needs nothing special. `sudo curodav-update` hands over to the new one, which fetches its parts once (if GitHub is out of reach it says so, changes nothing, and `sudo curodav-ctl self-update` finishes the job later). After that first update it runs `adopt` by itself, once:
+
+- it reads how the server is set up, also what was done by hand: the domain and the tunnel that really runs, every host the tunnel routes to Curodav, the web apps' addresses from Settings, Web apps, and the Radicale user;
+- it writes that down in `deploy.env`, which is the only thing it changes;
+- it prints what it found, what changed in the commands, and `status`.
+
+`sudo curodav-ctl adopt` runs it again at any time. A tunnel route to another service (an SSH host, say) is listed and kept. When `network setup`, `apps add` or `radicale install` rewrite a configuration, the old file is kept first: `/etc/cloudflared/config.yml.bak-*`, `/etc/nginx/curodav-site.bak-*` and `/srv/radicale/config.bak-*`.
 
 ## Reaching it from outside (`network setup`)
 

@@ -1,91 +1,90 @@
 # Architecture
 
-This is the rulebook: how the data model works, how a feature gets built, and the design-system contract every screen follows. Read it before touching code in `webapp/`, the app's sole client. To find the files for a specific feature, see the [Feature Map](Feature-Map). If something here conflicts with what you remember from an older version of the app, this document wins — this app has been rebuilt more than once, and this describes what exists today.
+This page is the map of how Curodav is built and the rules that hold it together. Read it before touching code in `webapp/`. The files behind each feature are in the [Feature map](Feature-Map), and module work is in [Modules](Modules). When this page and the code disagree, the code is right; please fix the page.
 
-The guiding rule, stated once so it can be referenced everywhere else: **tasks, events, and contacts are the primary objects. A shelf is a name they point at, not an entity with its own lifecycle.** Everything else, including Groups, Projects and Published Lists, is a *behavior* over that pool, never a new kind of object. And: prefer deleting code over extending it; never grow a compatibility layer alongside a new one.
+## The shape of the system
 
-## 1. The data model
+Curodav is one FastAPI app with one SQLite database and one file tree. Everything else talks to it: the main web app, the web apps Sound, Pineart and Captures, the Android apps through `/api/v1`, and AI assistants through `/mcp`.
 
-### 1.1 The universal pool
-
-`tasks`, `events`, and `contacts` are plain SQL rows — one pool per type, never partitioned by "which calendar/list this lives in." Creating a task never requires picking a list. These rows aren't tied to Radicale directly (no `href`/`etag`/`calendar_path`); the app is a single central server and the web UI is the only way in, so there's no multi-device-via-Radicale problem to solve for the base pool. Every row still carries enough shape to serialize into a valid iCalendar/vCard object on demand, for export and for Published Lists (below), but ordinary reads and writes never touch Radicale at all.
-
-### 1.2 Shelves — the one organizing mechanism
-
-Everything that used to be "which calendar, which list, which tag, which project, which space" is now one mechanism:
-
-- **`object_labels`** — the only join table (object type, object id, shelf name). A shelf's name is the key, not a surrogate id something holds a hard reference to. A shelf isn't created or deleted as its own workflow; "deleting" one just means nothing points at it anymore.
-- **`label_config`** — optional, sparse settings keyed by name (color, icon, description, parent, whether it generates a page). A shelf with none of this still works fine — default color, no generated page, just a name.
-- Shelves can nest for organization, and a shelf can generate its own page. A generated page aggregates only what's *directly* tagged with that shelf, never transitively through a parent.
-
-**Rule of thumb:** don't reintroduce per-calendar/per-list partitioning, and never give a shelf a delete endpoint or a lifecycle of its own — it empties naturally once nothing points at it.
-
-### 1.3 Radicale's one job: Published Lists
-
-Radicale (CalDAV/CardDAV) is not the source of truth for the base pool — see 1.1. It's used for exactly one feature: **Published Lists**, a saved shelf filter that materializes into a real Radicale collection with a syncable URL, so a phone calendar app can subscribe to just the events matching that filter. Materialization is diff-based and runs on a periodic background tick, not on every write.
-
-### 1.4 Local-only modules
-
-Anything that isn't a synced object or a shelf is a plain local table, tied into the pool only through `object_labels` (task checklist items, per-task completion records, and similar). The rule: if new data can be derived from the pool, or is a preference/annotation, keep it local-only. If it genuinely needs to sync, it has to round-trip through a real iCalendar/vCard property — extend the existing pool, don't invent a parallel synced store.
-
-### 1.5 What's deliberately not here
-
-A few capabilities that an earlier, now-deleted desktop client had were consciously not carried forward: file attachments, and a general links/backlinks graph beyond curated task↔event relations. The in-app search (`Ctrl/Cmd-K`, `routers/search.py` + `static/command_palette.js`) searches the pool; it isn't a general command system. These are documented decisions, not gaps waiting to be filled by accident.
-
-## 2. How a feature gets built
-
-A feature is a vertical slice, built in this order:
-
-1. **`db/`** — schema plus accessor functions only, split by feature (`db/tasks.py`, `db/notebook.py` and so on, all re-exported by `db`). No HTTP, no templates. Functions take a connection as their first argument, commit internally, and read/write plain dicts (never a custom row class or an ORM object).
-2. **`src/<feature>.py`** *(optional)* — pure logic with no I/O, unit-testable in isolation. Anything that's genuinely "just math" (streak calculation, recurrence expansion, layout packing) lives here, never inline in a route handler where a test can't reach it without a full request.
-3. **`routers/<feature>.py`** — the HTTP surface. Reads use a database dependency; writes redirect back to the page the user came from (a plain HTML form never re-renders itself directly).
-4. **`templates/<feature>.html`** — server-rendered Jinja, extending the shared page shell, built from the same shared UI primitives (cards, buttons, tables) every other page uses. A create/edit template is built to work both as a full page and as an in-place modal dialog.
-5. **`static/<feature>.js`** *(optional)* — progressive enhancement only. The page has to be fully usable with JavaScript off; JS adds drag/resize/live-update behavior on top.
-
-A feature is one folder slice: a `db/` accessor, an optional pure module, a router, a template, optional JS, and its own test file. Don't spread one feature across unrelated files, and don't bolt new behavior onto an unrelated screen's template.
-
-## 3. Look and feel — the design-system contract
-
-The whole app is styled from one token file (`webapp/src/static/style.css`), following Google's Material You (M3) design language.
-
-- **Colors come from design tokens**, never a hard-coded hex value in a template — with one deliberate exception: the fixed calendar and label-tag color palettes, since those are user-chosen identity colors that need to look the same in light and dark mode. Everything that reads them reads the token variable, never the literal hex.
-- **Shape:** buttons and the segmented control are fully rounded (pill-shaped); cards use a large, soft corner radius; dialogs are slightly less rounded than cards.
-- **Theming** is a single attribute the whole page reads, toggled by the theme switcher — every component provides both a light and a dark value.
-- **Density wins.** This is a data-dense personal tool: compact tables, tight body text, a small consistent spacing scale. Don't add generous whitespace "to look nicer" — keep the rhythm.
-- **One canonical pattern per UI piece, app-wide.** Cards, buttons, forms, tables, modals, tags, toolbars, and empty states each have exactly one accepted shape. See the [UI Design Guide](UI-Design-Guide) for the actual catalog — a new variant is a rare, deliberate exception, not a shortcut.
-
-Shared input patterns (a tile picker, a segmented control, a color-swatch popover, a chip multiselect, a numeric stepper) live in the shared modal/form components, reused everywhere rather than rebuilt per form.
-
-### Modal windows
-
-Every modal in the app follows one shape: a plain title, a body that's either a form (`.card` > `.field-grid`) or a stack of read-only detail cards, and a shared footer component (back link, optional delete, optional primary action — confirm always on the right). A destructive action reached from a modal footer is never a bare button; it's either reversible with an undo path, or shows an explicit confirmation before it runs. A modal only gets a custom body shape (a two-pane builder, a bespoke uploader) when neither of the two standard shapes actually fits — and it still gets the standard footer.
-
-## 4. Navigation and the app shell
-
-Home, Calendar, Planner (the Week view), Tasks, Habits, Contacts, Search, and Settings are the app's top-level destinations (`templates/base.html`). Settings is a hub that links out to management pages (Shelves, Published Lists, and so on) rather than duplicating their forms. A generated shelf page is reached from wherever it's linked, not from the tab bar itself.
-
-**Rule:** a new screen hangs off an existing tab, or off Settings' hub — it doesn't get a new top-level destination.
-
-## 5. Server-confirmed, lightweight page updates
-
-Most actions in the app (creating a task, checking off a habit, dragging a calendar block) update just the affected part of the page instead of a full reload, using plain `fetch()` calls against the same server-rendered templates the full page already uses — never a client-side framework re-implementing what the server already renders. The pattern everywhere: submit a write, wait for the server to confirm it actually happened, then re-fetch just the affected region's HTML and swap it in. Nothing about where a row belongs (sorted position, which section, pagination) is ever guessed on the client — that's always computed server-side and re-fetched, because guessing it client-side is exactly how two surfaces drift out of sync with each other. Every write endpoint still has a plain form-submit fallback for when JavaScript is off, so nothing depends on this layer being present.
-
-## 6. Feature lifecycle and testing
-
-Every feature gets a test file. Tests seed data, call the router function directly (no real browser involved), and assert on the observable result and what actually landed in the database — testing the outcome, not the internal plumbing. The whole suite has to be green before a change counts as done:
-
-```bash
-cd webapp && PYTHONPATH=src uv run python -m pytest -q
+```
+webapp/src/
+  main.py, config.py, deps.py   startup, settings, the request's database connection
+  db/                           schema and accessors, one module per area
+  migrations*.py                numbered, idempotent schema and data changes
+  <feature>.py                  logic: pure where it can be, with I/O where it must
+  routers/                      the HTTP surface: pages, windows, /api/v1, /mcp
+  templates/                    Jinja pages and partials
+  static/                       plain JavaScript and CSS, bundled without a build step
+  texign/                       a module in a package of its own
 ```
 
-Deleting a feature deletes or rewrites the tests that exercised it in the same change — there's no such thing as an orphaned test file left behind on purpose.
+The app runs as one worker process. Module workers, such as Texign's build worker, are separate processes that the app starts and stops.
 
-## 7. Don't / never
+## Two kinds of data
 
-- **No compatibility layer.** Migrate and delete the superseded path; don't keep two versions of the same thing alive side by side.
-- **Don't reintroduce per-calendar/per-list partitioning** on tasks, events, or contacts — organization is 100% by shelf.
-- **Don't give a shelf a delete endpoint or a lifecycle** — see 1.2.
-- **Don't grow the navigation** — new screens attach to an existing tab or Settings' hub.
-- **Don't store a value that can be computed on read** (a progress percentage, a streak count) — compute it fresh every time.
-- **Don't hard-code a color** where a design token already exists.
-- **Never commit secrets** — credentials come from the environment or a local `.env` file, never from source.
+### Files are the truth
+
+Books, articles, notes, music, films, pictures and photos are real files in the file tree (`files/` next to the database). The database indexes them and never keeps a second copy. Decided in December 2026 as "one data, one place":
+
+- A change made on disk, by Syncthing or by another program, is followed: a rename or move keeps the item, a deletion bins it.
+- A change made in the app is written to the file.
+- `file_tree` records what the app wrote and where it is now, so the app only ever removes its own files.
+- If most files of a folder vanish at once, the app takes it as a broken sync and writes them again instead of deleting items.
+
+Notes are the clearest case. `notes_files.py` matches a file to its note by path, then inode, then content, then name, and keeps both sides in step. When both changed, the later wins and the other becomes a version; no conflict is ever shown.
+
+### Records live in the database
+
+Tasks, events, habits, contacts, transactions, tracked films and the module records are rows in the database only, with no copies in the tree. They are plain rows in one pool per type, never split by calendar or list.
+
+## Spaces and tags
+
+Everything is organised by spaces and tags. A tag belongs to at most one space, and an item takes its space from its tags; a form refuses tags from two spaces. Library entries have a space only, notes usually both, and contacts tags plus a space of their own. The join table is `object_labels`; tag settings (colour, icon) are optional and sparse. For notes, the space and tag are also the folders the file sits in.
+
+## Modules
+
+A module is a part of Curodav that can be switched off: Notebook, Library, Finance, Accounts, University, Teaching, Captures and Texign. A module registers itself once, with its routers, the file types it opens in the explorer, an optional page type and an optional worker process. Core code never names a module. A switched-off module has no pages and its API routes answer 404. See [Modules](Modules).
+
+## How a feature is built
+
+A feature is a vertical slice:
+
+1. `db/` holds the schema and accessors. A function takes the connection first, commits itself, and reads and writes plain dicts.
+2. A logic module holds the rules. Anything that is just calculation (recurrence, streaks, layout, citation formats) is pure and unit-tested.
+3. A router is the HTTP surface. It runs no SQL and reads no clock: it calls accessors and `clock.py`.
+4. A template renders the page or window, built from the shared partials.
+5. Optional JavaScript adds behaviour on top.
+6. A test file covers it.
+
+## Pages and updates
+
+Pages are rendered on the server. A change is sent with `fetch`, the server confirms it, and the page swaps in the affected region's fresh HTML. The server decides order, sections, paging and what counts as overdue; the client never guesses. A plain form post still works and redirects to a fresh page.
+
+Views edit in place: a row of a view opens where it is and saves as it changes. Edit windows are retired, except the Accounts vault. A window over the page shows a note, an article or a record.
+
+## The client side
+
+There is no JavaScript framework and no build step at run time. `scripts/build_static_bundle.py` joins the scripts every page loads into three committed bundles, and a core test fails when a bundle is stale. The Tiptap editor is one vendored bundle built from `tools/editor-bundle/`. Shared pieces used by every web app (menus, windows, toasts, the theme, the music player, the video controls) live in `static/ui/`.
+
+Icons are Lucide, at 16 pixels. One set of tokens, fonts, buttons and inputs is shared by every web app, while each app keeps its own layout. Themes (Fidelity, Nord, Gruvbox, Black, White) are stored per account and read by every app. See the [UI design guide](UI-Design-Guide).
+
+## The API and MCP
+
+`/api/v1` is for apps and scripts, with tokens that carry scopes. `/mcp` serves the same functions to AI assistants, signed in with OAuth or a token. Both call the same plain functions as the web pages, so a rule is enforced once. No API or MCP call deletes a note or an entry, and Teaching is read-only. See [API and AI connector](API).
+
+## Background work
+
+Long work never runs inside a request. Imports, scans, lookups and care runs are jobs with progress shown in a toast that stays across pages. Watchers follow the Music, Photos and Notes folders a few seconds after a change. Curodav runs its own Syncthing, on the loopback address, with an API key it makes.
+
+## Migrations
+
+Schema and data changes are numbered migrations, run once at startup, never edited after release, and safe to run twice. A migration that reshapes data backs the database up first. `python -m src.migrations check <db>` tries the pending ones on a copy, which is what `curodav-ctl update` does before every deploy. Migrations 172 (notes as files) and 173 (books out of Calibre) are the newest large ones.
+
+## Hard rules
+
+- No compatibility layers: migrate and delete the old path.
+- Do not store what can be worked out on read, such as a balance, a streak or a progress percentage.
+- Every route needs a login unless it is on the short public list. No per-route opt-outs.
+- Secrets come from the environment or the secrets file, never from source or the database.
+- Nothing typed by a user reaches LaTeX, SQL or HTML unescaped.
+- No new dependency or vendored code without asking first.

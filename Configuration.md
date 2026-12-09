@@ -1,59 +1,77 @@
 # Configuration
 
-All configuration comes from environment variables, which [`webapp/src/config.py`](https://github.com/istorie-petru/curodav/blob/main/webapp/src/config.py) reads at startup. Where you set them depends on the install path:
+Curodav reads its configuration from environment variables at startup ([`webapp/src/config.py`](https://github.com/istorie-petru/curodav/blob/main/webapp/src/config.py)). Most settings, though, are made in the app, under Settings, and kept in the database. Where to set the variables depends on the install path:
 
-- **curodav-ctl:** `/srv/curodav/shared/.env`. Edit it, then run `sudo curodav-ctl restart core`.
-- **Docker:** `services.app.environment` in `docker-compose.yml`, or `deploy/docker/.env` for the values the compose file already reads from there. Then run `docker compose up -d`.
-- **Local run:** export the variables in your shell before `./run.sh`.
+- curodav-ctl: `/srv/curodav/shared/.env`. Edit it, then run `sudo curodav-ctl restart core`.
+- Docker: `services.app.environment` in `docker-compose.yml`, then `docker compose up -d`.
+- A local run: export them in your shell before `./run.sh`.
 
 A change takes effect only after a restart.
 
-## Variables
+## Names
+
+Every variable has two names. `CURODAV_DB_PATH` and `CC_DB_PATH` mean the same, and the `CURODAV_` name wins when both are set. The tables below use the short `CC_` names, which older installs already have in their files.
+
+## Where things are kept
 
 | Variable | Default | What it does |
 |---|---|---|
-| `CC_DB_PATH` | `~/.command_center_web/cache.sqlite` | The SQLite database, which holds **all** your data |
-| `CC_BACKUP_DIR` | `backups/` next to the database | Where Settings → Data & Maintenance and the backup CLI write backups |
-| `CC_PHOTO_CACHE_DIR` | `photo_cache/` next to the database | A cache of resized contact photos. It's safe to delete |
-| `CC_DEPLOY_MODE` | `local` | Set to `production` to force the one-time /setup page until an account exists (see [Login](#login)). Both install paths set it for you |
-| `CC_AUTH_USERNAME` / `CC_AUTH_PASSWORD` | unset | Optional: a login account defined in config instead of through /setup. Stored in plain text |
-| `CC_AUTH_SECRET` | generated once, stored in the database | The key that signs session cookies. Changing it logs everyone out |
-| `CC_RADICALE_URL` | `http://127.0.0.1:5232/devuser/` | Where the app reaches Radicale. **Keep it a loopback/internal address**, even on a public deploy |
-| `CC_RADICALE_USER` / `CC_RADICALE_PASSWORD` | `devuser` / `devpass` | Radicale credentials. The defaults are for local development only |
-| `CC_RADICALE_PUBLIC_URL` | unset | The public Radicale address shown on the Published Lists page, e.g. `https://app.example.com/radicale/curodav/`. It's only displayed, never used for the app's own sync |
-| `CC_CALENDAR_COLLECTION` / `CC_TASKS_COLLECTION` / `CC_CONTACTS_COLLECTION` | `calendar` / `tasks` / `contacts` | Radicale collection names |
-| `CC_SYNC_INTERVAL` | `60` | Seconds between rebuilds of Published List feeds in Radicale |
-| `CC_PUSH_CONTACT` | built-in default | A `mailto:` or `https://` contact sent to browser push services. A value set in Settings takes precedence |
-| `CC_LIBRARY_PATH` | unset | The book library folder, used when none is chosen in Settings, Library. `curodav-ctl library install` sets it. See [Setting up the Library](Library-Setup) |
-| `CC_OCR_LANGS` | `eng` | Tesseract language codes, joined with `+`, used to make scanned PDFs searchable. `curodav-ctl ocr install --langs=eng+ron` sets it |
-| `CC_PIPER_URL` | unset | Where the Piper read-aloud service listens (`http://127.0.0.1:5150`). Unset means espeak-ng. `curodav-ctl voice install` sets it |
-| `CC_ENV_FILE` | unset | Set by the curodav-ctl systemd unit so Settings can write account changes back to `.env`. Don't set it yourself |
+| `CC_DB_PATH` | `~/.curodav/curodav.sqlite` | The database: records and the index of your files |
+| `CC_FILES_DIR` | `files/` next to the database | The file tree with your volumes |
+| `CC_BACKUP_DIR` | `backups/` next to the database | Where backups are written |
+| `CC_PHOTO_CACHE_DIR` | `photo_cache/` next to the database | Resized contact photos. Safe to delete |
+| `CC_ACCOUNTS_FILE` | `accounts.kdbx` next to the database | The password vault |
+| `CC_SERVICES_FILE` | `services.toml` next to the database | Where module workers find outside services |
+| `CC_MUSIC_DIR` | unset | On a local build only, links the Music folder to a folder you already have |
 
-If you don't set the Radicale variables, you can also enter a Radicale connection on the /setup page or in Settings. It's saved in the database and takes effect after a restart. Environment variables always take precedence over values saved there.
+On a curodav-ctl server the database is `/srv/curodav/shared/data/cache.sqlite`, and the rest sits beside it.
+
+## Login and deployment
+
+| Variable | Default | What it does |
+|---|---|---|
+| `CC_DEPLOY_MODE` | `local` | `production` forces the one-time setup page until an account exists. Both install paths set it |
+| `CC_HOST` | see below | The address the app listens on. A local run without a login listens on 127.0.0.1 only; otherwise all addresses |
+| `CC_AUTH_USERNAME`, `CC_AUTH_PASSWORD` | unset | A login set in the configuration instead of the setup page. Stored in plain text, so the setup page is better |
+| `CC_AUTH_SECRET` | made once and stored | The key that signs session cookies. Changing it logs everyone out |
+| `CC_SKIP_AUTH` | unset | `1` skips the login for one local run, on the loopback address only. `./run.sh skipauth` sets it |
+| `CC_ENV_FILE` | unset | Set by the curodav-ctl service so Settings can write account changes back to `.env`. Do not set it yourself |
+
+## Features
+
+| Variable | Default | What it does |
+|---|---|---|
+| `CC_MODULES` | unset | Modules forced on, for example `notebook,library,finance,academic,teaching,captures,accounts,texign`. Otherwise Settings, Modules decides |
+| `CC_MAX_UPLOAD_MB` | a quarter of the free disk, between 512 and 4,096 | The largest single upload |
+| `CC_OCR_LANGS` | `eng` | Tesseract language codes for scanned PDFs, joined with `+`. `curodav-ctl ocr install` sets it |
+| `CC_PIPER_URL` | unset | Where the Piper voice service listens, such as `http://127.0.0.1:5150`. Unset means espeak-ng. `curodav-ctl voice install` sets it |
+| `CC_TEXIGN_DIR` | unset | Where Texign is installed, when it is not where `curodav-ctl texign install` puts it |
+| `CC_PUSH_CONTACT` | built in | A `mailto:` or `https://` contact sent to browser push services. A value set in Settings wins |
+| `CC_SYNCTHING_BIN` | `syncthing` on the path | The Syncthing program Curodav runs |
+| `CC_SYNCTHING_PORT`, `CC_SYNCTHING_GUI_PORT` | `22000`, `8385` | Syncthing's sync port and its control port, which answers on the loopback address only |
+
+Variables of 5.4.0 that are no longer read: `CC_RADICALE_URL`, `CC_RADICALE_USER`, `CC_RADICALE_PASSWORD`, `CC_RADICALE_PUBLIC_URL`, `CC_SYNC_INTERVAL` and the three `CC_*_COLLECTION` names. They can stay in an old `.env`; they are ignored.
 
 ## Login
 
-Curodav has exactly one user account, and there are no roles or sharing.
+Curodav has one user account, with no roles and no sharing.
 
-| Situation | Behavior |
+| Situation | What happens |
 |---|---|
-| `CC_DEPLOY_MODE=production` (both install paths) with no account yet | Every page redirects to **/setup**, where you create the account. The password is stored hashed (PBKDF2) in the database |
-| An account exists (from /setup, Settings, or `CC_AUTH_USERNAME`+`CC_AUTH_PASSWORD`) | Every page and API route requires login |
-| `CC_DEPLOY_MODE=local` (local runs) with no account | The app is **open to anyone who can reach it**, and a warning is logged at startup |
+| `CC_DEPLOY_MODE=production` and no account yet | Every page leads to the setup page, where you make the account. The password is stored hashed |
+| An account exists | Every page and API route needs a login |
+| A local run with no account | The app is open, and listens on 127.0.0.1 only |
 
-Some details worth knowing:
-
-- If both the env-var pair and a database account exist, either one logs you in.
-- You can change the password in **Settings → General → Account**.
-- Sessions last 30 days. After **5 failed logins from one IP within 15 minutes**, that IP is blocked from logging in until the window passes. There's no CAPTCHA and no permanent lockout.
-- These paths are always reachable without logging in: `/login`, `/health`, `/static/…`, and a Published List's public link under `/public/…`, which is public on purpose.
-- The app sends standard security headers and checks the Origin/Referer of state-changing requests (CSRF protection).
+- Each web app (Sound, Pineart, Captures) on its own host name signs in on its own, with the same user name and password.
+- Sessions last 30 days. After 5 failed logins from one address within 15 minutes, that address must wait for the window to pass.
+- Always reachable without a login: `/login`, `/health`, `/static/…` and a published list's public link under `/public/…`.
+- The app sends standard security headers and checks the origin of every request that changes something.
 
 ## Exposing it safely
 
-The app has **no TLS of its own**, so anything between your browser and the server can read the traffic, including the login cookie. Choose one of these:
+The app has no TLS of its own, so anything between your browser and the server could read the traffic, including the login cookie. The phone apps refuse plain HTTP. Choose one:
 
-1. **Keep it private, using your LAN or [Tailscale](https://tailscale.com/) (recommended).** Tailscale gives the server a private address that only your own devices can reach. You don't need a domain or a certificate, and nothing is exposed to the internet.
-2. **Use a public domain with HTTPS.** On curodav-ctl, `sudo curodav-ctl network setup` sets up Cloudflare Tunnel (or your own proxy with `--proxy=manual`) and a firewall. On Docker, put a TLS reverse proxy in front of `APP_PORT`.
+1. Keep it private on your LAN or [Tailscale](https://tailscale.com/). Tailscale gives the server a private address that only your own devices reach, with HTTPS from Tailscale itself.
+2. Use a public domain with HTTPS. On curodav-ctl, `sudo curodav-ctl network setup` sets up a Cloudflare Tunnel (or your own proxy with `--proxy=manual`) and a firewall. On Docker, put a TLS reverse proxy in front of the app's port.
 
-Don't forward port 8000 straight to the internet. For how to report vulnerabilities, see [`SECURITY.md`](https://github.com/istorie-petru/curodav/blob/main/SECURITY.md).
+Do not forward port 8000 straight to the internet. To report a vulnerability, see [`SECURITY.md`](https://github.com/istorie-petru/curodav/blob/main/SECURITY.md).

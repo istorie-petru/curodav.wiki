@@ -1,22 +1,33 @@
-**[Home](Home)**
+[Home](Home)
 
-**Using it**
-- [Library, bibliography and media](Library-and-Media)
+Using it
+- [A tour of Curodav](Tour)
+- [Files and volumes](Files-and-Volumes)
+- [Notes](Notes)
+- [Library and reading](Library-and-Reading)
 - [Setting up the Library](Library-Setup)
+- [Sound](Sound)
+- [Pictures and photos](Pictures-and-Photos)
+- [Calendar, tasks and contacts](Calendar-Tasks-and-Contacts)
+- [Feeds, Finance and Accounts](Feeds-Finance-and-Accounts)
+- [Study and teaching](Study-and-Teaching)
+- [Integrated apps](Integrated-Apps)
 - [Android apps](Android-Apps)
-- [Sound and Pineart](Sound-and-Pineart)
-- [Syncing Pineart](Pineart-Sync)
+- [Syncthing](Syncthing)
+- [API and AI connector](API)
 
-**Running it**
-- [Getting Started](Getting-Started)
-- [Deploying with curodav-ctl](Deploying-with-curodav-ctl)
-- [Deploying with Docker](Deploying-with-Docker)
+Running it
+- [Getting started](Getting-Started)
+- [Installing with curodav-ctl](Deploying-with-curodav-ctl)
+- [curodav-ctl commands](curodav-ctl-Reference)
+- [Installing with Docker](Deploying-with-Docker)
 - [Configuration](Configuration)
-- [Maintenance & Troubleshooting](Maintenance-and-Troubleshooting)
+- [Updating, backups and problems](Maintenance-and-Troubleshooting)
+- [Moving from 5.4.0](Moving-from-5.4.0)
 
-**Changing the code**
+Changing the code
 - [Architecture](Architecture)
-- [Feature Map](Feature-Map)
-- [Code Style & Structure](Code-Style-and-Structure)
-- [UI Design Guide](UI-Design-Guide)
-- [REST API](API)
+- [Feature map](Feature-Map)
+- [Modules](Modules)
+- [Code style](Code-Style-and-Structure)
+- [UI design guide](UI-Design-Guide)

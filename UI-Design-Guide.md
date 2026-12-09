@@ -1,100 +1,71 @@
 # UI design guide
 
-The app has one design system, and every screen is meant to look like it came from the same hand. This page is the catalog: one canonical pattern per recurring UI piece, and the rule for when a new variant is actually justified.
+Every screen in Curodav should look as if one hand made it. This page is the short catalogue: one pattern per recurring piece, and the rule for when a new one is allowed. Many of these rules are checked by the core tests in `webapp/tests/core/`.
 
-**The short version:** before adding a new CSS class that's a near-copy of something that already exists — a new button style, a new card look, a new way to lay out a form — check the table for that piece below first. If nothing fits, state the case in plain language ("this needs X because Y, none of the existing patterns support it") before writing it, and add it to the relevant table in the same change once it's agreed on. This applies doubly to a quick one-off tweak "just for this screen" — that's exactly how an app ends up with five almost-identical components nobody remembers approving.
+Before adding a CSS class that is a near copy of something that exists, look for the existing piece below. If nothing fits, say in plain words what the new piece needs that none of these can do, and add it here in the same change.
 
-## Shared pieces
+## Shared across the web apps
 
-Reuse these before building anything new:
+The main app, Sound, Pineart and Captures share one set of tokens, fonts, buttons, inputs, windows, toasts, menus and icons, and one theme read from the account. Each app keeps its own layout. Shared scripts are in `static/ui/`.
 
-- **Inputs.** Every form control goes through a named component in `_inputs.html` (text, number, select, checkbox, radio, textarea, file). Checkboxes are square, radios are round, and there is no placeholder text; search boxes carry a magnifier icon instead.
-- **Dropdown search.** A dropdown with more than seven items gets a search box automatically; one that can also add items merges search and add-new into a single box.
-- **Rows.** The title, date, recurrence, reminder, shelves, contacts and status/type rows each exist once (`_form_rows.html`, `_labels_row.html`, `_contacts_row.html`, `_status_type_row.html`). Pages and modals compose them.
-- **Section row.** Grouped lists (Habits To do and On track, Contacts by shelf) use one heading from `_section_row.html`.
-- **Empty state, upload zone, pills.** One empty-state component, one drag-and-drop upload modal for every image, one set of pill tokens.
-- **Bulk select.** Bulk buttons (Clear, Edit, Merge, Delete) are icon-only with tooltips. Edit opens a modal where only the fields you fill in change.
+- Themes are Fidelity (the default), Nord, Gruvbox, Black (dark only) and White (light only), each with its own accents and a custom colour.
+- Text is Noto Sans. A note's live view uses Literata, so it reads like a printed page; headings and controls stay Noto Sans.
+- Icons are Lucide, 16 pixels at desktop size, never emoji and never a raw SVG pasted into a template.
 
-## Cards
+## Text and colour
 
-A card is a title, a body and, when it has actions, a footer: `.card-title`, `.card-body`, `.card-footer`.
-
-
-The default is a bare `.card` — used for any plain content surface, including every Settings page. A handful of genuinely different variants exist for genuinely different reasons: a detail page's card carries a colored accent border tied to the object's own color (real information, not styling); a dashboard widget's card is really just `.card` with drag/resize positioning added; a kanban card is a small draggable list item, not a page section; the login page has its own card since it's the one screen with no app chrome around it.
+- Text is never coloured. Colour belongs to a pill, an icon badge or a background, never to a word.
+- One palette of nine colours serves tags, events and pills, and follows the theme.
+- Contrast is checked by a readability index: accents must read clearly in both light and dark themes.
+- Links are not underlined, except inside the text of a note.
+- Quiet text: nothing explains what a label already says. No how-to lines in windows or empty states. Hint text exists only in Settings, and only for a setting that is not obvious.
 
 ## Buttons
 
-One shape, two modifiers: `.btn primary` for the single confirming action in a view (Save, Create — there should never be two primary buttons visible at once, since the user can't tell which one actually matters), and `.btn ghost` for everything else clickable. A `.btn danger` modifier exists specifically for destructive confirmations (delete) — not as a general way to say "important."
+Buttons in page headers, toolbars and bulk bars show only their icon, with a tooltip and an accessible name. A window's footer keeps words. There is one filled primary action per view, at the far right. A destructive action asks first or can be undone.
 
-## Form fields
+## Pills
 
-One wrapper, `.field`, holding a shelf and one input. A checkbox/switch row uses `.field-toggle` (shelf sits inline instead of above); two fields side by side use `.field-grid`. A helper line under an input is one short `.field-hint`, not a paragraph of inline instructions.
+One pill system, with an icon and a colour, for anything chosen from a short list: tags, statuses, types. One pill style per kind of data. A tag pill is a link to that tag's page, except inside another link.
 
-## Lists: table vs. checklist
+## Views and inline editing
 
-Two legitimate patterns, chosen by what the data actually is, not by preference:
+An object is shown as a view: a quiet table of rows, one field per row, label on the left and value on the right. Clicking a value swaps in the matching input, and the change saves at once; Esc puts it back. There are no edit windows, with one exception: the Accounts vault, where a password must never be saved by a stray click.
 
-- A real `<table>` for anything data-dense with three or more meaningful columns per row — the tasks table, a settings management table.
-- A plain `.checklist` for a simple single-column list with one inline action per row — a habit's day-by-day toggle, a search result.
+New makes the object and opens its view directly.
 
-Don't invent a third shape in between (a hand-styled grid pretending to be a table, or a table with one real column) — pick whichever of the two actually matches the data.
+## Windows
 
-## Modals
+Every window is written with the `modal` macro in `_modal.html`: a header with an optional Back chevron, one title and the close button; a body; and a footer with Cancel or Done on the left and the one primary on the right. An unused slot stays empty so the others do not move.
 
-Every modal follows the same skeleton: an overlay, a header, a body, and a footer built from the shared footer component (back link on the left, optional delete, primary action on the right). There's exactly one sanctioned size variant for a form that genuinely needs more horizontal room, and one opt-in modifier for a modal whose content changes shape after it opens without a full re-navigation (a view/edit toggle, a tab switch) so it doesn't visibly jump around. Every create/edit template has to work both as a full page and as this in-place dialog — never build a form that only works one of the two ways.
+- A window is a view, a question, a pick or an action such as upload, import, unlock or new note.
+- Windows never nest. Opening one from another replaces it, and Back returns.
+- A body holds only rows, fields, one sentence or a list. No paragraphs, no hint text, no placeholders.
+- Organisation windows (a tag, a space, a published list) put every action except Done in one three-dots menu in the header.
+- A long text field in a window uses the compact note editor, with a full screen button.
 
-A change that creates, moves or removes many rows at once is previewed first. The form submits as a GET with `data-modal-get` to a form window that states what will happen in plain counts and names anything that would be lost, and its primary button posts the same values again. Back from the preview returns to the form with what was typed. The University module's timetable, semester and import windows are the first users.
+## Inputs
 
-A split modal's side pane can hold two views as tabs in its head, one open at a time, styled as the pane's title. A window for picking or finding things (the Library search, the book highlights) is split the other way round: the live results on the left, the search box and filters on the right, two inputs to a row.
+Every control comes from `_inputs.html` or a shared component; a bare HTML control anywhere else is a violation.
 
-## Tags, pills, and status badges
+- Every input has a visible label. No placeholder text.
+- Numbers have no spinner arrows; dates and times use Curodav's own fields, never the browser's picker.
+- A dropdown with more than seven items gets a search box by itself.
+- Validation errors appear as toasts that name the field.
+- Everything works from the keyboard, with a visible focus ring when reached by keyboard.
 
-The one place real hex colors are allowed at all: a shared identity palette (16 colors) for shelves and calendars, since these are user-chosen identity colors, not UI chrome. A read-only status value renders as a static pill from that same palette; an interactive one (a status dropdown disguised as a pill) is the same look with a click handler. Don't invent a new colored-badge style for a new feature's "status" concept — if it's a small colored shelf, it's a pill.
+## Floating menus
 
-## Toolbars & page headers
+Any menu, popover or bar closes on a click outside it, on Esc, and when another one opens. In the note editor, each registers with `NotebookFloating.open`.
 
-Every top-level page opens with the same header pattern: an icon and title on the left, optional page-specific actions on the right, and an optional background banner image. A secondary row below it (filters, search, a sub-navigation) is allowed, but it's never itself the page's header. The header's buttons are 34-pixel squares centred on the bar. A long list pages at its foot, never in the header, and swaps pages in place.
+## Settings
 
-## Empty states
+A Settings page is a section heading and a card of rows. Each row has its name on the left and its control on the right, and saves as it changes. A list of things you make (tags, holidays, accounts) is a list of rows with a three-dots menu each and one Add line. A log with actions per row stays a table, with anything urgent at the top and anything destructive in its own section at the bottom.
 
-Two variants: a plain, centered "nothing here yet" line for a minor empty moment, and a richer version — icon, title, helper text, optional call-to-action button — for a page's primary empty state, the first thing a brand-new user sees. Don't write a bespoke "nothing to show" message with its own markup; one of these two always fits.
+## Lists, grids and empty states
 
-## Icons
-
-One icon system, rendered from a single shared sprite — never an emoji, never a separate icon library, never a raw SVG pasted directly into a template. If an icon doesn't exist yet, add it to the shared sprite rather than reaching for something else; that's what keeps every icon in the app the same stroke weight and visual family.
-
-## Typography, spacing, and color
-
-Governed by the design-system contract in [Architecture](Architecture) — design tokens only, the 4pt spacing scale, density-first sizing. Every pattern above pulls its colors and spacing from those same tokens, never a new literal value.
-
----
-
-## Settings gets its own, stricter canon
-
-The Settings page itself shows the Database, Backup and Sync status cards (and a warning card when something needs attention) above the list of settings. General, Your Profile, Notifications, Appearance, Data & Maintenance and Notebook open as modals that stay open while a setting autosaves (wrap the content in `<div data-keep-open>`). Lists of records (Shelves, Holidays, Frontmatter) stay full pages.
-
-Settings is where visual drift shows up worst, because several pages manage the same *kind* of data using different layouts, each built without checking what a sibling page already did. Two patterns cover everything Settings needs — pick by what the data actually is, not by which page happens to need it this week.
-
-### A. One value, one control
-
-A plain `.card` holding a stack of label-and-control rows, each posting its change immediately (a radio pick, a dropdown, a toggle). This is for single-value preferences — week start, time format, theme — where there's nothing to create, list, or delete, just one value in and one value stored.
-
-### B. A short list of user-created records
-
-For anything shaped like "a few named things the user creates, edits, and deletes" — a holiday, a recurring time block, a shelf: a grouped list of plain rows (name plus the one or two facts that matter at a glance), each with a single Edit action that opens a modal form, plus one "+ Add" entry point into the same modal, empty. Not inline per-cell editing, not a separate always-visible add-form card.
-
-### A third, narrower shape: link rows
-
-A row that just navigates elsewhere, or triggers an immediate download/action with no further input (an export link, the Settings hub's own category list), is legitimately a third, different thing — a link, not a setting or a record. Keep it narrow; don't let it drift into being used for anything else.
-
-### What stays a table
-
-A log or history with per-row actions — backups that happened, sync conflicts that were detected — isn't a user-authored record, so it correctly stays a table rather than moving to pattern B. The rule for these: anything urgent (an unresolved conflict, a failed check) gets a visually distinct, warning-toned section at the top, ordinary status information is visual (small colored indicators, not plain "OK"/"Problem" text), the actual actions a user comes here to take are real primary/secondary buttons, and anything destructive (a full data purge) sits in its own clearly separated section at the very bottom — never next to a routine action.
-
-### Quick self-check before adding anything to Settings
-
-- One value, one control? → pattern A.
-- A short list of named things the user creates and deletes? → pattern B, not a new inline table.
-- A link out, or an immediate action with no input? → a plain link row, nothing else.
-- A log with per-row actions? → a table is correct — just make sure anything urgent in it is visually flagged.
-- About to lay out a Settings page a different way than any of the above? → stop, state the case, ask first.
+- Data with three or more columns is a real table, such as the explorer's folder table. A one-column list is a plain list.
+- Cards sit in `.card-grid`, which fits as many as the width allows and lets the last row stretch. No module sets its own column count.
+- A calendar event is one block look everywhere, in its colour, with no stripe or border.
+- There is one empty-state component: an icon, a short title and an optional action.
+- A long list pages at its foot.

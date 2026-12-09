@@ -1,23 +1,24 @@
 # Android apps
 
-Five apps connect an Android phone to your Curodav server. Each one is version 1.1.
+Six apps connect an Android phone to your Curodav server. Each one does one job well, and all of them keep only a cache on the phone: your data stays on the server.
 
 | App | What it does |
 |---|---|
-| Curodav Mini | Files, notes, tasks, calendar and habits |
-| Curodav Plack | Books, films and series, with a reader |
+| Curodav Mini | Today, tasks and habits, notes, files, calendar and contacts |
+| Curodav Plack | Books, comics, films and series, with a reader and a player |
 | Curodav Sound | Music |
 | Curodav Pineart | Pictures, boards and keywords |
-| Curodav Purse | Money: expenses, accounts and scheduled payments |
+| Curodav Purse | Money: expenses, income, transfers and balances |
+| Curodav Feeds | News sources, articles and saved links |
+
+A seventh app, Curodav Captures, is being built: it will back up the phone's photos and videos to [Captures](Pictures-and-Photos#captures).
 
 ## Before you install
 
 - You need Android 8.0 or newer.
-- The server must run Curodav 5.1.6 or newer. Purse and the dictionary in Plack need 5.3.0.
 - The phone must reach the server over HTTPS. See [Exposing it safely](Configuration#exposing-it-safely).
-- Notes need the Notebook module switched on, books, music and pictures need the Library, and Purse needs Finance.
-
-The apps keep a cache on the phone. Your data stays on the server.
+- Each app needs its part of Curodav switched on: notes need the Notebook, books, music and pictures need the Library, and Purse needs Finance.
+- Use a server as new as the apps. Films in Plack and the newest Mini need 5.4.1.
 
 ## Install
 
@@ -25,38 +26,48 @@ The apps keep a cache on the phone. Your data stays on the server.
 2. Download the APK of each app you want.
 3. Open the file and allow the install when Android asks.
 
-To update, install the newer APK over the old one.
+To update, install the newer APK over the old one. All the apps are signed with the same key, which lets them share one pairing.
 
 ## Pair the phone
 
-1. In the web app, open Settings, then Connections.
+1. In the web app, open Settings, Connections.
 2. Next to All phone apps, press Connect all.
 3. In any Curodav app, choose Scan QR code and point the phone at the code.
 
-The app that scans the code passes the other installed Curodav apps their own access. This works only between apps signed with the same key, so install them all from the same releases page.
+The app that scans the code gives every other installed Curodav app its own access, each with only the rights it needs. The code is shown once. To connect or remove one app, use its own row on the same page.
 
-The code is shown once. If a phone cannot reach the address in your browser, open Curodav at the server's network address and connect again. To connect or remove one app, use its own row on the same page.
+## The apps
 
-## Curodav Mini
+### Curodav Mini
 
-Mini browses and edits your files, writes notes in Markdown and keeps your tasks, events, habits and agenda. It has widgets for the agenda, the month, habits and notes, and it makes its own reminders. While a phone is reminding you, your browsers stop getting the same reminders as web notifications.
+Mini is the everyday app. Today shows the agenda, tasks and habits; Notes writes notes in Markdown, offline too; Files browses the volumes, opening at C:; and More holds the calendar and contacts. It makes its own reminders, and while it does, your browsers stop getting the same ones.
 
-Notes can be written offline. Task changes and habit days made offline are sent later. Changing events or files needs the server.
+Two switches in its settings write a read-only copy of your contacts and events into Android, in a Curodav account and calendar of their own, so the phone's own apps show them.
 
-## Curodav Plack
+### Curodav Plack
 
-Plack shows your library and reads EPUB, MOBI, AZW3, FB2, PDF and comic files. It keeps your place, highlights and bookmarks in step with the web reader, counts reading time and has a Continue reading widget. Protected (DRM) books cannot be opened. It also tracks titles by status and adds new ones from trending, popular and search lists. Films need a free TMDB key in the web settings.
+Plack reads EPUB, MOBI, AZW3, FB2, PDF and comics, and keeps your place, highlights and bookmarks in step with the web reader. It tracks titles by status, adds new ones from trending, popular and search lists, and plays the films and episodes in `C:/Videos`, marking them watched in the Library. Protected (DRM) books cannot be opened.
 
-## Curodav Sound
+### Curodav Sound
 
-Sound plays your music in the background. It has playlists and collections, synced lyrics, an equaliser, a sleep timer, downloads, listening statistics and a player widget.
+Sound plays your music in the background, with playlists, synced lyrics, an equaliser, a sleep timer, downloads with a queue, and listening statistics.
 
-## Curodav Pineart
+### Curodav Pineart
 
-Pineart shows your pictures as a feed, with boards, links and keywords. Keywords can be grouped into categories and drawn as a graph. Pictures marked as sensitive stay hidden unless you ask for them. You can save a picture shared from another app.
+Pineart shows your pictures as a feed, with boards and keywords, a keyword graph and a lock for sensitive pictures. A picture shared from another app can be saved into it.
 
-If you already use Pineart, see [Syncing Pineart](Pineart-Sync).
+### Curodav Purse
 
-## Curodav Purse
+Purse records expenses, income and transfers on a keypad, offline too, and shows balances, history and spending by tag. It can be locked. Accounts are made in the web app.
 
-Purse records expenses, income and transfers, offline too, shows account balances and spending by tag, and reminds you of scheduled payments. It has widgets and can be locked. Accounts are made in the web app.
+### Curodav Feeds
+
+Feeds shows your sources grouped by keyword, with unread, starred and all articles, search and a whole-article mode. It sends one digest in the morning and one in the evening for the feeds you marked important, and saves links from the browser's share menu.
+
+## Widgets and year in review
+
+Every app has home screen widgets, each with its own look (app or phone colours, light or dark, solid or see-through) chosen on the home screen. In December, each app makes a three-page year in review as a PDF under Settings, Statistics: Mini Rundown, Plack Marginalia, Sound Replay, Pineart Gallery Night and Purse Receipts.
+
+## Building the apps
+
+The source is in the [curodav-sdk](https://github.com/istorie-petru/curodav-sdk) repository, with build steps in its README.

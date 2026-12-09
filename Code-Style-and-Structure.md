@@ -1,106 +1,73 @@
-# Code style & structure
+# Code style
 
-A guide for reading and writing code in this repository — how files are organized, what to name things, and how much to comment. Start with the plain-language tour; the reference tables further down are for when you're actually mid-edit and want a quick answer.
+How files are organised in `webapp/`, what to name things, how much to comment and how to make a safe change. The rules behind this page are in [Architecture](Architecture).
 
 ## The shape every feature follows
 
-Every feature in the app — Contacts, Habits, Tasks, whatever comes next — is built from the same five pieces, always in the same order. Once you've read one feature end to end, you can read all of them, because they're deliberately not allowed to diverge.
+| File | What it does |
+|---|---|
+| `src/db/` or the module's own tables | Talks to SQLite. Plain functions: give one a connection and data, it reads or writes rows |
+| `src/<feature>.py` | The rules of the feature. Pure where it can be, so a test reaches it without a request |
+| `src/routers/<feature>.py` | The web layer: takes the request, calls the feature, renders or answers |
+| `src/templates/<feature>.html` | The HTML, in Jinja. A name starting with `_` is a partial |
+| `src/static/<feature>.js` | Behaviour on top of the page, in plain JavaScript |
 
-| File | What it does | Think of it as |
+A page load renders a template with a dict of what it may show. A change answers with the affected region's HTML or a small JSON status, and a plain form post redirects to a fresh page, never re-rendering itself.
+
+## Things that hold everywhere
+
+- Functions in `db/` take the connection first, commit themselves, and pass plain dicts in and out, never an ORM object.
+- Every record has a string `uid`.
+- A router never runs SQL and never reads the clock. "Today" comes from `clock.py`.
+- Logging goes through `log.py`; nothing calls `print`. A secret is never logged.
+- A failed check answers with `{field, message}`, and the page shows it as a toast.
+
+## Naming
+
+| Kind | Rule | Example |
 |---|---|---|
-| `src/db/` | Talks to SQLite. Plain functions: hand it a connection and some data, it reads or writes rows. | The kitchen — where data is actually stored and fetched. |
-| `src/<feature>.py` *(optional)* | Pure calculation, no database, no web. | A calculator on the counter — no fridge access, just math. |
-| `src/routers/<feature>.py` | The web layer: takes a browser request, calls into `db`, decides what to send back. | The waiter — takes the order, brings back the plate. |
-| `src/templates/<feature>.html` | The HTML actually shown, written in Jinja (Python-flavored HTML). | The plate itself. |
-| `src/static/<feature>.js` *(optional)* | A small bit of browser JavaScript for drag/drop, live updates. The page still has to work with this off. | Garnish — nice, not required. |
+| Python module | `snake_case`, a noun for what it holds | `notes_files.py` |
+| Router module | Named after the address it owns | `routers/feeds_page.py` for `/feeds` |
+| Template | `snake_case.html`; a partial starts with `_` | `_explorer_info.html` |
+| Function | Starts with a verb | `list_contacts`, `save_note` |
+| Private helper | A leading underscore | `_entries` |
+| Yes-or-no value | Reads as a question | `is_managed`, `has_file` |
 
-A worked example, a plain list page: a browser requests `/contacts`, the router calls a `db/` function that runs a SQL query and returns a list of plain dicts, the router hands that to the template, and the template loops over the list and prints table rows. Every "list this stuff" page in the app is this same trip — once you can trace it for the shortest feature, you can trace it for anything bigger, it's just the same shape with more fields.
+A file name answers "what lives here" without opening the file. A string or number used more than twice becomes a named constant near the top of its module.
 
-## Reading a Python file
+## Comments
 
-Things that hold true everywhere, so you can rely on them without re-checking:
+Comments state the current reason, in the present tense, never the history.
 
-- Functions in `db/` always take a database connection as their first argument. A row going in or out is a plain Python dict, never a custom class or an ORM object.
-- A write function commits internally — you never need to commit manually after calling one.
-- Every synced row (task, event, contact...) has a `uid`, always a string, never an auto-increment integer.
-- In a router file: a page load renders a template with a dict of everything the template is allowed to see; a form submission always redirects to a fresh page load afterward, never re-renders itself directly. This is a hard rule, not a convention — it's what stops "hit refresh, it submits again."
+1. Every file starts with a docstring that says what it owns and names its feature document, such as `Feature document: curodav-notes/documentation/features/notes-as-files.md`.
+2. A function gets a docstring when its name is not enough: a side effect, an edge case a caller must respect, a reason for the approach.
+3. An inline comment appears only where a careful reader would otherwise misunderstand the line.
 
-If you're only fixing a bug, you'll spend nearly all your time in one function in one router file, maybe one function in `db/`. You rarely need to understand a whole file.
+No dates, no "same as X", no "unlike the old version". The reasoning and the history belong in the feature document. When you touch a function with a long historical comment, move the reasoning into the feature document and cut the comment down.
 
-## Reading a template
+## File size
 
-Jinja2: `{{ }}` prints a value, `{% %}` runs logic. A full-page template extends the shared page shell and fills in a content block; you'll rarely need to touch the shell itself. A filename starting with `_` is a partial — a reusable fragment included by other templates, not a page on its own. Colors and spacing come from CSS variables, never a literal hex code, so light and dark mode both stay correct automatically.
-
-## Naming things
-
-| Type | Rule | Example |
-|---|---|---|
-| Python module | `snake_case`, a noun naming what it *contains* | `db/`, `derived_state.py` |
-| Router module | `snake_case`, matches the URL prefix it owns | `routers/habits.py` → `/habits` |
-| Template, full page | `snake_case.html` | `task_detail.html` |
-| Template, partial | leading `_`, describes its content | `_task_row.html` |
-| Python function | starts with a verb that says what happens | `get_contact`, `list_contacts`, `create_task`, `delete_contact` |
-| "Private, don't import elsewhere" | leading underscore | `_apply_status_filter` |
-| Boolean variable | reads as a question | `is_project`, `has_conflict` — never a bare adjective |
-| Python class | `PascalCase`, a noun for a real external thing (rarely used — this app prefers plain dicts) | `CalDavBridge` |
-
-A filename should answer "what lives here" without opening the file. If you can't name a new file in five seconds, that usually means the code inside doesn't have a single clear purpose yet — settle the purpose first, then the name follows.
-
-A string or number that's used more than twice becomes a named constant near the top of the module that owns it, rather than a repeated literal — a typo in a raw string fails silently (wrong filter, no error); a typo in a constant name fails loudly the moment you run it.
-
-## Comments — write the current reason, not the history
-
-This is the single biggest thing to get right in this codebase, because it's the thing that goes wrong most easily. A comment should describe the **current invariant or reason**, in the present tense, as if explaining it for the first time — not a diary entry about how the code got this way over several past sessions. If you're tempted to write "same pattern as X" or "unlike the old version, which did Y," that belongs in the commit message, not stacked into the code forever.
-
-```python
-# Avoid -- narrates history instead of stating the current rule:
-# Same defensive-coercion pattern as start_at below -- target_per_day
-# is a new Form field too, so any pre-existing direct caller that
-# doesn't pass it gets the literal Form(...) marker object, not a
-# real string.
-if not isinstance(target_per_day, str):
-    target_per_day = "1"
-
-# Prefer -- states the current rule, nothing more:
-# A caller that skips this Form field gets FastAPI's raw default
-# marker, not a string -- coerce it before using it.
-if not isinstance(target_per_day, str):
-    target_per_day = "1"
-```
-
-When you're editing a function that already has a long historical comment above it, prune it down to the current reasoning as part of your edit — don't add a third paragraph on top of the first two.
-
-This doesn't mean writing fewer comments overall. A project edited across many separate sessions genuinely benefits from more "why" than a codebase one person holds entirely in their head — the failure mode above is narrating *history* inside that habit, not the habit of explaining reasoning itself. Four levels are worth commenting, roughly in order of how often they're needed:
-
-1. **File level, always** — one docstring at the top: what does this file own, and why does it exist as its own file?
-2. **Function level, when the name alone isn't enough** — skip it entirely when a function is genuinely self-explanatory. Write one when there's a non-obvious side effect, a subtle edge case a caller must respect, or a "why this approach" that isn't visible from reading the body.
-3. **Inline, sparingly, for "why" only** — never to restate what the line already says in plain code.
-4. **Class level** — a one-liner is usually enough: what does an instance represent, what does it own?
-
-A rough test before adding any comment: if you deleted it, would a careful reader actually misunderstand the code, or just have to think for a second? Only the first case earns a comment. A function whose comment is longer than the code it explains is a sign either the code should be simplified, or the comment has drifted into narrating history instead of stating the current reason.
+A module is split when it reaches 1,500 to 2,200 lines, by the change already working in it. Above 2,200 lines a core test fails.
 
 ## Tests
 
-- A test protects one behavior and says what and why in its name; files are named by feature, never by phase or date.
-- Never assert on the text of CSS, template or script source. Check rendered output, stored data or a command's result. Rules about the code itself (no bare form controls, every modal uses the shared footer, the manifest's icons exist) are core tests in `tests/core/`, which run first.
-- "Today" comes from `src/clock.py`, not `date.today()`; tests pin it with the `frozen_today` fixture.
+- A test protects one behaviour and says what and why in its name. Files are named by feature.
+- Tests call the function or the router directly with seeded data and check the stored result or the rendered output. They never assert on the text of a CSS, template or script file.
+- Rules about the code itself live in `tests/core/`, which run first: no SQL in routers, no clock outside `clock.py`, every route behind the login, the modal and input rules, accent readability.
+- A bug fix comes with a test that fails before the fix.
 - Deleting a feature deletes its tests in the same change.
 
-## A few habits worth keeping
+## Making a small, safe change
 
-- **A function does one job.** If you can't summarize what it does in one sentence without using "and," it's probably two functions.
-- **Guard clauses over nesting.** Return or raise early on the invalid case instead of wrapping the valid case in an `if`. Three levels of nested `if` is a practical ceiling.
-- **Prefer boring code.** No ORM, no JS build step, no templating abstraction beyond what Jinja already gives you. The easiest code to read is the code with the fewest new concepts in it.
-- **Treat a large file as a signal, not an emergency.** A file that's grown past a few thousand lines because every feature added its own functions to it is a real smell — but splitting it is real, cross-cutting work with its own risk. Do it as its own deliberate, tested change the next time you're already in there for unrelated work and it's genuinely getting in your way, not as a drive-by side effect of an unrelated fix.
-
-## Making a small, safe edit
-
-1. Find the feature's files. The [Feature Map](Feature-Map) lists them, or you can open the router file that matches the URL prefix you saw in the browser.
-2. Read the router function the URL maps to. Trace what it calls in `db/` and which template it renders.
-3. Make the smallest change that fixes the thing. Don't restructure files while fixing a bug — separate concerns are easier to undo if something's wrong.
-4. If you changed behavior, add or update a test in the matching `tests/test_<feature>.py` file. Copy the shape of an existing test in the same file.
-5. Run the whole suite before you trust the change — a red test elsewhere in the suite often means a shared dependency broke, even if you didn't touch it directly:
+1. Find the files in the [Feature map](Feature-Map), or open the router that matches the address in the browser.
+2. Read the router function, then what it calls.
+3. Make the smallest change that fixes the problem. Do not restructure while fixing a bug.
+4. Add or change a test in the matching `tests/test_<feature>_*.py`.
+5. Run the checks from `webapp/`:
    ```bash
-   cd webapp && PYTHONPATH=src uv run python -m pytest -q
+   ./check.sh           # the core tests and the tests tied to what you changed
+   ./check.sh --full    # everything, before a release
    ```
-6. Commit with a message that says what changed and why, in the same spirit as the in-code comments above.
+6. If you changed a script that is bundled, run `python scripts/build_static_bundle.py`; a core test fails when a bundle is stale.
+7. Look at the change in `./run.sh preview`, which never touches your own data.
+8. Commit with a message that says what changed, in plain words.

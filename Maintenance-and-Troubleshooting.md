@@ -1,35 +1,49 @@
-# Maintenance & troubleshooting
+# Updating, backups and problems
 
-In the commands below, the paths are the curodav-ctl defaults. On Docker, the same files live inside the `app_data` volume under `/data`.
+The paths below are the curodav-ctl defaults. On Docker the same files live in the `app_data` volume, under `/data`.
 
 ## Updating
 
 | Install | Command | If it goes wrong |
 |---|---|---|
-| curodav-ctl | `sudo curodav-ctl update` | It rolls back automatically when the health check fails. If the app starts but misbehaves, run `sudo curodav-ctl revert` |
-| Docker | `git pull && docker compose up -d --build` (in `deploy/docker`) | Check out the previous commit and rebuild (see [Deploying with Docker](Deploying-with-Docker#everyday-commands)) |
+| curodav-ctl | `sudo curodav-ctl update` | It rolls back by itself when the health check fails. If the app starts but misbehaves, `sudo curodav-ctl revert` |
+| Docker | `docker compose pull && docker compose up -d` in `deploy/docker` | Pin the release before in `CURODAV_TAG` and run `docker compose up -d` |
 
-Read [`CHANGELOG.md`](https://github.com/istorie-petru/curodav/blob/main/CHANGELOG.md) before updating across several versions.
+Read [`CHANGELOG.md`](https://github.com/istorie-petru/curodav/blob/main/CHANGELOG.md) before updating across several versions. Coming from 5.4.0 or older, read [Moving from 5.4.0](Moving-from-5.4.0) first.
 
 ## Backups
 
-All your data is in one SQLite file (`CC_DB_PATH`). Radicale's storage holds only copies of your Published Lists, which the app regenerates, so it doesn't need a backup.
+Your data is in two places: the database (`cache.sqlite`) and the file tree (`files/`) beside it. The database holds the records, the index of your files and the text and versions of your notes. The file tree holds the books, articles, music, films, pictures and photos themselves. Back up both.
 
-**From the browser:** in **Settings → Data & Maintenance** you can create, verify and restore backups, and run integrity checks. Backups are written to `CC_BACKUP_DIR`. The same page also exports ICS/CSV/VCF files and a downloadable full JSON backup. Before any restore, the app takes a safety snapshot of your current data, and it aborts the restore if that snapshot fails verification.
+### The database
 
-**From the command line (curodav-ctl installs):** this CLI runs the same code as the Settings page, so you can put it in a cron job or systemd timer.
+Curodav copies the database by itself at 10:00 and 18:00 and at every start, and keeps the copies for a week in `backups/snapshots`. A copy missed while the server was off is made when it comes back.
+
+Settings, Data restores the whole database from a copy, or only one note or one discipline, with an Undo. Before a whole restore, Curodav keeps a copy of the data as it is. The same page makes and verifies backups by hand, checks the database's integrity, and exports a full JSON backup, ICS, CSV and VCF files to take elsewhere.
+
+On a curodav-ctl server, the same is open from the command line, for a cron job or a timer:
 
 ```bash
 sudo -u curodav /srv/curodav/current/.venv/bin/python \
   /srv/curodav/current/webapp/scripts/data_health.py \
   --db-path /srv/curodav/shared/data/cache.sqlite \
   --backup-dir /srv/curodav/shared/data/backups \
-  backup          # other commands: status, list, verify [file], restore <file>, integrity-check, repair
+  backup          # also: status, list, verify [file], restore <file>, integrity-check, repair
 ```
 
-**Get backups off the machine.** A backup stored on the same disk as the data doesn't protect you if that disk fails. Copy `/srv/curodav/shared/data/backups/` somewhere else on a schedule, for example with `rsync` or a Proxmox backup of the whole VM/LXC.
+### The files
 
-**On Docker**, the backup CLI isn't included in the image. Use the Settings page, or archive the whole volume. The volume name gets a prefix from the compose project name, so run `docker volume ls` to see the real name:
+The file tree can be large, so Curodav does not copy it. Use what suits you:
+
+- Syncthing already keeps a second copy of every folder you share with a computer, and keeps what a sync deletes or replaces on the server for 30 days.
+- A Proxmox backup of the whole VM or LXC covers the database and the files together.
+- `rsync` of `/srv/curodav/shared/data/` to another disk, on a schedule.
+
+A copy on the same disk does not protect you if that disk fails, so keep one elsewhere.
+
+### On Docker
+
+The backup command is not in the image. Use Settings, Data, or archive the whole volume. The volume's name gets the compose project's prefix, so check it with `docker volume ls`:
 
 ```bash
 docker compose stop app
@@ -38,20 +52,28 @@ docker run --rm -v docker_app_data:/data -v "$PWD":/backup alpine \
 docker compose start app
 ```
 
-## Troubleshooting
+## Logs
+
+The avatar menu's Logs page shows the app's log as it happens, filtered by level: everything, important, warnings or errors. On the server, `sudo curodav-ctl logs core -f` follows the same log, and `logs voice` or `logs network` show the other services.
+
+## When something does not work
 
 | Symptom | What to check |
 |---|---|
-| The page doesn't load at all | `curodav-ctl status`, then the logs with `sudo curodav-ctl logs core`. On Docker: `docker compose ps` and `docker compose logs app` |
-| It loads on the server (`curl localhost:8000/health`) but not from your laptop | A firewall. After `network setup`, port 8000 is blocked on purpose, so use `https://<your-domain>`. Otherwise check `sudo ufw status` and your Tailscale/LAN address |
-| `update` exited with an error | It has already rolled back. `sudo curodav-ctl logs core` shows why the new release failed its health check |
-| Published List feeds are empty or stale on the phone | `curodav-ctl radicale status` checks Radicale, nginx and the public URL. In Settings → Data & Maintenance, **Test connection** checks the app→Radicale link. Feeds refresh every `CC_SYNC_INTERVAL` seconds |
-| The Published Lists page shows a `127.0.0.1` address | `CC_RADICALE_PUBLIC_URL` isn't set (see [Configuration](Configuration#variables)) |
-| Radicale returns HTTP 500 for a whole collection | One unparseable item breaks the whole collection. Find it with `webapp/scripts/find_corrupt_items.py <radicale storage folder>`, which is read-only and only reports what it finds |
-| Logged out unexpectedly | `CC_AUTH_SECRET` changed, or the 30-day session expired |
+| The page does not load at all | `curodav-ctl status`, then `sudo curodav-ctl logs core`. On Docker: `docker compose ps` and `docker compose logs app` |
+| It loads on the server (`curl localhost:8000/health`) but not from your laptop | The firewall. After `network setup`, port 8000 is closed on purpose; use `https://<your-domain>` |
+| `update` ended with an error | It has already rolled back. `sudo curodav-ctl logs core` shows why the new release failed its check |
+| A phone app cannot connect | The phone needs HTTPS and an address it can reach. Pair again from Settings, Connections, opened at that address |
+| A note changed on disk does not show | Curodav looks every 15 seconds; a file in a hidden folder, or a name starting with a dot, is never a note |
+| A folder refuses a file | Each folder of C: takes only its own kinds of file. Put other files in Home or a volume of your own |
+| Files vanished after a sync | If most files of a folder vanish at once, Curodav writes them again instead of binning their items. Check the Syncthing folder on the computer |
+| A Syncthing folder stays out of sync | Settings, Connections shows each folder's state and error |
+| Logged out unexpectedly | `CC_AUTH_SECRET` changed, or the 30-day session ended |
 
-If none of these helps, [open an issue](https://github.com/istorie-petru/curodav/issues) and include the relevant log lines, with any secrets removed.
+If none of this helps, [open an issue](https://github.com/istorie-petru/curodav/issues) with the log lines, secrets removed.
 
 ## Forgot the password
 
-The recovery token is never shown in the browser. On the server, run `sudo curodav-ctl login token` to see it (`sudo curodav-ctl login token --new` replaces it, and the old one stops working). Keep a copy somewhere safe. If you are locked out, run `sudo curodav-ctl login reset` (or `python webapp/scripts/password_reset.py` in a manual install, with `--show-token` and `--new-token` for the token), enter the token, then a new username and a password of at least 8 characters. Every session is logged out, the old token stops working, and you get a new one. On a local dev build, `python scripts/password_reset.py --dev-clear` deletes the stored login instead. A login set through `CC_AUTH_USERNAME` and `CC_AUTH_PASSWORD` in the environment overrides the stored one, so change those instead.
+The recovery token is never shown in the browser. On the server, `sudo curodav-ctl login token` prints it, and `--new` replaces it. Keep a copy somewhere safe.
+
+If you are locked out, run `sudo curodav-ctl login reset` (or `python webapp/scripts/password_reset.py` in a manual install), give the token, then a new user name and a password of at least 8 characters. Every session is logged out and you get a new token. A login set with `CC_AUTH_USERNAME` and `CC_AUTH_PASSWORD` overrides the stored one, so change those instead.

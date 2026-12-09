@@ -35,4 +35,4 @@ mdpdf turned Markdown into PDF through pandoc. Notes are Markdown files now, so 
 
 ## Coming next
 
-Cartobench, the map workbench, is planned as a module of its own. It is not in 5.4.1.
+Cartobench, the map workbench, is being rebuilt inside Curodav as a module of its own, Atlas, for maps in notes and blank-map worksheets. It is not in 5.4.1.

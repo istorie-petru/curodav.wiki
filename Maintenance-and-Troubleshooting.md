@@ -42,10 +42,10 @@ docker compose start app
 
 | Symptom | What to check |
 |---|---|
-| The page doesn't load at all | `sudo systemctl status curodav`, then the logs with `sudo journalctl -u curodav -n 100`. On Docker: `docker compose ps` and `docker compose logs app` |
-| It loads on the server (`curl localhost:8000/health`) but not from your laptop | A firewall. After `install --dav`, port 8000 is blocked on purpose, so use `https://<your-domain>`. Otherwise check `sudo ufw status` and your Tailscale/LAN address |
-| `update` exited with an error | It has already rolled back. `sudo journalctl -u curodav -n 100` shows why the new release failed its health check |
-| Published List feeds are empty or stale on the phone | `curodav-ctl status` checks Radicale, nginx and the public URL. In Settings → Data & Maintenance, **Test connection** checks the app→Radicale link. Feeds refresh every `CC_SYNC_INTERVAL` seconds |
+| The page doesn't load at all | `curodav-ctl status`, then the logs with `sudo curodav-ctl logs core`. On Docker: `docker compose ps` and `docker compose logs app` |
+| It loads on the server (`curl localhost:8000/health`) but not from your laptop | A firewall. After `network setup`, port 8000 is blocked on purpose, so use `https://<your-domain>`. Otherwise check `sudo ufw status` and your Tailscale/LAN address |
+| `update` exited with an error | It has already rolled back. `sudo curodav-ctl logs core` shows why the new release failed its health check |
+| Published List feeds are empty or stale on the phone | `curodav-ctl radicale status` checks Radicale, nginx and the public URL. In Settings → Data & Maintenance, **Test connection** checks the app→Radicale link. Feeds refresh every `CC_SYNC_INTERVAL` seconds |
 | The Published Lists page shows a `127.0.0.1` address | `CC_RADICALE_PUBLIC_URL` isn't set (see [Configuration](Configuration#variables)) |
 | Radicale returns HTTP 500 for a whole collection | One unparseable item breaks the whole collection. Find it with `webapp/scripts/find_corrupt_items.py <radicale storage folder>`, which is read-only and only reports what it finds |
 | Logged out unexpectedly | `CC_AUTH_SECRET` changed, or the 30-day session expired |
@@ -54,4 +54,4 @@ If none of these helps, [open an issue](https://github.com/istorie-petru/curodav
 
 ## Forgot the password
 
-The recovery token is never shown in the browser. On the server, run `sudo curodav-ctl token` to see it (`sudo curodav-ctl token --new` replaces it, and the old one stops working). Keep a copy somewhere safe. If you are locked out, run `sudo curodav-ctl password-reset` (or `python webapp/scripts/password_reset.py` in a manual install, with `--show-token` and `--new-token` for the token), enter the token, then a new username and a password of at least 8 characters. Every session is logged out, the old token stops working, and you get a new one. On a local dev build, `python scripts/password_reset.py --dev-clear` deletes the stored login instead. A login set through `CC_AUTH_USERNAME` and `CC_AUTH_PASSWORD` in the environment overrides the stored one, so change those instead.
+The recovery token is never shown in the browser. On the server, run `sudo curodav-ctl login token` to see it (`sudo curodav-ctl login token --new` replaces it, and the old one stops working). Keep a copy somewhere safe. If you are locked out, run `sudo curodav-ctl login reset` (or `python webapp/scripts/password_reset.py` in a manual install, with `--show-token` and `--new-token` for the token), enter the token, then a new username and a password of at least 8 characters. Every session is logged out, the old token stops working, and you get a new one. On a local dev build, `python scripts/password_reset.py --dev-clear` deletes the stored login instead. A login set through `CC_AUTH_USERNAME` and `CC_AUTH_PASSWORD` in the environment overrides the stored one, so change those instead.

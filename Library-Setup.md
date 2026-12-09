@@ -36,7 +36,7 @@ If the folder is empty, Curodav makes a new library in it the first time the Lib
 On a server installed with `curodav-ctl`, make the folder with:
 
 ```bash
-sudo curodav-ctl install --library --path=/srv/curodav-library
+sudo curodav-ctl library install --path=/srv/curodav-library
 ```
 
 The command creates the folder, gives the `curodav` user write access to it (also to an existing Calibre library in that folder), sets `CC_LIBRARY_PATH` and restarts the service. The folder is kept outside `/srv/curodav` on purpose: `remove` and `revert` never touch your books.
@@ -155,7 +155,7 @@ This needs `ocrmypdf` and tesseract with the language data for your books.
 - **Server installed with curodav-ctl:** the default install adds English. For other languages:
 
 ```bash
-sudo curodav-ctl install --ocr --langs=eng+ron
+sudo curodav-ctl ocr install --langs=eng+ron
 ```
 
 The command installs the packs (`tesseract-ocr-eng`, `tesseract-ocr-ron` and so on), sets `CC_OCR_LANGS=eng+ron` in the environment file and restarts Curodav. Use tesseract's three-letter codes joined with `+`.
@@ -183,7 +183,7 @@ By default the reader uses the server's voice, so every device sounds the same. 
 ### Piper on the server
 
 ```bash
-sudo curodav-ctl install --voice --voices=en_US-lessac-medium,ro_RO-mihai-medium
+sudo curodav-ctl voice install --voices=en_US-lessac-medium,ro_RO-mihai-medium
 ```
 
 This installs Piper in its own environment under `/srv/curodav/piper`, downloads the voices you name, starts a `curodav-piper` service that listens only on `127.0.0.1:5150`, sets `CC_PIPER_URL` and restarts Curodav. Each voice is about 60 MB. Run the command again with more voices to add them. The reader picks the voice that matches the book's language, and uses the English voice for a language with no voice installed. If the service is stopped, it falls back to espeak-ng.
@@ -260,11 +260,11 @@ See [Configuration](Configuration) for how to set environment variables on each 
 
 | What you see | Why, and what to do |
 |---|---|
-| "That folder cannot be used", permission denied | The user running Curodav cannot write to the folder. On a server run `sudo curodav-ctl install --library --path=...`; locally pick a folder you own |
+| "That folder cannot be used", permission denied | The user running Curodav cannot write to the folder. On a server run `sudo curodav-ctl library install --path=...`; locally pick a folder you own |
 | A big import makes pages slow or doubles books | Update to 5.0.15 or later, run Check for duplicates and Remove duplicates in Maintenance, then Reimport metadata |
 | "This book can't be opened" | The file's format needs `ebook-convert` (and LibreOffice for `.doc`); see [Converting other formats](#converting-other-formats) |
 | A PDF says it has no text | It is a scan; use Make it searchable (needs ocrmypdf and tesseract) |
-| Read aloud says the server cannot read aloud | Install `espeak-ng`, or Piper with `curodav-ctl install --voice` |
+| Read aloud says the server cannot read aloud | Install `espeak-ng`, or Piper with `curodav-ctl voice install` |
 | Read aloud is silent or says the browser would not play the reading | Click the speaker button again; browsers allow sound only after a click. Check the tab is not muted |
 | Read aloud sounds robotic | The server is on espeak-ng; install Piper (above) |
 | A PDF page stays blank | Pages draw only while the browser tab is visible; bring it to the front |

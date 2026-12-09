@@ -16,8 +16,11 @@ Open `/pineart`. It shows the same pictures as the phone app: the feed, boards, 
 
 ## Their own addresses
 
-A host name starting with `sound.` or `pineart.` opens that app at its root. Use names one level below your domain, such as `sound.example.com`, because Cloudflare's free certificate covers no deeper. With the Cloudflare tunnel that `curodav-ctl` sets up, add this line to `/srv/curodav/shared/deploy.env` and run `sudo curodav-ctl install --dav` again:
+Each web app can open at the root of a host name of its own. Use names one level below your domain, such as `sound.example.com`, because Cloudflare's free certificate covers no deeper. On a server set up with `curodav-ctl network setup`, one command per app routes the name through the tunnel and gives the app that address:
 
-    EXTRA_DOMAINS="sound.example.com pineart.example.com"
+    sudo curodav-ctl apps add sound sound.example.com
+    sudo curodav-ctl apps add pineart pineart.example.com
+
+`curodav-ctl apps` lists the addresses and whether each answers; `apps remove sound` takes one away. Without curodav-ctl, set the address in Settings, Web apps; a host name starting with `sound.` or `pineart.` opens that app even without one.
 
 You sign in once on each address.

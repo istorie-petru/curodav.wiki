@@ -72,7 +72,7 @@ There are two supported install paths, and both run the same app:
 |---|---|---|
 | Host | Debian 13 (bare metal, VM or LXC) | Anything with Docker |
 | Updates | `curodav-ctl update`: a fresh release, health-checked, with an automatic rollback | `git pull` + rebuild in place, no rollback |
-| Radicale | Optional, installed with `install --dav` | Included as a second container |
+| Radicale | Optional, installed with `radicale install` | Included as a second container |
 | Public HTTPS / phone sync from anywhere | Automated through Cloudflare Tunnel, or your own proxy | Up to you |
 | Deploy on every push to `main` (GitHub Actions) | Yes | No |
 

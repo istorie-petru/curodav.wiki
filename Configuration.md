@@ -2,7 +2,7 @@
 
 All configuration comes from environment variables, which [`webapp/src/config.py`](https://github.com/istorie-petru/curodav/blob/main/webapp/src/config.py) reads at startup. Where you set them depends on the install path:
 
-- **curodav-ctl:** `/srv/curodav/shared/.env`. Edit it, then run `sudo systemctl restart curodav`.
+- **curodav-ctl:** `/srv/curodav/shared/.env`. Edit it, then run `sudo curodav-ctl restart core`.
 - **Docker:** `services.app.environment` in `docker-compose.yml`, or `deploy/docker/.env` for the values the compose file already reads from there. Then run `docker compose up -d`.
 - **Local run:** export the variables in your shell before `./run.sh`.
 
@@ -24,9 +24,9 @@ A change takes effect only after a restart.
 | `CC_CALENDAR_COLLECTION` / `CC_TASKS_COLLECTION` / `CC_CONTACTS_COLLECTION` | `calendar` / `tasks` / `contacts` | Radicale collection names |
 | `CC_SYNC_INTERVAL` | `60` | Seconds between rebuilds of Published List feeds in Radicale |
 | `CC_PUSH_CONTACT` | built-in default | A `mailto:` or `https://` contact sent to browser push services. A value set in Settings takes precedence |
-| `CC_LIBRARY_PATH` | unset | The book library folder, used when none is chosen in Settings, Library. `curodav-ctl install --library` sets it. See [Setting up the Library](Library-Setup) |
-| `CC_OCR_LANGS` | `eng` | Tesseract language codes, joined with `+`, used to make scanned PDFs searchable. `curodav-ctl install --ocr --langs=eng+ron` sets it |
-| `CC_PIPER_URL` | unset | Where the Piper read-aloud service listens (`http://127.0.0.1:5150`). Unset means espeak-ng. `curodav-ctl install --voice` sets it |
+| `CC_LIBRARY_PATH` | unset | The book library folder, used when none is chosen in Settings, Library. `curodav-ctl library install` sets it. See [Setting up the Library](Library-Setup) |
+| `CC_OCR_LANGS` | `eng` | Tesseract language codes, joined with `+`, used to make scanned PDFs searchable. `curodav-ctl ocr install --langs=eng+ron` sets it |
+| `CC_PIPER_URL` | unset | Where the Piper read-aloud service listens (`http://127.0.0.1:5150`). Unset means espeak-ng. `curodav-ctl voice install` sets it |
 | `CC_ENV_FILE` | unset | Set by the curodav-ctl systemd unit so Settings can write account changes back to `.env`. Don't set it yourself |
 
 If you don't set the Radicale variables, you can also enter a Radicale connection on the /setup page or in Settings. It's saved in the database and takes effect after a restart. Environment variables always take precedence over values saved there.
@@ -54,6 +54,6 @@ Some details worth knowing:
 The app has **no TLS of its own**, so anything between your browser and the server can read the traffic, including the login cookie. Choose one of these:
 
 1. **Keep it private, using your LAN or [Tailscale](https://tailscale.com/) (recommended).** Tailscale gives the server a private address that only your own devices can reach. You don't need a domain or a certificate, and nothing is exposed to the internet.
-2. **Use a public domain with HTTPS.** On curodav-ctl, `sudo curodav-ctl install --dav` sets up Cloudflare Tunnel (or your own proxy with `--proxy=manual`) and a firewall. On Docker, put a TLS reverse proxy in front of `APP_PORT`.
+2. **Use a public domain with HTTPS.** On curodav-ctl, `sudo curodav-ctl network setup` sets up Cloudflare Tunnel (or your own proxy with `--proxy=manual`) and a firewall. On Docker, put a TLS reverse proxy in front of `APP_PORT`.
 
 Don't forward port 8000 straight to the internet. For how to report vulnerabilities, see [`SECURITY.md`](https://github.com/istorie-petru/curodav/blob/main/SECURITY.md).

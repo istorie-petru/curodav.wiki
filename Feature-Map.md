@@ -12,9 +12,9 @@ webapp/        the app (FastAPI), the only client
   tests/       pytest suite
   scripts/     maintenance CLIs (see below)
   run.sh       one-command local start
-deploy/        Radicale, nginx, Cloudflare Tunnel, firewall (used by `curodav-ctl install --dav`)
+deploy/        Radicale, nginx, Cloudflare Tunnel, firewall (used by `curodav-ctl network setup` and `radicale install`)
   docker/      Docker Compose deploy
-scripts/       curodav-ctl (the systemd installer/updater)
+scripts/       curodav-ctl (the systemd installer/updater) and its parts in ctl/
 assets/        default banner/avatar photos, seeded on first run
 .github/       CI (tests), deploy and rollback workflows
 pyproject.toml, uv.lock   the uv workspace; `webapp` is its only member
@@ -71,7 +71,8 @@ In `webapp/scripts/`:
 | Script | Purpose |
 |---|---|
 | `data_health.py` | The backup, verify, restore and integrity CLI (see [Maintenance](Maintenance-and-Troubleshooting#backups)) |
-| `password_reset.py` | Resets the login with the recovery token (`curodav-ctl password-reset` calls it, and `--show-token` and `--new-token` print or replace the token) |
+| `password_reset.py` | Resets the login with the recovery token (`curodav-ctl login reset` calls it, and `--show-token` and `--new-token` print or replace the token) |
+| `web_app_address.py` | Reads or sets a web app's own address (Sound, Pineart, Captures); `curodav-ctl apps add` calls it |
 | `seed_preview.py` | Fills a throwaway database with realistic data for UI work (see [Getting Started](Getting-Started#a-database-with-sample-data)) |
 | `find_corrupt_items.py` | Read-only scan of Radicale storage for unparseable items |
 | `migrate_labels.py` | A one-time historical migration to the shelf model. You won't need it for new installs |

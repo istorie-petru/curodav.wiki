@@ -6,7 +6,7 @@ Before adding a CSS class that is a near copy of something that exists, look for
 
 ## Shared across the web apps
 
-The main app, Sound, Pineart and Captures share one set of tokens, fonts, buttons, inputs, windows, toasts, menus and icons, and one theme read from the account. Each app keeps its own layout. Shared scripts are in `static/ui/`.
+The main app, Sound, Pineart, Plack and Captures share one set of tokens, fonts, buttons, inputs, windows, toasts, menus and icons, and one theme read from the account. Each app keeps its own layout. Shared scripts are in `static/ui/`.
 
 - Themes are Fidelity (the default), Nord, Gruvbox, Black (dark only) and White (light only), each with its own accents and a custom colour.
 - Text is Noto Sans. A note's live view uses Literata, so it reads like a printed page; headings and controls stay Noto Sans.

@@ -64,7 +64,7 @@ If you run your own reverse proxy or tunnel, use `--proxy=manual`. Everything bu
 
 ## Web apps on their own names
 
-Sound, Pineart and Captures open at `/sound`, `/pineart` and `/captures` on the main address. Each can have a host name of its own:
+Sound, Pineart, Plack and Captures open at `/sound`, `/pineart`, `/plack` and `/captures` on the main address. Each can have a host name of its own:
 
 ```bash
 sudo curodav-ctl apps add sound sound.example.com

@@ -4,7 +4,7 @@ This page is the map of how Curodav is built and the rules that hold it together
 
 ## The shape of the system
 
-Curodav is one FastAPI app with one SQLite database and one file tree. Everything else talks to it: the main web app, the web apps Sound, Pineart and Captures, the Android apps through `/api/v1`, and AI assistants through `/mcp`.
+Curodav is one FastAPI app with one SQLite database and one file tree. Everything else talks to it: the main web app, the web apps Sound, Pineart, Plack and Captures, the Android apps through `/api/v1`, and AI assistants through `/mcp`.
 
 ```
 webapp/src/

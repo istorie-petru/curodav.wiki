@@ -16,7 +16,7 @@ A seventh app, Curodav Captures, is being built: it will back up the phone's pho
 ## Before you install
 
 - You need Android 8.0 or newer.
-- The phone must reach the server over HTTPS. See [Exposing it safely](Configuration#exposing-it-safely).
+- The phone must reach the server over HTTPS, or over plain HTTP at a home network address (192.168.x.x, 10.x.x.x, a .local name) or a Tailscale address (100.x.y.z, a .ts.net name). See [Exposing it safely](Configuration#exposing-it-safely).
 - Each app needs its part of Curodav switched on: notes need the Notebook, books, music and pictures need the Library, and Purse needs Finance.
 - Use a server as new as the apps. Films in Plack and the newest Mini need 5.4.1.
 

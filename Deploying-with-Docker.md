@@ -51,7 +51,7 @@ Calibre's converter and LibreOffice are not in the image, because they add over 
 
 ## Things this path does not do for you
 
-- No HTTPS. The app port is plain HTTP on every interface. Keep it on your LAN or Tailscale, or put a TLS reverse proxy (Caddy, nginx, Traefik) in front of it. The phone apps need HTTPS. See [Exposing it safely](Configuration#exposing-it-safely).
+- No HTTPS. The app port is plain HTTP on every interface. Keep it on your LAN or Tailscale, or put a TLS reverse proxy (Caddy, nginx, Traefik) in front of it. The phone apps connect to its plain HTTP address only at home or over Tailscale: open Curodav in the browser at that address (http://192.168.1.20:8000, http://100.x.y.z:8000) before Settings > Connections > Connect all, so the QR code carries it. From anywhere else they need HTTPS. See [Exposing it safely](Configuration#exposing-it-safely).
 - No automatic rollback. Pin `CURODAV_TAG` to go back to a release you trust.
 - No backup command inside the image. Use Settings, Data, or back up the volume (see [Updating, backups and problems](Maintenance-and-Troubleshooting#backups)).
 

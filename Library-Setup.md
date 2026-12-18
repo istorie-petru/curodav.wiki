@@ -7,7 +7,7 @@ This page walks through the Library's tools and what each one needs. What the Li
 | Feature | Needs | Install it with |
 |---|---|---|
 | The Library, covers, ratings, tracking | Nothing | Already part of Curodav |
-| Book files | Nothing: they live in `C:/Books` | Already part of Curodav |
+| Book files | Nothing: they live in Plack's books folder | Already part of Curodav |
 | Reading EPUB, MOBI, AZW3, FB2, PDF and CBZ | Nothing extra | Already part of Curodav |
 | Reading Word, ODT, RTF, TXT, Markdown, CBR and CB7 | Calibre's `ebook-convert`; LibreOffice for old `.doc` | [Converting other formats](#converting-other-formats) |
 | Searching inside PDFs | poppler's `pdftotext` | The same step |
@@ -20,15 +20,15 @@ On a Debian server, `curodav-ctl` installs the tools for you. On your own comput
 
 ## Where books live
 
-Books live in `C:/Books`, the Books folder of Curodav's managed volume, each in a plain `Author/Title` folder with its files and a `cover.jpg`. Curodav indexes them in its own database, so nothing needs to be set up and no Calibre library is used. Calibre is still useful on the server as a tool: its `ebook-convert` opens formats the reader cannot draw itself.
+Books live in Plack's books folder (`Collections/Books` in the file tree, not shown in the explorer), each in a plain `Author/Title` folder with its files and a `cover.jpg`. Curodav indexes them in its own database, so nothing needs to be set up and no Calibre library is used. Calibre is still useful on the server as a tool: its `ebook-convert` opens formats the reader cannot draw itself.
 
-A server that kept books in a Calibre library up to 5.4.0 has them moved into `C:/Books` once, during the update (see [Moving from 5.4.0](Moving-from-5.4.0)). Calibre's `metadata.db` and `.opf` files go to the Bin.
+A server that kept books in a Calibre library up to 5.4.0 has them moved into that folder once, during the update (see [Moving from 5.4.0](Moving-from-5.4.0)). Calibre's `metadata.db` and `.opf` files go to the Bin.
 
-To keep the books on a computer as well, share `C:/Books` with it through [Syncthing](Syncthing). Curodav never syncs `metadata.db` or `.opf` files.
+To keep the books on a computer as well, share the books folder with it through [Syncthing](Syncthing). Curodav never syncs `metadata.db` or `.opf` files.
 
 ## Adding books
 
-Drop book files into `C:/Books`, or into any folder inside it, in the explorer or through Syncthing. Each file becomes an entry. The title and author are read from inside the file when Calibre's `ebook-meta` is installed, and otherwise from the file name: `Author - Title.epub` or `Title (Author).epub`.
+Drop book files onto Plack, add them through a Syncthing books folder, or put them in α and choose Add to Plack. Each file becomes an entry. The title and author are read from inside the file when Calibre's `ebook-meta` is installed, and otherwise from the file name: `Author - Title.epub` or `Title (Author).epub`.
 
 The formats are PDF, EPUB, MOBI, AZW3, FB2, CBZ, CBR, CB7, DjVu, TXT, DOCX, ODT and RTF. One file may be a quarter of the free disk space, between 512 MB and 4 GB (`CC_MAX_UPLOAD_MB` fixes it).
 

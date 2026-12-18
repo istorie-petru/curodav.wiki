@@ -15,7 +15,7 @@ University follows a semester at a time.
 
 The overview shows one card with what is coming within two weeks and what lies ahead, beside the timetable. A change that touches many classes is previewed first and applied in one go.
 
-Lecture notes are ordinary notes in `C:/Notes`, tagged with their discipline. The semester book binds a course's notes into one PDF from the course sheet, with the Texign module on.
+Lecture notes are ordinary notes, tagged with their discipline. The semester book binds a course's notes into one PDF from the course sheet, with the Texign module on.
 
 ## Teaching
 
@@ -25,9 +25,9 @@ Teaching keeps a teacher's classes, lessons and materials. It keeps no attendanc
 - Students are small contacts with notes of their own.
 - Lesson plans are notes made from a template, with their keywords on a row of their own.
 
-Worksheets are written as blocks: headings, instructions, coloured callouts with an icon, text passages and questions. A question is short or long answer with adjustable answer lines, multiple choice with the right answers ticked, or true or false. A Blank map block takes a map from [Atlas](Integrated-Apps#atlas) and numbers random places on it for each exam.
+Worksheets and exams are documents, made in the Notebook's Documents tab (see [Integrated apps](Integrated-Apps#texign-and-documents)). A question is short answer, long answer with marking criteria, multiple choice, true or false, cloze, matching, ordering or a text. A blank map from [Atlas](Integrated-Apps#atlas) numbers its places for each exam.
 
-The questions and texts of every worksheet form the question bank. A worksheet design picks from the bank by keyword, and Curodav makes as many variants as you need, all in the same format and with the same scoresheet. Worksheets and answer sheets export to PDF, and a course pack gathers a course's syllabus, timetable, bibliography, examinations and calendar into one PDF, leaving the students out.
+With Teaching on, every question written in a document joins the question bank; a question whose document is gone is hidden, never deleted. Exams have variants with overlap and shuffling, and printing one gives a zip of every variant plus the answer sheet, the only place the answer key prints. A course pack gathers a course's syllabus, timetable, bibliography, examinations and calendar into one PDF, leaving the students out.
 
 ## With an AI assistant
 

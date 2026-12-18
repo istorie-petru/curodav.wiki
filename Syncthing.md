@@ -17,21 +17,21 @@ In Syncthing on your computer, share a folder with the server. Curodav offers it
 
 | Accept it as | It lands in | Direction |
 |---|---|---|
-| Music | `C:/Music` | Both ways |
-| Videos | `C:/Videos` | Both ways |
-| Books | `C:/Books` | Both ways |
-| Notes | `C:/Notes` | Both ways |
-| Photos | `C:/Photos` | From the device only |
+| Music | Sound's music folder | Both ways |
+| Videos | Plack's videos folder | Both ways |
+| Books | Plack's books folder | Both ways |
+| Notes | α, with your notes | Both ways |
+| Photos | Captures' photos folder | From the device only |
 | Pineart | Pineart's own data | From the device only |
 | A volume | A volume of its own, with the next letter | Both ways |
 
-When a transfer finishes, Curodav takes in what is new by itself: songs appear in Sound, books in the Library, notes in the Notebook, photos in Captures.
+When a transfer finishes, Curodav takes in what is new by itself: songs appear in Sound, books in Plack, notes in the Notebook, photos in Captures.
 
 What a sync deletes or replaces on the server is kept for 30 days, in case a computer sends a mistake.
 
-## Share Home with a device
+## Share α with a device
 
-Home, your own volume, can go the other way. In Settings, Connections, offer Home to a paired device, and Syncthing on that device asks where to keep it.
+α, your own volume, can go the other way. In Settings, Connections, offer it to a paired device, and Syncthing on that device asks where to keep it. A device that had Home before 5.7.1 keeps the same Syncthing folder, which now holds α.
 
 ## Notes through Syncthing
 

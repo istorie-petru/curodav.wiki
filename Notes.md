@@ -1,16 +1,16 @@
 # Notes
 
-The Notebook holds your notes, a weekly journal, entries and citations. Every note is a Markdown file, so the file is the note: edit it in Curodav, in another editor on your computer or in Curodav Mini, and the others follow.
+The Notebook holds your notes, a weekly journal, entries and citations, with Documents and Atlas as its other tabs. Every note is a Markdown file, so the file is the note: edit it in Curodav, in another editor on your computer or in Curodav Mini, and the others follow.
 
 ## Where a note's file sits
 
-A note sits at `C:/Notes/<space>/<tag>/<title>.md`.
+Notes live in α, your own volume (see [Files and volumes](Files-and-Volumes)). Any `.md` file in α is a note, wherever it is.
 
-- A note with no tag sits in its space's folder, and a note with no space sits in `Unfiled`.
-- A journal entry sits in `Journal/<year>` and is named by its week, such as `2026-49`.
-- A note with several tags is written into the folder of the first one, by name.
+- A new note made in the Notebook starts in `<space>/<tag>/`. A note with no space starts in `Unfiled`.
+- A journal entry starts in `Journal/<year>` and is named by its week, such as `2026-49`.
+- A note made in a folder of the explorer starts in that folder.
 
-Moving a file to another tag's folder changes its tag. Moving it to another space's folder moves the note to that space. A folder you make under Notes becomes a space, and a folder inside a space becomes a tag. Renaming a file renames the note, and every note that links to it is updated.
+After that, the file stays where you put it, and the folder says nothing about the note. Tags are labels written in the note's header, and the note's space follows its tags, as a task's does. Moving a file changes only where it is. Renaming a file renames the note, and every note that links to it is updated.
 
 ## What a note file looks like
 
@@ -39,7 +39,7 @@ A note opens over the page you were on, with its title and one line of propertie
 
 Type `/` for the slash menu: headings, lists, tables, callouts, figures, a citation, a link to a note. A figure can be a map from [Atlas](Integrated-Apps#atlas), which always shows its latest build. A right panel has four tabs: Outline, Links, Sources and Highlights. A cited book can be opened beside the note and quoted into it.
 
-Saving is automatic. What you type is kept in the browser first and written to the server after, and the file follows three seconds after you stop typing. Back returns to the explorer folder the note came from.
+Saving is automatic. What you type is kept in the browser first and written to the server after, and the file follows three seconds after you stop typing. Back walks your browser history, as on any other page.
 
 ## New notes and templates
 
@@ -59,7 +59,7 @@ A source gets a handle, such as `hitchins1996`, the first time it is cited. The 
 
 ## Export
 
-A note exports as Markdown. With the Texign module on, notes also export to PDF: one note, every note with a tag, or Markdown files from the explorer, with footnotes or endnotes and a bibliography of what is cited. See [Integrated apps](Integrated-Apps).
+A note exports as Markdown. With the Texign module on, notes also export to PDF: one note, every note with a tag, or Markdown files from the explorer, with footnotes or endnotes and a bibliography of what is cited. To design a document rather than print a note, use the Notebook's Documents tab, which copies notes in as text. See [Integrated apps](Integrated-Apps).
 
 ## On the phone
 
@@ -67,4 +67,4 @@ Curodav Mini reads and writes notes as Markdown, offline too. See [Android apps]
 
 ## Editing files from a computer
 
-Share `C:/Notes` with your computer through Syncthing (see [Syncthing](Syncthing)) and edit the files with any Markdown editor. Curodav looks for changed files every 15 seconds, and reads at once what you change in the explorer.
+Share α with your computer through Syncthing (see [Syncthing](Syncthing)) and edit the files with any Markdown editor. Curodav looks for changed files every 15 seconds, and reads at once what you change in the explorer.

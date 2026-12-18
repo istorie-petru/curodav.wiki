@@ -38,7 +38,7 @@ Every command is `curodav-ctl PART ACTION`. `curodav-ctl help` prints them all a
 | `network status`, `network remove` | Checks nginx, the tunnel and the public address; or takes the network side away |
 | `firewall setup`, `firewall status` | ufw with only SSH open. `network setup` runs it too |
 | `apps`, `apps add APP HOST`, `apps remove APP` | Sound, Pineart, Plack and Captures on host names of their own |
-| `library install [--path=DIR]`, `status`, `remove` | The Calibre library folder of 5.4.0 and earlier. Since 5.4.1 books live in `C:/Books`, so a new server needs nothing here |
+| `library install [--path=DIR]`, `status`, `remove` | The Calibre library folder of 5.4.0 and earlier. Since 5.4.1 books live in Plack's own folder in the file tree, so a new server needs nothing here |
 | `ocr install [--langs=eng+ron]`, `status`, `remove` | OCR languages for scanned PDFs (`CC_OCR_LANGS`). `remove` goes back to English only |
 | `voice install [--voices=NAME,NAME]`, `status`, `remove` | Piper as a `curodav-piper` service on 127.0.0.1 with the named voices (default `en_US-lessac-medium`), and `CC_PIPER_URL` |
 | `texign install [--dry-run]`, `status`, `remove` | PDF export: TeX Live and the fonts (several gigabytes), then a test build of the Texign that comes with Curodav. `update` keeps it current. `remove` leaves TeX Live installed and prints the command that removes it |

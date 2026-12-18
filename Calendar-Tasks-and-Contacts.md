@@ -14,7 +14,7 @@ Home is the Secretariat: one page with what is overdue, what is due today and th
 
 ## Calendar
 
-The calendar has month, four-week and week views. The week view is also a planner: drag a task onto it to plan a work session, an ordinary event linked to the task with its own hours and difficulty.
+The calendar has four-week (the default), week, month, day, agenda and timetable views. Drag an event to move it; a double click or a drag on an empty day or hour makes a new one. The week view is also a planner: drag a task onto it to plan a work session, an ordinary event linked to the task with its own hours and difficulty.
 
 A repeating event stores each occurrence as its own row, so one occurrence can be moved, changed or cancelled without touching the others. Holidays and skipped weekends are applied when the series is worked out, never baked into it.
 
@@ -30,13 +30,19 @@ Tasks and events can remind you. The browser gets them as push notifications onc
 
 ## Contacts
 
-Contacts has a list grouped by tag and a page for each person: home and work phone and email, a website, an address, a birthday and notes. A birthday makes a yearly all-day event, kept in step when the contact changes. Photos are resized and kept small.
+Contacts has two views in its header, People and Organizations. A person has a photo, phones, emails, websites, addresses, a birthday, social networks and notes. A birthday makes a yearly all-day event, kept in step when the contact changes. Photos are resized and kept small.
+
+An organisation is a contact of its own kind, with a square logo and only the rows that fit it: name, work phone and email, website, address, tags, social networks and notes. A person belongs to one organisation, with a role: the Organization row picks one, and typing a new name makes it. Renaming an organisation renames it on its people; deleting it leaves the name as text.
+
+A contact's window shows Next (open tasks and coming events) and History (done tasks and past events) from what is linked to it. An organisation's window also lists its people and includes their tasks and events.
+
+Names typed on people before organisations existed become organisations only when you press Make them organizations on the Organizations view.
 
 ## On the phone
 
-Curodav Mini shows your agenda, tasks, habits, calendar and contacts, with widgets for the agenda, the month, habits and notes. Tasks, habit days and contacts can be changed offline and are sent later.
+Curodav Mini shows your agenda, tasks, habits, calendar and contacts, with widgets for the agenda, the month, habits and notes. Tasks, habit days and contacts can be changed offline and are sent later. Mini still shows organisations as plain contacts.
 
-Mini can also put your calendar and contacts into Android, in a Curodav account of their own, so the phone's own apps show them. The switches are in Mini under More, Contacts, Settings.
+Mini can also put your calendar and contacts into Android, in a Curodav account of their own, so the phone's own apps show them. The switches are in Mini's contacts settings.
 
 - Calendar in Android syncs both ways, every six hours and soon after an edit. An event changed in the phone's Calendar app goes to the server. Classes and exam dates that the server protects are put back, with a note under the switch, and a repeating event made on the phone stays on the phone.
 - Contacts in Android is a one-way copy: change contacts in Mini or in the browser.

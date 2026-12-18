@@ -1,45 +1,48 @@
 # Sound
 
-Sound is Curodav's music player and video player, a web app of its own at `/sound`. Music in the sidebar opens it. It uses the files in `C:/Music` and `C:/Videos`, and the phone app Curodav Sound plays the same music.
+Sound is Curodav's music player, a web app of its own at `/sound`. Music in the sidebar opens it. It plays the songs in its music folder, and the phone app Curodav Sound plays the same music. Films and series moved to [Plack](Library-and-Reading#reading-and-watching).
 
 ## Music
 
-Sound reads every song in `C:/Music`, in any folder inside it, and keeps a song's number, plays and history when the file is renamed or moved. A song with missing tags is named from its folders and file name.
+Sound reads every song in its music folder, in any folder inside it, and keeps a song's number, plays and history when the file is renamed or moved. A song with missing details is named from its folders and file name.
 
-Home shows shortcuts, mixes, songs, playlists, albums and artists, with the full song list behind All. The library column on the left folds away. Every singer on a song has an artist page, and names on songs are links.
+Its sidebar has Home, Songs, Albums, Artists, Genres, Liked songs and your playlists, with Library care at the foot. Home plays a song with one click, and opens albums, mixes, artists and playlists in two. Every page has search and filters for genre, decade, country, language and liked songs. Search understands `artist:`, `year:>1990`, `is:liked`, `-live` and `or`.
 
-The player plays in the background while you move around Curodav, follows media keys, skips a broken song and has a queue. Space plays and pauses. The full screen player shows the cover and synced lyrics, word by word where the lyrics file has it, with duets and backing vocals.
+The player plays in the background while you move around Curodav, follows media keys, skips a broken song and has a queue in the right panel. Space plays and pauses. The full screen player shows the cover and synced lyrics, word by word where the lyrics file has it.
 
-Playlists are made and edited in one window, either by hand or with rules for genre, years and order. Liked songs is a playlist of its own.
+Playlists are made by hand or with rules, and export and import as M3U. Liked songs is a playlist of its own. Mixes get a cover made for them.
+
+Japanese, Korean, Chinese and Cyrillic titles, names and lyrics can show in Latin letters (on by default). The originals stay the real details.
+
+## Adding songs
+
+Drop files onto Sound, or press + in its header. Each song is one step with Next, Skip and Done, and MusicBrainz fills in its details. Two or more files of one album become one album page. Files are kept as `Artist/Album/NN Title.ext`.
 
 ## Editing songs
 
-Edit details, in every song's menu, edits the artists, album, date, disc, genre, cover and lyrics, and writes them into the file. Select several songs to give them the same details at once, undone in one step. Fill from MusicBrainz looks the album up and fills what it finds.
+Edit details, in every song's menu, edits the artists, album, date, disc, up to three genres, cover and lyrics, and writes them into the file. Select several songs to give them the same details at once, a cover too, undone in one step. Every picture, for a song, album, artist or playlist, can come from your computer or from Pineart, and goes through the crop editor.
 
-Genres come from a fixed list. A file keeps another genre until it is changed.
+Country and language fill in by themselves, only where they are empty and never into the files: the country is the artist's, and the language comes from the release, the lyrics or the title.
 
 ## Library care
 
-Library care, in Sound's top bar, looks after the music files. It is Forgesmith's engine, now part of Curodav (see [Integrated apps](Integrated-Apps)).
+Library care looks after the music files. It is Forgesmith's engine, now part of Curodav (see [Integrated apps](Integrated-Apps)).
 
-- It finds duplicates, odd genres and artists written several ways.
-- It fetches lyrics from LRCLIB and matches albums on MusicBrainz, one by one or in bulk, with a manual search for the rest.
+- It finds duplicates, odd genres and artists written several ways. Merge artists joins several spellings of one artist into one and remembers the others, so later matches keep yours.
+- It fetches lyrics from LRCLIB and matches albums on MusicBrainz, one by one or in bulk. Songs without an album are matched by their sound (with an AcoustID key) and then by title.
+- An album or song MusicBrainz does not have can keep its own details.
 - It tidies file names.
 
-Every change can be undone, and a deleted song goes to the Bin. When there is nothing left to review, the review page says All caught up.
+Every change is shown before it is written and can be undone, and a deleted song goes to the Bin.
 
-## Films and series
+## Guess the song
 
-Films and series are the files in `C:/Videos`. Name episodes like `Show S01E02 - Title`, or keep them in `Show/Season 1/`. A subtitle file with the video's name is offered while watching.
+Guess the song, in the sidebar, is a game. It plays short clips from your library, and you type the title, artist or album; close spellings count. Choose the clip length, the time to guess, and where the songs come from: genres, languages and countries, or one playlist or Liked songs.
 
-Sound shows Continue watching, seasons and episodes, resumes where you stopped and plays the next episode. Nothing is converted while you watch. A file the browser cannot open is repackaged once with ffmpeg, which can take a few minutes. The server has no live transcoding.
+## Getting music onto the server
 
-The same films play in Curodav Plack on a phone, which marks them watched in the Library.
-
-## Getting music and films onto the server
-
-- Drop files into `C:/Music` or `C:/Videos` in the explorer.
-- Or share your music or videos folder from a computer through [Syncthing](Syncthing), and accept it as Music or Videos in Settings, Connections. New songs come in by themselves when a sync finishes.
+- Drop files onto Sound in the browser.
+- Or share your music folder from a computer through [Syncthing](Syncthing) and accept it as Music in Settings, Connections. New songs come in by themselves when a sync finishes.
 
 ## Its own address
 

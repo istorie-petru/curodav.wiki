@@ -1,6 +1,6 @@
 # Curodav wiki
 
-Curodav is a personal organiser you run on your own server: notes, books, music, films, pictures and photos, tasks, calendar, contacts, money and study, in one web app with phone apps beside it. This wiki covers how to use it, how to run it and how to change its code. It describes version 5.4.1.
+Curodav is a personal organiser you run on your own server: notes, books, music, films, pictures and photos, tasks, calendar, contacts, money and study, in one web app with phone apps beside it. This wiki covers how to use it, how to run it and how to change its code. It describes Curodav as it is after 5.7.1, with the Android apps at 8.5.6.5.
 
 For a quick start, see the [repository README](https://github.com/istorie-petru/curodav#readme).
 
@@ -11,14 +11,14 @@ For a quick start, see the [repository README](https://github.com/istorie-petru/
 | [A tour of Curodav](Tour) | You want to know what is inside and where to find it |
 | [Files and volumes](Files-and-Volumes) | You want to know where your files live and what each folder takes |
 | [Notes](Notes) | You write notes and want to know how they are stored and exported |
-| [Library and reading](Library-and-Reading) | You keep books, articles, films or series |
+| [Library and reading](Library-and-Reading) | You keep books, articles, films or series, and read or watch them in Plack |
 | [Setting up the Library](Library-Setup) | You want the reader's extra tools: conversion, OCR, read aloud |
-| [Sound](Sound) | You play music, films or series |
+| [Sound](Sound) | You play music |
 | [Pictures and photos](Pictures-and-Photos) | You use Pineart or Captures |
 | [Calendar, tasks and contacts](Calendar-Tasks-and-Contacts) | You plan your days or keep contacts |
 | [Feeds, Finance and Accounts](Feeds-Finance-and-Accounts) | You read news, track money or keep passwords |
 | [Study and teaching](Study-and-Teaching) | You use the University or Teaching module |
-| [Integrated apps](Integrated-Apps) | You wonder what happened to Texign, Forgesmith and mdpdf |
+| [Integrated apps](Integrated-Apps) | You make documents or maps, or wonder what happened to Texign, Cartobench, Forgesmith and mdpdf |
 | [Android apps](Android-Apps) | You are installing and pairing the phone apps |
 | [Syncthing](Syncthing) | You want files from a computer on the server, or the other way round |
 | [API and AI connector](API) | You connect a script, an app or an AI assistant |

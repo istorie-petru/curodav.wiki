@@ -72,7 +72,7 @@ Tasks and events accept only existing tags from one space.
 |---|---|
 | `GET /files`, `/files/search`, `/files/recent` | List a folder, search, recent files |
 | `GET /files/content`, `/files/thumbnail` | Download (with `Range`) and thumbnails |
-| `PUT /files/content` | Save a text file in Home, up to 2 MB |
+| `PUT /files/content` | Save a text file of your own (in α or a volume), up to 2 MB |
 | `POST /files/folder`, `/files/upload`, `/files/rename`, `/files/move` | Change files; a managed folder takes only its own kinds |
 | `DELETE /files` | Move to the Bin |
 | `GET`, `DELETE /files/trash`; `POST /files/trash/restore` | List, purge and restore from the Bin |
@@ -88,7 +88,7 @@ A path that a file was renamed or moved from keeps working for a while, so a pho
 | `POST`, `PATCH`, `DELETE .../{uid}/highlights`; `POST`, `DELETE .../{uid}/bookmarks` | Highlights and bookmarks |
 | `PATCH .../{uid}/tracking` | Status, progress and rating |
 | `GET /media/browse`, `/media/search`; `POST /media/items` | Trending, popular and found titles, and adding one |
-| `GET /media/videos`, `GET /media/videos/{id}` | Films and episodes in `C:/Videos`, joined to their Library entries |
+| `GET /media/videos`, `GET /media/videos/{id}` | Films and episodes, joined to their Library entries |
 | `GET .../{id}/file`, `/poster`, `/subtitles/{which}`; `POST .../{id}/prepare`; `PUT .../{id}/place` | Play a video, get it ready, keep the place |
 
 ## Music and art

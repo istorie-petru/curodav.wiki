@@ -4,11 +4,12 @@ Three smaller apps, each with its own page in the sidebar.
 
 ## Feeds
 
-Feeds follows news sources and keeps links you want to read later. Its page has the views and sources on the left and the articles of the chosen one on the right. An article opens in a window over the page and is marked read; the window links to the original page.
+Feeds follows news sources and keeps links you want to read later. Its page has Unread, All articles, Saved and Links as tabs in the header. An article opens in a window over the page and is marked read; the window links to the original page.
 
 - Add a source by its site or feed address. A fetcher keeps every source current in the background.
 - Sources can be imported and exported as OPML.
-- Saved links keep a title, an address, a keyword and a cover. Pineart's links moved here in 5.4.0.
+- Saved links keep a title, an address, a keyword and a cover. Pineart's links are the links with the keyword Pineart.
+- Each source has a keyword, an importance (high, medium or low) and a limit of kept articles. Sources and links are `.rss` and `.link` files in the explorer's Feeds folder.
 
 The server keeps only the title and the first lines of each article, and every address it fetches must be a public one.
 
@@ -16,13 +17,13 @@ The phone app Curodav Feeds reads the same sources, grouped by keyword, with a w
 
 ## Finance
 
-Finance keeps your accounts and transactions. It is a module: switch it on in Settings, Modules.
+Finance is a manual ledger: you type what happens, and nothing is imported from banks. It is a module: switch it on in Settings, Modules. Its header has three tabs.
 
-- Accounts are set up in the Finance settings, each with its currency and opening balance. Balances are always worked out, never stored.
-- Transactions are added from the plus button or the Finance page, and carry tags like everything else.
-- The ledger shows one month at a time, and statistics show spending by tag over time.
+- Transactions shows one month at a time: the month's sums on one line, your monthly limits, then Income and Expenses with their totals, and the transfers under a heading of their own. Transactions carry tags like everything else. A transfer between two currencies records what it arrives as, and transfers never count as income or spending.
+- Accounts groups your accounts into Everyday, Savings and Credit, each with its balance and currency, a six-month line, and a line that says what is worth knowing: what a card owes of its limit, how near a savings goal is, or this month's change. Net worth shows as one small card per currency. An account opens in the right panel with a year's line and its latest transactions. Set balance records the difference as a correction. Closing an account hides it and keeps its history.
+- Insights reads one year in one currency from the top down: income, spent, left and put into savings, then the months, newest first, then the tags with their share of the spending.
 
-Transfers between your own accounts are never shown as spending. Scheduled payments were removed in 5.4.1; any you made stay in the database, hidden.
+A monthly limit can be set per tag and currency. It shows on the month as a bar, with a dot once it is over, and never blocks or warns. The Decimals setting shows amounts always with cents, without an empty .00, or rounded. There are no scheduled payments.
 
 The phone app Curodav Purse adds an expense in seconds, offline too, and shows balances and spending by tag.
 

@@ -42,7 +42,7 @@ When it finishes, the app listens on port 8000. Open `http://<server>:8000`; wit
     .env                          config (owned by curodav, 0660)
     deploy.env                    the public side: domain, tunnel, web app hosts (root, 0600)
     data/cache.sqlite             the database
-    data/files/                   your volumes: Collections (C:), Home, Volumes, System/Bin
+    data/files/                   your files: Collections (α and the apps' folders), Volumes, System/Bin
     data/backups/                 backups made from Settings or the command line
 ```
 
@@ -73,7 +73,7 @@ sudo curodav-ctl apps add captures photos.example.com
 
 This adds the name to the tunnel with its DNS record, gives the app that address in Curodav so the profile menu links there, and restarts the app. Keep the name one level below your domain, because Cloudflare's free certificate covers no deeper. `apps` lists the addresses and whether each answers; `apps remove sound` takes a name away (delete the DNS record in Cloudflare yourself). You sign in once on each host name.
 
-Without curodav-ctl, set the address in Settings, Web apps. A host name starting with `sound.`, `pineart.` or `captures.` opens that app even without one.
+Without curodav-ctl, set the address in Settings, Web apps. A host name starting with `sound.`, `pineart.`, `plack.` or `captures.` opens that app even without one.
 
 ## The extras
 

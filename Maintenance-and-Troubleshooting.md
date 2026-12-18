@@ -75,9 +75,9 @@ The avatar menu's Logs page shows the app's log as it happens, filtered by level
 | The page does not load at all | `curodav-ctl status`, then `sudo curodav-ctl logs core`. On Docker: `docker compose ps` and `docker compose logs app` |
 | It loads on the server (`curl localhost:8000/health`) but not from your laptop | The firewall. After `network setup`, port 8000 is closed on purpose; use `https://<your-domain>` |
 | `update` ended with an error | It has already rolled back. `sudo curodav-ctl logs core` shows why the new release failed its check |
-| A phone app cannot connect | The phone needs HTTPS and an address it can reach. Pair again from Settings, Connections, opened at that address |
+| A phone app cannot connect | The phone needs HTTPS, or plain HTTP at a home network or Tailscale address, and an address it can reach. Pair again from Settings, Connections, opened at that address; it warns about an address a phone would refuse. The app's crash reports are in Settings, Logs |
 | A note changed on disk does not show | Curodav looks every 15 seconds; a file in a hidden folder, or a name starting with a dot, is never a note |
-| A folder refuses a file | Each folder of C: takes only its own kinds of file. Put other files in Home or a volume of your own |
+| A folder refuses a file | The apps' folders take only their own kinds of file. Put other files in α or a volume of your own |
 | Files vanished after a sync | If most files of a folder vanish at once, Curodav writes them again instead of binning their items. Check the Syncthing folder on the computer |
 | A Syncthing folder stays out of sync | Settings, Connections shows each folder's state and error |
 | Logged out unexpectedly | `CC_AUTH_SECRET` changed, or the 30-day session ended |

@@ -70,7 +70,7 @@ Curodav has one user account, with no roles and no sharing.
 
 ## Exposing it safely
 
-The app has no TLS of its own, so anything between your browser and the server could read the traffic, including the login cookie. The phone apps refuse plain HTTP. Choose one:
+The app has no TLS of its own, so anything between your browser and the server could read the traffic, including the login cookie. The phone apps accept plain HTTP only at a home network or Tailscale address. Choose one:
 
 1. Keep it private on your LAN or [Tailscale](https://tailscale.com/). Tailscale gives the server a private address that only your own devices reach, with HTTPS from Tailscale itself.
 2. Use a public domain with HTTPS. On curodav-ctl, `sudo curodav-ctl network setup` sets up a Cloudflare Tunnel (or your own proxy with `--proxy=manual`) and a firewall. On Docker, put a TLS reverse proxy in front of the app's port.

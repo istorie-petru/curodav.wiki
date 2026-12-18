@@ -9,6 +9,18 @@ The paths below are the curodav-ctl defaults. On Docker the same files live in t
 | curodav-ctl | `sudo curodav-ctl update` | It rolls back by itself when the health check fails. If the app starts but misbehaves, `sudo curodav-ctl revert` |
 | Docker | `docker compose pull && docker compose up -d` in `deploy/docker` | Pin the release before in `CURODAV_TAG` and run `docker compose up -d` |
 
+### Trying the work in progress
+
+A curodav-ctl server can leave its release for a while and run the `preview` branch, the next release before it is finished:
+
+```bash
+sudo curodav-update --preview --dry-run   # what it would do; deploys nothing
+sudo curodav-update --preview             # run it (again later for a newer preview)
+sudo curodav-update --back                # back to the release
+```
+
+Going back always puts the data back as it was when the preview started, so anything saved during the preview is lost; a copy of it is kept in `backups/preview-data-*.sqlite`. `--back --restore-notes` also puts the notes back as they were. Photos, music and other files are never touched. The phone apps may misbehave during a preview. While one runs, `update` and `revert` refuse until you go back.
+
 Read [`CHANGELOG.md`](https://github.com/istorie-petru/curodav/blob/main/CHANGELOG.md) before updating across several versions. Coming from 5.4.0 or older, read [Moving from 5.4.0](Moving-from-5.4.0) first.
 
 ## Backups

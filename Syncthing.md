@@ -29,6 +29,14 @@ When a transfer finishes, Curodav takes in what is new by itself: songs appear i
 
 What a sync deletes or replaces on the server is kept for 30 days, in case a computer sends a mistake.
 
+## When Curodav moves files
+
+An update sometimes moves files to a new place, as when books left the Calibre library. To Syncthing, a file that leaves a shared folder looks deleted, and it would delete it on your other devices too. So while files move, Curodav pauses every Syncthing folder that holds them, both its own on the server and the Syncthing on the same computer.
+
+- A folder whose place moved follows it, and syncs again by itself.
+- A folder that lost files stays paused. The bell tells you which one and why, and Settings, Connections shows it as "Paused: files moved".
+- Check that the files are where you expect them, then choose Resume syncing in the folder's ⋯ menu. For the Syncthing on your computer, resume the folder in Syncthing itself.
+
 ## Share α with a device
 
 α, your own volume, can go the other way. In Settings, Connections, offer it to a paired device, and Syncthing on that device asks where to keep it. A device that had Home before 5.7.1 keeps the same Syncthing folder, which now holds α.

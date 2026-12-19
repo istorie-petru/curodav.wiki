@@ -53,6 +53,17 @@ The file tree can be large, so Curodav does not copy it. Use what suits you:
 
 A copy on the same disk does not protect you if that disk fails, so keep one elsewhere.
 
+### Encrypting the disk
+
+Curodav encrypts only the Accounts vault. Your notes, books, music and photos lie on the disk as plain files, so anyone who takes the disk or the machine can read them. Encrypting the disk stops that. It does not help against someone who gets into the running server.
+
+- Debian: choose "Guided - use entire disk and set up encrypted LVM" when you install. Adding it later means a reinstall.
+- Proxmox: encrypt inside the VM the same way, or use an encrypted ZFS dataset on the host.
+- After every restart the server waits for the passphrase. Type it in the Proxmox console. To unlock it without typing, look at `dropbear-initramfs` (unlock over SSH) or Clevis with a Tang server on your home network.
+- Keep the passphrase and a copy of the disk's header (`sudo cryptsetup luksHeaderBackup /dev/sdX3 --header-backup-file luks-header.img`) somewhere off the server. Without them, nothing can be recovered.
+- A backup kept elsewhere should be encrypted too, for example with restic or Borg.
+- Turn on encryption on the phones and computers that sync with Curodav as well; they hold the same files.
+
 ### On Docker
 
 The backup command is not in the image. Use Settings, Data, or archive the whole volume. The volume's name gets the compose project's prefix, so check it with `docker volume ls`:

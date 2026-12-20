@@ -97,4 +97,10 @@ An update adds missing tools, builds a new release, tries its migrations on a co
 
 GitHub cannot reach a server at home, so updates are run by hand. A server GitHub can reach may use the repository's `deploy.yml` workflow, which runs `curodav-ctl update` over SSH on every push to `main` (it needs the `LXC_IP`, `LXC_USER` and `SSH_KEY` secrets). Without `LXC_IP`, both workflows skip.
 
+If you use those workflows, give GitHub a key that can only update or revert:
+
+- Make a user for it (for example `deploy`) and put the public key in its `~/.ssh/authorized_keys` with `restrict` in front: `restrict ssh-ed25519 AAAA... github-deploy`. That turns off forwarding and the terminal.
+- Let sudo run only the two commands. With `sudo visudo -f /etc/sudoers.d/curodav-deploy`, write: `deploy ALL=(root) NOPASSWD: /usr/local/bin/curodav-ctl update, /usr/local/bin/curodav-ctl revert --yes --keep-data`.
+- Set `LXC_USER` to that user.
+
 To change configuration by hand, edit `/srv/curodav/shared/.env` with `sudo nano` and run `sudo curodav-ctl restart core`. [Configuration](Configuration) lists every variable.

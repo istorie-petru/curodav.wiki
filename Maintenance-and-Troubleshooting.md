@@ -107,8 +107,14 @@ The avatar menu's Logs page shows the app's log as it happens, filtered by level
 
 If none of this helps, [open an issue](https://github.com/istorie-petru/curodav/issues) with the log lines, secrets removed.
 
+## Two-step sign-in
+
+Settings, Your Profile, Sign-in, Two-step sign-in, Turn on shows a QR code for an authenticator app (Aegis, 2FAS, Google Authenticator, Bitwarden and others) and asks for one code from it. Then it shows ten backup codes, once; each signs in one time. From then on, the login page asks for a code after the password. Sessions still last 30 days, and turning it on or off never logs you out.
+
+The ⋯ menu makes new backup codes or turns it off (it asks for a code). Lost the phone and the backup codes? `sudo curodav-ctl login reset` turns it off. Phone apps, the MCP connection and e-book readers (OPDS) are not asked for a code: the apps sign in with their own tokens, and readers keep using the password.
+
 ## Forgot the password
 
 The recovery token is never shown in the browser. On the server, `sudo curodav-ctl login token` prints it, and `--new` replaces it. Keep a copy somewhere safe.
 
-If you are locked out, run `sudo curodav-ctl login reset` (or `python webapp/scripts/password_reset.py` in a manual install), give the token, then a new user name and a password of at least 8 characters. Every session is logged out and you get a new token. A login set with `CC_AUTH_USERNAME` and `CC_AUTH_PASSWORD` overrides the stored one, so change those instead.
+If you are locked out, run `sudo curodav-ctl login reset` (or `python webapp/scripts/password_reset.py` in a manual install), give the token, then a new user name and a password of at least 8 characters. Two-step sign-in is turned off, every session is logged out and you get a new token. A login set with `CC_AUTH_USERNAME` and `CC_AUTH_PASSWORD` overrides the stored one, so change those instead.

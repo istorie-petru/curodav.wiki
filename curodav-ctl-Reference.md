@@ -38,7 +38,7 @@ Every command is `curodav-ctl PART ACTION`. `curodav-ctl help` prints them all a
 | Command | What it does |
 |---|---|
 | `network setup [--domain=HOST] [--proxy=cloudflare\|manual] [--reconfigure]` | Reaching Curodav from outside. A re-run reuses the earlier answers unless `--reconfigure` |
-| `network status`, `network remove` | Checks nginx, the tunnel and the public address; or takes the network side away |
+| `network status`, `network remove` | Checks nginx, the tunnel, the public address and its TLS (days the certificate has left, TLS 1.0 and 1.1 refused); or takes the network side away |
 | `firewall setup`, `firewall status` | ufw with only SSH open. `network setup` runs it too |
 | `apps`, `apps add APP HOST`, `apps remove APP` | Sound, Pineart, Plack and Captures on host names of their own |
 | `library install [--path=DIR]`, `status`, `remove` | The Calibre library folder of 5.4.0 and earlier. Since 5.4.1 books live in Plack's own folder in the file tree, so a new server needs nothing here |

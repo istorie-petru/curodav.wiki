@@ -29,7 +29,7 @@ Your data is in two places: the database (`cache.sqlite`) and the file tree (`fi
 
 ### The database
 
-Curodav copies the database by itself at 10:00 and 18:00 and at every start, and keeps the copies for a week in `backups/snapshots`. A copy missed while the server was off is made when it comes back.
+Curodav copies the database by itself at 10:00 and 18:00 and at every start when something changed. It keeps all of the last two days, then one a day for two weeks, one a week for two months and one a month for a year. When the copies take more than a tenth of the disk, or less than 5 GB is free, the oldest go first and the bell says so. Settings, Data, Storage shows what takes the room on the disk. The copies are kept in `backups/snapshots`. A copy missed while the server was off is made when it comes back.
 
 Settings, Data restores the whole database from a copy, or only one note or one discipline, with an Undo. Before a whole restore, Curodav keeps a copy of the data as it is. The same page makes and verifies backups by hand, checks the database's integrity, and exports a full JSON backup, ICS, CSV and VCF files to take elsewhere.
 
@@ -38,7 +38,7 @@ Each copy is checked before it is kept. Once a week Curodav also rehearses a res
 A copy on the same disk as the data is lost with that disk. On a curodav-ctl server, mount a second disk (in `/etc/fstab` with `nofail`), then:
 
 ```bash
-sudo curodav-ctl backup disk /mnt/backupdisk   # copies every backup and the picture files there, kept 30 days
+sudo curodav-ctl backup disk /mnt/backupdisk   # copies every backup and the picture files there, kept longer (one a month for two years)
 sudo curodav-ctl backup status                 # newest backup, last rehearsal, second disk, warnings
 sudo curodav-ctl backup rehearse               # restore the newest backup into a throw-away copy now
 ```

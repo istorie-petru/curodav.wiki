@@ -28,7 +28,7 @@ Every command is `curodav-ctl PART ACTION`. `curodav-ctl help` prints them all a
 | `adopt` | Reads how the server is set up, also by hand, into `deploy.env`. `update` runs it once by itself |
 | `backup status` | The newest backup, the last restore rehearsal, the second disk and any warning |
 | `backup rehearse` | Restores the newest backup into a throw-away copy, checks it and counts it (also weekly by itself) |
-| `backup disk MOUNT_POINT` | Copies every backup and its picture files to a second disk too, kept 30 days. `backup disk --off` stops it; `backup copy` copies now |
+| `backup disk MOUNT_POINT` | Copies every backup and its picture files to a second disk too, kept longer than on the data's disk (one a month for two years). `backup disk --off` stops it; `backup copy` copies now |
 | `remove core` | Deletes the service, the user and all of `/srv/curodav`, including your data |
 
 `sudo curodav-update` is the short form of `update`, and takes `--dry-run`, `--force`, `--self` and `--revert` the same way.

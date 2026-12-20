@@ -9,13 +9,13 @@ The paths below are the curodav-ctl defaults. On Docker the same files live in t
 | curodav-ctl | `sudo curodav-ctl update` | It rolls back by itself when the health check fails. If the app starts but misbehaves, `sudo curodav-ctl revert` |
 | Docker | `docker compose pull && docker compose up -d` in `deploy/docker` | Pin the release before in `CURODAV_TAG` and run `docker compose up -d` |
 
-### Trying the work in progress
+### Trying the next release first
 
-A curodav-ctl server can leave its release for a while and run the `preview` branch, the next release before it is finished:
+A curodav-ctl server can leave its release for a while and try the next release's candidate (the `preview` branch) on its real data, before that release is published:
 
 ```bash
 sudo curodav-update --preview --dry-run   # what it would do; deploys nothing
-sudo curodav-update --preview             # run it (again later for a newer preview)
+sudo curodav-update --preview             # run it (again for a newer candidate)
 sudo curodav-update --back                # back to the release
 ```
 

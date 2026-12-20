@@ -33,6 +33,18 @@ Curodav copies the database by itself at 10:00 and 18:00 and at every start, and
 
 Settings, Data restores the whole database from a copy, or only one note or one discipline, with an Undo. Before a whole restore, Curodav keeps a copy of the data as it is. The same page makes and verifies backups by hand, checks the database's integrity, and exports a full JSON backup, ICS, CSV and VCF files to take elsewhere.
 
+Each copy is checked before it is kept. Once a week Curodav also rehearses a restore: it restores the newest copy into a throw-away folder, checks it whole, starts it on this version and counts what it holds. The Restore check row on Settings, Data shows the last result, with Rehearse now. When the newest copy is older than a day, a rehearsal fails, or the second disk has no recent copy, the bell says so once a day.
+
+A copy on the same disk as the data is lost with that disk. On a curodav-ctl server, mount a second disk (in `/etc/fstab` with `nofail`), then:
+
+```bash
+sudo curodav-ctl backup disk /mnt/backupdisk   # copies every backup and the picture files there, kept 30 days
+sudo curodav-ctl backup status                 # newest backup, last rehearsal, second disk, warnings
+sudo curodav-ctl backup rehearse               # restore the newest backup into a throw-away copy now
+```
+
+Curodav writes to the disk only while its `curodav-backups` folder and marker are there, so an unmounted disk never fills the system disk.
+
 On a curodav-ctl server, the same is open from the command line, for a cron job or a timer:
 
 ```bash

@@ -26,6 +26,9 @@ Every command is `curodav-ctl PART ACTION`. `curodav-ctl help` prints them all a
 | `login reset` | Asks for the recovery token, a new user name and a new password, then restarts the app |
 | `login token [--new]` | Prints the recovery token, or replaces it with `--new`. The browser never shows it |
 | `adopt` | Reads how the server is set up, also by hand, into `deploy.env`. `update` runs it once by itself |
+| `backup status` | The newest backup, the last restore rehearsal, the second disk and any warning |
+| `backup rehearse` | Restores the newest backup into a throw-away copy, checks it and counts it (also weekly by itself) |
+| `backup disk MOUNT_POINT` | Copies every backup and its picture files to a second disk too, kept 30 days. `backup disk --off` stops it; `backup copy` copies now |
 | `remove core` | Deletes the service, the user and all of `/srv/curodav`, including your data |
 
 `sudo curodav-update` is the short form of `update`, and takes `--dry-run`, `--force`, `--self` and `--revert` the same way.

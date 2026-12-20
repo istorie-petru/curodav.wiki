@@ -18,7 +18,7 @@ Every page has the same frame: the sidebar, one header bar and, on a computer, a
 | Calendar | Four-week, week, month, day, agenda and timetable views of your events |
 | Tasks | Tasks and habits |
 | Explorer | Your own files, in volumes like the drives of a computer. See [Files and volumes](Files-and-Volumes) |
-| Notebook | Notes, the journal, entries and citations, with Documents and Atlas as tabs. See [Notes](Notes) and [Integrated apps](Integrated-Apps) |
+| Notebook | Notes, the journal, entries and citations, with Documents as a tab. See [Notes](Notes) and [Integrated apps](Integrated-Apps) |
 | Library | Every work you read, watch or cite. See [Library and reading](Library-and-Reading) |
 | Feeds | News sources, articles and saved links |
 | Contacts | People and organisations |
@@ -41,7 +41,7 @@ Four apps have their own layout and sidebar and can have their own address, such
 
 ## Modules
 
-Some parts are modules that you switch on in Settings, Modules: Notebook, Library, Finance, Accounts, University, Teaching, Captures, Texign and Atlas. A module that is off has no pages, no sidebar entry and no API routes.
+Some parts are modules that you switch on in Settings, Modules: Notebook, Library, Finance, Accounts, University, Teaching, Captures and Texign. A module that is off has no pages, no sidebar entry and no API routes.
 
 ## The phone apps
 
@@ -55,6 +55,6 @@ Settings has these groups:
 - Core holds the calendar, tasks, tags, spaces and feeds.
 - Modules switches modules on and off and holds their settings.
 - Web apps holds Plack, Sound, Pineart and Captures: each one's address, whether it shows in your menu, its phone app and its own settings.
-- PDF engine holds the engines, documents, themes, maps, the place database and builds, for Documents and Atlas.
+- PDF engine holds the engines, documents, themes and builds, for Documents.
 - Connections pairs phones and computers, makes volumes from Syncthing folders and connects AI tools.
 - Data holds backups, export and import, maintenance, published lists and logs.

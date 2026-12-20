@@ -14,7 +14,6 @@ A module is a part of Curodav that can be switched off without touching the rest
 | `teaching` | Teaching | Courses, students, worksheets and the question bank |
 | `captures` | Curodav Captures | Photos and phone videos |
 | `texign` | Texign | PDFs from notes and designed documents, built in a worker, with the Notebook's Documents tab |
-| `atlas` | Atlas | Maps and the map maker, the Notebook's Atlas tab, built in a worker with its own Python environment |
 
 A module is off until it is switched on in Settings, Modules, which stores the choice in the database. `CC_MODULES`, a comma-separated list of keys, forces modules on; `./run.sh preview` uses it. The older key `university` still means `academic`.
 

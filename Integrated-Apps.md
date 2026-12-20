@@ -6,7 +6,7 @@ Several of the author's own programs used to run beside Curodav. They are now pa
 |---|---|---|
 | Texign | The Texign module: PDFs from notes and designed documents | The Notebook's Documents tab, and Export on a note |
 | mdpdf | Part of Texign: covers, callouts, the colophon, exercise sheets, checks and word count | The same |
-| Cartobench | The Atlas module: maps and a map maker | The Notebook's Atlas tab |
+| Cartobench | Atlas, which moved to [Cphy](https://github.com/istorie-petru/cphy) on 2026-12-20 | Built maps stay in C: > Maps |
 | Forgesmith | Sound's Library care: tags, covers, lyrics, MusicBrainz, genres, file names | Library care in [Sound](Sound) |
 
 ## Texign and Documents
@@ -15,7 +15,7 @@ Texign is the LaTeX engine that prints notes and designed documents. It is a mod
 
 Export, on a note or in the explorer, prints notes as they are: one note, every note with a tag, or Markdown files. Library citations written as `[@handle, page]` become footnotes or endnotes, with a bibliography of only what is cited. Chicago is the default style and Academia Română the other.
 
-Documents is a tab of the Notebook, beside Notes, Entries and Atlas. It is a list like the notes, one row per document, with All documents, Recent, the kinds and your templates in the right sidebar. The + asks first for a title and what to start from: a blank kind, one of your templates or an example. A row opens the designer, with the parts on the left, the pages in the middle and the picked part's settings on the right.
+Documents is a tab of the Notebook, beside Notes and Entries. It is a list like the notes, one row per document, with All documents, Recent, the kinds and your templates in the right sidebar. The + asks first for a title and what to start from: a blank kind, one of your templates or an example. A row opens the designer, with the parts on the left, the pages in the middle and the picked part's settings on the right.
 
 - Kinds: worksheet (also exams and handouts), article, book, letter, form, poster, plan, CV and slides. Each starts with its own parts.
 - Parts sit in sections and columns, three levels deep. Columns are the one way to put things side by side, such as logos, signatures or a picture beside its text. Ready-made blocks, such as Place, date and signature or Three logos, add several parts at once.
@@ -31,30 +31,11 @@ What mdpdf did is in Texign now: covers, callouts, the colophon, exercise sheets
 
 ## Atlas
 
-Atlas is Cartobench's map engine and map maker, inside Curodav. It is a module: switch it on in Settings, Modules, then install its engine and map data (about 270 MB) on the server:
+Atlas, the map engine and map maker that began as Cartobench, moved out of Curodav on 2026-12-20 into its own project, [Cphy](https://github.com/istorie-petru/cphy). It is a one-time tool: make a map, export it, use the file.
 
-```bash
-sudo curodav-ctl atlas install
-```
+The maps it built stay in C: > Maps as ordinary PDF, PNG and SVG files, shown inside α. Put one in a note or a document as a picture of its file. A figure, map part or blank map made before shows one quiet line, "Map (Atlas moved to Cphy)", with a link to its file when it is there; nothing in your notes or documents is changed.
 
-Atlas is a tab of the Notebook. It lists every map with a small picture of it, its title, region and year, with All maps, Recent, Made and the regions in the right sidebar. New map asks for a title, a region, a year and a type, then opens the maker. Without the engine, + uploads a finished map instead.
-
-The maker shows the layers on the left, the live map in the middle and the picked layer's settings on the right. The live map has five tools:
-
-- Look opens a country's card, and Paint gives land to a country. Painted borders and colours belong to that map only; a country you made can be saved in the place database with a citation.
-- Words places and bends the names of countries, seas, lakes and rivers.
-- Nature draws deserts, mountains, wetlands, lakes and rivers from the data, and forests and the rest by hand.
-- Arrows tells a map in steps, with campaign, migration, trade and retreat arrows and the land taken in each step. The PDF prints one page per step.
-
-Borders come from Cliopatria before 1800 and from OpenHistoricalMap from 1800, with Curodav's own dated and sourced borders where they fall short. Towns, capitals, Greek poleis and leagues are drawn by era, under their names of the time. Only openly licensed sources are used.
-
-Maps reach the rest of Curodav in three places:
-
-- In a note, the Figure block offers the maps. A map goes in as a numbered figure that always shows its latest build, and Texign prints it as a vector figure with its sources in the bibliography.
-- In a worksheet, a blank map numbers its places (or its steps), and the answer sheet lists them.
-- The place database is a page of its own: filter places by years and a drawn region, and add a town with its citation.
-
-`curodav-ctl atlas remove` takes the engine away and keeps the maps and the data.
+On a server that had Atlas, `sudo curodav-ctl atlas remove` takes away its environment and asks before deleting its data in `/srv/curodav-atlas`.
 
 ## Forgesmith
 

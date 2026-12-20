@@ -10,7 +10,7 @@ Browser, web apps, phone apps
         ▼
 Curodav (FastAPI) ──► SQLite database: records and the index of your files
         │          └► files/: the volumes, the real files
-        ├──► module workers (Texign and Atlas builds)
+        ├──► module workers (Texign builds)
         └──► its own Syncthing ◄──► your computers and phones
 ```
 
@@ -70,6 +70,6 @@ There are two supported install paths, and both run the same app:
 | Host | Debian 13 (bare metal, VM or LXC) | Anything with Docker |
 | Updates | `sudo curodav-ctl update`: tried on a copy, health-checked, rolled back on failure | `docker compose pull`, then up, with no rollback |
 | Reaching it from outside | Cloudflare Tunnel or your own proxy, set up by `network setup` | Up to you |
-| Extras (OCR, voices, Texign, Atlas) | One command each | Built into the image, or added by hand |
+| Extras (OCR, voices, Texign) | One command each | Built into the image, or added by hand |
 
 If you have no strong preference, use curodav-ctl. Whichever you pick, read [Exposing it safely](Configuration#exposing-it-safely) before the app can be reached from anywhere but your own machine.

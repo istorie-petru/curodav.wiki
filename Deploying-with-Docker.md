@@ -47,7 +47,7 @@ Any other [configuration variable](Configuration) goes under `services.app.envir
 | Data volume | `app_data`, mounted at `/data`: the database, the `files` folder with your volumes, backups and caches |
 | Extras in the image | Syncthing, ffmpeg, poppler, ocrmypdf with English tesseract data, espeak-ng |
 
-Calibre's converter and LibreOffice are not in the image, because they add over a gigabyte. Without them, Word, OpenDocument, RTF, text and CBR books cannot be opened in the reader. Neither TeX Live for Texign nor Atlas's engine is in the image.
+Calibre's converter and LibreOffice are not in the image, because they add over a gigabyte. Without them, Word, OpenDocument, RTF, text and CBR books cannot be opened in the reader. TeX Live for Texign is not in the image.
 
 ## Things this path does not do for you
 

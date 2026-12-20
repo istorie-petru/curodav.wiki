@@ -56,7 +56,7 @@ assets/            default pictures seeded on first run
 | Citations, entries, mentions | `citation_formats.py`, `citation_handles.py`, `biblatex.py`, `notebook_mentions.py`, `notebook_fields.py` | Register the citation routers before the notebook one |
 | Templates and versions | `note_templates.py`, `note_versions.py` | Templates are files in `Templates/Notes` |
 | Export and Documents | `notebook_export.py`, `notebook_latex.py`, `texign/` (`designer.py`, `doc_tools.py`, `mcp.py`) | Builds run in the Texign worker, never in a request. No MCP tool deletes a document |
-| Atlas | `atlas/` (engine and its `config/` of borders, towns, leagues and regions, repo root), `webapp/src/atlas/` (maps, live map, jobs, worker, page) | A map's own edits live in its `map.yaml`, never in the database |
+| Old map figures | `map_figures.py` | Atlas moved to Cphy (2026-12-20): an old figure, map part or blank map shows one quiet line, linked to its file in C: > Maps |
 
 ## Library and media
 

@@ -17,7 +17,7 @@ The letters are Greek by default. They can also start at C: like Windows, or at 
 
 ## What is not in the explorer
 
-Books, articles, songs, films, pictures, photos and maps belong to their apps and open there: books, comics and films in [Plack](Library-and-Reading), songs in [Sound](Sound), pictures in Pineart, photos in [Captures](Pictures-and-Photos), and maps in [Atlas](Integrated-Apps#atlas). Their files stay on disk in the apps' own folders, and each of those folders takes only its own kinds of file.
+Books, articles, songs, films, pictures and photos belong to their apps and open there: books, comics and films in [Plack](Library-and-Reading), songs in [Sound](Sound), pictures in Pineart and photos in [Captures](Pictures-and-Photos). The maps Atlas built show inside α as Maps, ordinary files (Atlas moved to [Cphy](Integrated-Apps#atlas)). Their files stay on disk in the apps' own folders, and each of those folders takes only its own kinds of file.
 
 A book, song, film or photo that you put in α stays an ordinary file there. Right click it and choose Add to Plack, Add to Sound or Add to Photos to move it into that app.
 

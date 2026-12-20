@@ -7,7 +7,7 @@ Every command is `curodav-ctl PART ACTION`. `curodav-ctl help` prints them all a
 | Command | What it does |
 |---|---|
 | `status [PART...]` | One line per part: installed, running, problems. Read-only and works without sudo; sudo shows a little more |
-| `install all` | Every extra: library, ocr, voice, texign and atlas |
+| `install all` | Every extra: library, ocr, voice and texign |
 | `install PART...` | Those parts, for example `install ocr voice` |
 | `restart all`, `restart PART...` | Restarts the services of core, voice and network |
 | `remove PART...` | Takes those parts away |
@@ -45,7 +45,7 @@ Every command is `curodav-ctl PART ACTION`. `curodav-ctl help` prints them all a
 | `ocr install [--langs=eng+ron]`, `status`, `remove` | OCR languages for scanned PDFs (`CC_OCR_LANGS`). `remove` goes back to English only |
 | `voice install [--voices=NAME,NAME]`, `status`, `remove` | Piper as a `curodav-piper` service on 127.0.0.1 with the named voices (default `en_US-lessac-medium`), and `CC_PIPER_URL` |
 | `texign install [--dry-run]`, `status`, `remove` | PDF export: TeX Live and the fonts (several gigabytes), then a test build of the Texign that comes with Curodav. `update` keeps it current. `remove` leaves TeX Live installed and prints the command that removes it |
-| `atlas install [--data=DIR] [--dry-run]`, `status`, `remove` | Maps: Atlas's engine and its map data (about 270 MB, in `/srv/curodav-atlas` by default). `update` refreshes it. `remove` keeps the maps and the data |
+| `atlas status`, `atlas remove [--yes]` | Atlas moved to [Cphy](https://github.com/istorie-petru/cphy). `remove` takes away what it left (its environment and `.env` lines) and asks before deleting its data in `/srv/curodav-atlas`; `--yes` skips the question. From 6.0.0 `update` removes the environment by itself, never the data. The maps in C: > Maps stay |
 
 ## What `deploy.env` holds
 

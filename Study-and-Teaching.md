@@ -25,7 +25,7 @@ Teaching keeps a teacher's classes, lessons and materials. It keeps no attendanc
 - Students are small contacts with notes of their own.
 - Lesson plans are notes made from a template, with their keywords on a row of their own.
 
-Worksheets and exams are documents, made in the Notebook's Documents tab (see [Integrated apps](Integrated-Apps#texign-and-documents)). A question is short answer, long answer with marking criteria, multiple choice, true or false, cloze, matching, ordering or a text. A blank map from [Atlas](Integrated-Apps#atlas) numbers its places for each exam.
+Worksheets and exams are documents, made in the Notebook's Documents tab (see [Integrated apps](Integrated-Apps#texign-and-documents)). A question is short answer, long answer with marking criteria, multiple choice, true or false, cloze, matching, ordering or a text.
 
 With Teaching on, every question written in a document joins the question bank; a question whose document is gone is hidden, never deleted. Exams have variants with overlap and shuffling, and printing one gives a zip of every variant plus the answer sheet, the only place the answer key prints. A course pack gathers a course's syllabus, timetable, bibliography, examinations and calendar into one PDF, leaving the students out.
 

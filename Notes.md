@@ -1,6 +1,6 @@
 # Notes
 
-The Notebook holds your notes, a weekly journal, entries and citations, with Documents and Atlas as its other tabs. Every note is a Markdown file, so the file is the note: edit it in Curodav, in another editor on your computer or in Curodav Mini, and the others follow.
+The Notebook holds your notes, a weekly journal, entries and citations, with Documents as its other tab. Every note is a Markdown file, so the file is the note: edit it in Curodav, in another editor on your computer or in Curodav Mini, and the others follow.
 
 ## Where a note's file sits
 
@@ -37,7 +37,7 @@ Curodav Markdown adds a few things to plain Markdown:
 
 A note opens over the page you were on, with its title and one line of properties at the top, edited in place. The live view shows the note like a printed page, in the Literata typeface, without Markdown marks. `Ctrl+E` switches to the Markdown view, which shows the source with line numbers, find and replace and folding. The view you used last is kept.
 
-Type `/` for the slash menu: headings, lists, tables, callouts, figures, a citation, a link to a note. A figure can be a map from [Atlas](Integrated-Apps#atlas), which always shows its latest build. A right panel has four tabs: Outline, Links, Sources and Highlights. A cited book can be opened beside the note and quoted into it.
+Type `/` for the slash menu: headings, lists, tables, callouts, figures, a citation, a link to a note. A map goes in as a picture of its file in C: > Maps (see [Atlas](Integrated-Apps#atlas)). A right panel has four tabs: Outline, Links, Sources and Highlights. A cited book can be opened beside the note and quoted into it.
 
 Saving is automatic. What you type is kept in the browser first and written to the server after, and the file follows three seconds after you stop typing. Back walks your browser history, as on any other page.
 

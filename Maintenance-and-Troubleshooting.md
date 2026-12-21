@@ -49,26 +49,28 @@ Restoring the database, or `curodav-ctl revert`, keeps the API tokens and paired
 
 ### Backups that keep only differences
 
-Curodav can also keep snapshots of the whole data folder with [restic](https://restic.net). Each one is complete to restore, but only what changed since the one before is stored, encrypted. Turn it on once, after the second disk is set up:
+Curodav also keeps snapshots of the whole data folder with [restic](https://restic.net). Each one is complete to restore, but only what changed since the one before is stored, encrypted. They start by themselves: installing or updating brings restic, and the first backup makes the password and the store.
+
+One disk is enough. It protects against mistakes and damaged data, not against the disk failing; a second disk or a copy elsewhere does that.
+
+| Setup | What the snapshots hold |
+|---|---|
+| One disk | Everything in `backups/restic`. Books, music, films, pictures and photos only while a tenth of the disk (at least 5 GB) stays free; otherwise they are left out and Settings, Data says so |
+| With a second disk | Everything in `curodav-backups/restic` on that disk; the data's own disk keeps the same without books, music, films, pictures and photos |
+
+Write the password down and keep it off the server, because the snapshots open only with it. Settings, Data, Backup password shows it after you type your account's password. The bell reminds you once a week until you press I wrote it down. On the server:
 
 ```bash
-sudo curodav-ctl backup setup                       # installs restic if needed and prints the password, once
+sudo curodav-ctl backup password                    # shows the password
 sudo curodav-ctl backup snapshots                   # the snapshots there are, with their ids
 sudo curodav-ctl backup restore latest --to /mnt/big/curodav-back   # one snapshot into a new folder
 ```
 
-Write the password down and keep it off the server. If the server is lost, the snapshots open only with it.
-
-| Where | What it holds |
-|---|---|
-| Second disk, `curodav-backups/restic` | Everything: database, notes, vault, your own files, books, music, films, pictures and photos |
-| The data's own disk, `backups/restic` | The same without books, music, films, pictures and photos, for a quick way back |
-
-A snapshot is made after each scheduled backup. Old ones go by the same rule as the database copies, and once a week Curodav restores the newest database from each place into a throw-away copy and reads part of the stored data back. Problems reach the bell. The first snapshot on the second disk copies everything and can take hours; Curodav works meanwhile.
+A snapshot is made after each scheduled backup. Old ones go by the same rule as the database copies, and once a week Curodav restores the newest database into a throw-away copy and reads part of the stored data back. Problems reach the bell. The first snapshot copies everything and can take hours; Curodav works meanwhile. An empty `CC_RESTIC_BIN=` in the environment file turns them off.
 
 `backup restore` never touches the live data. It writes a new folder laid out like `/srv/curodav/shared/data`, without `secrets.json`. Copy a lost file back from it, or for a whole restore stop Curodav and put the folder in place of the old one, owned by the `curodav` user. API tokens in it are those of the snapshot's day, so look at them in Settings, API access afterwards.
 
-On a new server, set up the second disk again and run `sudo curodav-ctl backup setup --existing`, which asks for the password you wrote down. The snapshots also open without Curodav: `restic -r /mnt/backupdisk/curodav-backups/restic snapshots`.
+On a new server with the old second disk, set the disk up again and run `sudo curodav-ctl backup setup --existing`, which asks for the password you wrote down. The snapshots also open without Curodav: `restic -r /mnt/backupdisk/curodav-backups/restic snapshots`.
 
 ### By hand
 
@@ -84,7 +86,7 @@ sudo -u curodav /srv/curodav/current/.venv/bin/python \
 
 ### The files
 
-The database copies do not hold the file tree. The differences-only backups on a second disk do. Without them, use what suits you:
+The database copies do not hold the file tree. The differences-only backups do. For a copy on another machine, use what suits you:
 
 - Syncthing already keeps a second copy of every folder you share with a computer, and keeps what a sync deletes or replaces on the server for 30 days.
 - A Proxmox backup of the whole VM or LXC covers the database and the files together.
@@ -105,7 +107,7 @@ Curodav encrypts only the Accounts vault. Your notes, books, music and photos li
 
 ### On Docker
 
-The backup command is not in the image. Use Settings, Data, or archive the whole volume. The volume's name gets the compose project's prefix, so check it with `docker volume ls`:
+`curodav-ctl` is not in the image, but the backups run in it by themselves, the differences-only ones too. Use Settings, Data, or archive the whole volume. The volume's name gets the compose project's prefix, so check it with `docker volume ls`:
 
 ```bash
 docker compose stop app

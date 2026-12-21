@@ -25,7 +25,7 @@ Read [`CHANGELOG.md`](https://github.com/istorie-petru/curodav/blob/main/CHANGEL
 
 ## Backups
 
-Your data is in two places: the database (`cache.sqlite`) and the file tree (`files/`) beside it. The database holds the records, the index of your files and the text and versions of your notes. The file tree holds the books, articles, music, films, pictures and photos themselves. Back up both.
+Your data is in two places: the database (`cache.sqlite`) and the file tree (`files/`) beside it. The database holds the records, the index of your files and the text and versions of your notes. The file tree holds the books, articles, music, films, pictures and photos themselves. Back up both; the differences-only backups below do.
 
 ### The database
 
@@ -45,6 +45,33 @@ sudo curodav-ctl backup rehearse               # restore the newest backup into 
 
 Curodav writes to the disk only while its `curodav-backups` folder and marker are there, so an unmounted disk never fills the system disk.
 
+Restoring the database, or `curodav-ctl revert`, keeps the API tokens and paired phones of today: one you revoked since stays revoked, a phone you paired since keeps working.
+
+### Backups that keep only differences
+
+Curodav can also keep snapshots of the whole data folder with [restic](https://restic.net). Each one is complete to restore, but only what changed since the one before is stored, encrypted. Turn it on once, after the second disk is set up:
+
+```bash
+sudo curodav-ctl backup setup                       # installs restic if needed and prints the password, once
+sudo curodav-ctl backup snapshots                   # the snapshots there are, with their ids
+sudo curodav-ctl backup restore latest --to /mnt/big/curodav-back   # one snapshot into a new folder
+```
+
+Write the password down and keep it off the server. If the server is lost, the snapshots open only with it.
+
+| Where | What it holds |
+|---|---|
+| Second disk, `curodav-backups/restic` | Everything: database, notes, vault, your own files, books, music, films, pictures and photos |
+| The data's own disk, `backups/restic` | The same without books, music, films, pictures and photos, for a quick way back |
+
+A snapshot is made after each scheduled backup. Old ones go by the same rule as the database copies, and once a week Curodav restores the newest database from each place into a throw-away copy and reads part of the stored data back. Problems reach the bell. The first snapshot on the second disk copies everything and can take hours; Curodav works meanwhile.
+
+`backup restore` never touches the live data. It writes a new folder laid out like `/srv/curodav/shared/data`, without `secrets.json`. Copy a lost file back from it, or for a whole restore stop Curodav and put the folder in place of the old one, owned by the `curodav` user. API tokens in it are those of the snapshot's day, so look at them in Settings, API access afterwards.
+
+On a new server, set up the second disk again and run `sudo curodav-ctl backup setup --existing`, which asks for the password you wrote down. The snapshots also open without Curodav: `restic -r /mnt/backupdisk/curodav-backups/restic snapshots`.
+
+### By hand
+
 On a curodav-ctl server, the same is open from the command line, for a cron job or a timer:
 
 ```bash
@@ -57,7 +84,7 @@ sudo -u curodav /srv/curodav/current/.venv/bin/python \
 
 ### The files
 
-The file tree can be large, so Curodav does not copy it. Use what suits you:
+The database copies do not hold the file tree. The differences-only backups on a second disk do. Without them, use what suits you:
 
 - Syncthing already keeps a second copy of every folder you share with a computer, and keeps what a sync deletes or replaces on the server for 30 days.
 - A Proxmox backup of the whole VM or LXC covers the database and the files together.
@@ -73,7 +100,7 @@ Curodav encrypts only the Accounts vault. Your notes, books, music and photos li
 - Proxmox: encrypt inside the VM the same way, or use an encrypted ZFS dataset on the host.
 - After every restart the server waits for the passphrase. Type it in the Proxmox console. To unlock it without typing, look at `dropbear-initramfs` (unlock over SSH) or Clevis with a Tang server on your home network.
 - Keep the passphrase and a copy of the disk's header (`sudo cryptsetup luksHeaderBackup /dev/sdX3 --header-backup-file luks-header.img`) somewhere off the server. Without them, nothing can be recovered.
-- A backup kept elsewhere should be encrypted too, for example with restic or Borg.
+- A backup kept elsewhere should be encrypted too, as the differences-only backups are.
 - Turn on encryption on the phones and computers that sync with Curodav as well; they hold the same files.
 
 ### On Docker

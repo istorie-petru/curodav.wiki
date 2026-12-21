@@ -20,7 +20,7 @@ Every command is `curodav-ctl PART ACTION`. `curodav-ctl help` prints them all a
 | `install [--guided] [--with=PART,PART]` | First install, from a clone |
 | `update [--force]` | Adds missing tools, builds a new release, tries its migrations on a copy of the data, snapshots the data, switches `current`, restarts and health-checks. If the check fails, code and data go back and it exits with an error. When the latest release already runs, nothing is redeployed unless `--force` |
 | `update --dry-run` | Says what an update would do and tries the migrations on a copy; deploys nothing |
-| `revert [--yes] [--keep-data]` | Switches back to `previous` and restores the data from before that update, so it asks first. There is no redo |
+| `revert [--yes] [--keep-data]` | Switches back to `previous` and restores the data from before that update, so it asks first; API tokens and paired phones stay as they are now. There is no redo |
 | `self-update` | Refreshes only `curodav-ctl` and `curodav-update`; the app is not touched |
 | `logs PART [-f]` | The last 200 lines of a part's service log (core, voice, network); `-f` follows it |
 | `login reset` | Asks for the recovery token, a new user name and a new password, then restarts the app |
@@ -29,6 +29,9 @@ Every command is `curodav-ctl PART ACTION`. `curodav-ctl help` prints them all a
 | `backup status` | The newest backup, the last restore rehearsal, the second disk and any warning |
 | `backup rehearse` | Restores the newest backup into a throw-away copy, checks it and counts it (also weekly by itself) |
 | `backup disk MOUNT_POINT` | Copies every backup and its picture files to a second disk too, kept longer than on the data's disk (one a month for two years). `backup disk --off` stops it; `backup copy` copies now |
+| `backup setup [--existing]` | Turns on backups that keep only differences: installs restic, makes the repositories and prints their password once. `--existing` asks for the password of ones made before |
+| `backup snapshots` | Lists them, on this disk and on the second one |
+| `backup restore SNAPSHOT [--to DIR]` | Puts a snapshot, by id or `latest`, into a new folder; never over the live data |
 | `remove core` | Deletes the service, the user and all of `/srv/curodav`, including your data |
 
 `sudo curodav-update` is the short form of `update`, and takes `--dry-run`, `--force`, `--self` and `--revert` the same way.

@@ -103,7 +103,7 @@ assets/            default pictures seeded on first run
 | REST API | `routers/api_*.py`, `api_*.py`, `access_tokens.py` | Scopes in `access_tokens.SCOPES` |
 | MCP | `mcp_server.py`, `mcp_more.py`, `routers/mcp.py` | No tool deletes |
 | Syncthing | `syncthing_service.py` | Loopback only; folder kinds in `TARGETS` |
-| Backups and data health | `auto_backups.py`, `data_health.py`, `scripts/data_health.py` | The Settings page and the command share one implementation |
+| Backups and data health | `auto_backups.py`, `backup_watch.py`, `restic_backup.py`, `data_health.py`, `scripts/data_health.py` | The Settings page and the command share one implementation |
 | Push and reminders | `push.py`, `reminders.py` | A phone that reminds silences the browsers |
 | Web apps | `web_apps.py`, `web_themes.py` | Each app's own address and theme |
 

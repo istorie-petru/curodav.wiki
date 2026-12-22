@@ -14,7 +14,9 @@ Home is the Secretariat: one page with what is overdue, what is due today and th
 
 ## Calendar
 
-The calendar has four-week (the default), week, month, day, agenda and timetable views. Drag an event to move it; a double click or a drag on an empty day or hour makes a new one. The week view is also a planner: drag a task onto it to plan a work session, an ordinary event linked to the task with its own hours and difficulty.
+The calendar has three views: 4 weeks (the default), Plan (three days; the arrows move one day) and Week. Today, or the T key, brings you back to today. Drag an event to move it; a double click or a drag on an empty hour opens New event beside the grid.
+
+Time allocations plan time without being events: Sleep, Leisure and Work follow weekly rules (Settings, Calendar, Time allocations), and Work, Leisure, Sleep or Transport can be made from a picked slot by choosing its Type. Work and Leisure show as a line on the day's edge and may carry an aim and tasks; Sleep and Transport show as soft cards. They never overlap each other and never send reminders. They replaced work sessions in 5.9.0.
 
 A repeating event stores each occurrence as its own row, so one occurrence can be moved, changed or cancelled without touching the others. Holidays and skipped weekends are applied when the series is worked out, never baked into it.
 
@@ -49,6 +51,3 @@ Mini can also put your calendar and contacts into Android, in a Curodav account 
 
 Radicale and DAVx5 are no longer used. Settings, Connections has an On Android row instead.
 
-## Sharing a calendar with someone
-
-A published list is a saved filter over tags, such as every event tagged Concerts. Made public, it gets a link under `/public/` that any calendar or contacts app can subscribe to, with no login. The link is read-only and can be withdrawn in Settings, Data, Published lists.

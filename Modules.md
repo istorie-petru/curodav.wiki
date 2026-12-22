@@ -15,7 +15,7 @@ A module is a part of Curodav that can be switched off without touching the rest
 | `captures` | Curodav Captures | Photos and phone videos |
 | `texign` | Texign | PDFs from notes and designed documents, built in a worker, with the Notebook's Documents tab |
 
-A module is off until it is switched on in Settings, Modules, which stores the choice in the database. `CC_MODULES`, a comma-separated list of keys, forces modules on; `./run.sh preview` uses it. The older key `university` still means `academic`.
+A module is off until it is switched on in Settings, Apps, which stores the choice in the database. `CC_MODULES`, a comma-separated list of keys, forces modules on; `./run.sh preview` uses it. The older key `university` still means `academic`.
 
 ## What a module declares
 
@@ -40,7 +40,7 @@ A module that manages a tag marks it as managed, and the shared tag functions th
 - create, update and list with search and tag or keyword filters;
 - ordering of records under a parent;
 - an activity log per record;
-- a zip export, offered by an Export button in Settings, Modules.
+- a zip export, offered by an Export button in Settings, Apps.
 
 Field types are text, long text, number, date, choice, yes or no, list, JSON, link and links. A refused value raises `KitError` with the field's key, so the page can show a toast. The tables belong to the kit and are shared by every module, told apart by module and kind.
 

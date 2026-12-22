@@ -1,6 +1,6 @@
 # Study and teaching
 
-Two modules, each switched on in Settings, Modules. University is for a student, Teaching for a teacher. They stand apart, each with its own year, and both build on the calendar, tasks, notes and the Library.
+Two modules, each switched on in Settings, Apps. University is for a student, Teaching for a teacher. They stand apart, each with its own year, and both build on the calendar, tasks, notes and the Library.
 
 ## University
 

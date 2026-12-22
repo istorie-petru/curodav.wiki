@@ -43,7 +43,7 @@ Saving is automatic. What you type is kept in the browser first and written to t
 
 ## New notes and templates
 
-New note asks for a template. Templates are Markdown files in `Templates/Notes`, so you can make one by saving any note there. The note's type decides its fields, set in Settings, Modules, Notebook.
+New note asks for a template. Templates are Markdown files in `Templates/Notes`, so you can make one by saving any note there. The note's type decides its fields, set in Settings, Apps, Notebook.
 
 ## Versions and conflicts
 

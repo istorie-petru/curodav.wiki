@@ -41,7 +41,7 @@ Every window is written with the `modal` macro in `_modal.html`: a header with a
 - A window is a view, a question, a pick or an action such as upload, import, unlock or new note.
 - Windows never nest. Opening one from another replaces it, and Back returns.
 - A body holds only rows, fields, one sentence or a list. No paragraphs, no hint text, no placeholders.
-- Organisation windows (a tag, a space, a published list) put every action except Done in one three-dots menu in the header.
+- Organisation windows (a tag, a space) put every action except Done in one three-dots menu in the header.
 - A long text field in a window uses the compact note editor, with a full screen button.
 
 ## Inputs

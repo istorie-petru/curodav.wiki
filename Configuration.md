@@ -41,7 +41,7 @@ On a curodav-ctl server the database is `/srv/curodav/shared/data/cache.sqlite`,
 
 | Variable | Default | What it does |
 |---|---|---|
-| `CC_MODULES` | unset | Modules forced on, for example `notebook,library,finance,academic,teaching,captures,accounts,texign`. Otherwise Settings, Modules decides |
+| `CC_MODULES` | unset | Modules forced on, for example `notebook,library,finance,academic,teaching,captures,accounts,texign`. Otherwise Settings, Apps decides |
 | `CC_MAX_UPLOAD_MB` | a quarter of the free disk, between 512 and 4,096 | The largest single upload |
 | `CC_OCR_LANGS` | `eng` | Tesseract language codes for scanned PDFs, joined with `+`. `curodav-ctl ocr install` sets it |
 | `CC_PIPER_URL` | unset | Where the Piper voice service listens, such as `http://127.0.0.1:5150`. Unset means espeak-ng. `curodav-ctl voice install` sets it |
@@ -65,7 +65,7 @@ Curodav has one user account, with no roles and no sharing.
 
 - Each web app (Sound, Pineart, Captures) on its own host name signs in on its own, with the same user name and password.
 - Sessions last 30 days. After 5 failed logins from one address within 15 minutes, that address must wait for the window to pass.
-- Always reachable without a login: `/login`, `/health`, `/static/…` and a published list's public link under `/public/…`.
+- Always reachable without a login: `/login`, `/health`, `/static/…`. Nothing else is shared without an account.
 - The app sends standard security headers and checks the origin of every request that changes something.
 
 ## Exposing it safely

@@ -17,7 +17,7 @@ The phone app Curodav Feeds reads the same sources, grouped by keyword, with a w
 
 ## Finance
 
-Finance is a manual ledger: you type what happens, and nothing is imported from banks. It is a module: switch it on in Settings, Modules. Its header has three tabs.
+Finance is a manual ledger: you type what happens, and nothing is imported from banks. It is a module: switch it on in Settings, Apps. Its header has three tabs.
 
 - Transactions shows one month at a time: the month's sums on one line, your monthly limits, then Income and Expenses with their totals, and the transfers under a heading of their own. Transactions carry tags like everything else. A transfer between two currencies records what it arrives as, and transfers never count as income or spending.
 - Accounts groups your accounts into Everyday, Savings and Credit, each with its balance and currency, a six-month line, and a line that says what is worth knowing: what a card owes of its limit, how near a savings goal is, or this month's change. Net worth shows as one small card per currency. An account opens in the right panel with a year's line and its latest transactions. Set balance records the difference as a correction. Closing an account hides it and keeps its history.
@@ -29,7 +29,7 @@ The phone app Curodav Purse adds an expense in seconds, offline too, and shows b
 
 ## Accounts
 
-Accounts is a password vault. It is a module: switch it on in Settings, Modules.
+Accounts is a password vault. It is a module: switch it on in Settings, Apps.
 
 The vault is a KeePass file, `accounts.kdbx`, next to the database and readable only by the app. KeePassXC, KeePassDX and Strongbox can open it too. Curodav's own additions to an entry, such as its type or a linked contact, are ordinary KeePass fields, so other programs keep them.
 

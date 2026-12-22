@@ -17,7 +17,7 @@ The phone app Curodav Pineart shows the same pictures, and a picture shared from
 
 ## Captures
 
-Captures is a module: switch it on in Settings, Modules. It is at `/captures` and in the avatar menu. It shows the photos and phone videos you upload or sync.
+Captures is a module: switch it on in Settings, Apps. It is at `/captures` and in the avatar menu. It shows the photos and phone videos you upload or sync.
 
 | View | What it shows |
 |---|---|

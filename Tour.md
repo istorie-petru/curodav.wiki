@@ -41,7 +41,7 @@ Four apps have their own layout and sidebar and can have their own address, such
 
 ## Modules
 
-Some parts are modules that you switch on in Settings, Modules: Notebook, Library, Finance, Accounts, University, Teaching, Captures and Texign. A module that is off has no pages, no sidebar entry and no API routes.
+Some parts are modules that you switch on in Settings, Apps: Notebook, Library, Finance, Accounts, University, Teaching, Captures and Texign. A module that is off has no pages, no sidebar entry and no API routes.
 
 ## The phone apps
 
@@ -57,4 +57,4 @@ Settings has these groups:
 - Web apps holds Plack, Sound, Pineart and Captures: each one's address, whether it shows in your menu, its phone app and its own settings.
 - PDF engine holds the engines, documents, themes and builds, for Documents.
 - Connections pairs phones and computers, makes volumes from Syncthing folders and connects AI tools.
-- Data holds backups, export and import, maintenance, published lists and logs.
+- Data holds backups, export and import, maintenance and logs.

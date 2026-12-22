@@ -11,7 +11,7 @@ Several of the author's own programs used to run beside Curodav. They are now pa
 
 ## Texign and Documents
 
-Texign is the LaTeX engine that prints notes and designed documents. It is a module, off until you switch it on in Settings, Modules. The engine comes with Curodav; the server only needs TeX Live, which `sudo curodav-ctl texign install` installs (several gigabytes) and test-builds. `update` keeps it current.
+Texign is the LaTeX engine that prints notes and designed documents. It is a module, off until you switch it on in Settings, Apps. The engine comes with Curodav; the server only needs TeX Live, which `sudo curodav-ctl texign install` installs (several gigabytes) and test-builds. `update` keeps it current.
 
 Export, on a note or in the explorer, prints notes as they are: one note, every note with a tag, or Markdown files. Library citations written as `[@handle, page]` become footnotes or endnotes, with a bibliography of only what is cited. Chicago is the default style and Academia Română the other.
 

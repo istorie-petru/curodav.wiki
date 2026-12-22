@@ -86,7 +86,6 @@ assets/            default pictures seeded on first run
 | Finance | `finance.py`, `finance_stats.py`, `routers/finance.py` | Amounts in minor units; balances worked out; transfers never count as income or spending |
 | Accounts vault | `vault_*.py`, `routers/accounts.py` | KeePass 4 file; the key never reaches disk or a log |
 | Feeds | `feeds.py`, `feed_parse.py`, `feeds_page.py`, `routers/feeds_page.py`, `routers/api_feeds.py` | Every fetched address must be public |
-| Published lists | `published_lists.py`, `routers/public_lists.py` | The public link is read-only and needs no login |
 
 ## Study and teaching
 

@@ -1,6 +1,6 @@
 # Library and reading
 
-The Library is the one list of every work you read, watch or cite: books, manga, comics, articles, web pages, films, series, anime and games. Each work appears once, however many notes cite it. Plack is the app you read and watch them in, on the web and on the phone. What the reader's extra tools need, such as conversion, OCR and read aloud, is in [Setting up the Library](Library-Setup).
+The Library is the one list of every work you read, watch or cite: books, manga, comics, articles, web pages, films, series, anime and games. Each work appears once, however many notes cite it. Since 5.9.0 the Library lives in Plack: it has no page of its own in the sidebar, and `/library` or an entry's address opens it in Plack. Plack is the app you read, watch, track and edit them in, on the web and on the phone; the Notebook still cites from the same entries. What the reader's extra tools need, such as conversion, OCR and read aloud, is in [Setting up the Library](Library-Setup).
 
 ## Works and editions
 

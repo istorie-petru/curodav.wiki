@@ -49,7 +49,7 @@ PYTHONPATH=src uv run python scripts/seed_preview.py /tmp/try/curodav.sqlite
 
 ### Modules
 
-Modules are switched on in Settings, Modules. To force some on, for a test or a preview, list them in `CURODAV_MODULES`, for example `notebook,library,finance,academic,teaching,captures,accounts,texign`.
+Modules are switched on in Settings, Apps. To force some on, for a test or a preview, list them in `CURODAV_MODULES`, for example `notebook,library,finance,academic,teaching,captures,accounts,texign`.
 
 ### Running the tests
 

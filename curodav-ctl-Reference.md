@@ -29,6 +29,7 @@ Every command is `curodav-ctl PART ACTION`. `curodav-ctl help` prints them all a
 | `backup status` | The newest backup, the last restore rehearsal, the second disk and any warning |
 | `backup rehearse` | Restores the newest backup into a throw-away copy, checks it and counts it (also weekly by itself) |
 | `backup disk MOUNT_POINT` | Copies every backup and its picture files to a second disk too, kept longer than on the data's disk (one a month for two years). `backup disk --off` stops it; `backup copy` copies now |
+| `backup restore SNAPSHOT --live` | Puts a snapshot back over the live data: a snapshot of now first, files made since stay, sign-ins and tokens kept |
 | `backup now` | Makes a database copy and a differences-only snapshot now and waits for both |
 | `backup password` | Shows the password of the backups that keep only differences. They start by themselves |
 | `backup setup [--existing]` | Makes or repairs them now, installing restic if it is missing. `--existing` takes over ones made before and asks for their password |

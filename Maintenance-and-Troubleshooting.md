@@ -29,11 +29,11 @@ Your data is in two places: the database (`cache.sqlite`) and the file tree (`fi
 
 ### The database
 
-Curodav copies the database by itself at 10:00 and 18:00 and at every start when something changed. It keeps all of the last two days, then one a day for two weeks, one a week for two months and one a month for a year. When the copies take more than a tenth of the disk, or less than 5 GB is free, the oldest go first and the bell says so. Settings, Data, Storage shows what takes the room on the disk. The copies are kept in `backups/snapshots`. A copy missed while the server was off is made when it comes back.
+Curodav copies the database by itself at 10:00 and 18:00 and at every start when something changed. It keeps all of the last two days, then one a day for two weeks, one a week for two months and one a month for a year. When the copies take more than a tenth of the disk, or less than 5 GB is free, the oldest go first and the bell says so. Settings, Storage shows what takes the room on the disk. The copies are kept in `backups/snapshots`. A copy missed while the server was off is made when it comes back.
 
-Settings, Data restores the whole database from a copy, or only one note or one discipline, with an Undo. Before a whole restore, Curodav keeps a copy of the data as it is. The same page makes and verifies backups by hand, checks the database's integrity, and exports a full JSON backup, ICS, CSV and VCF files to take elsewhere.
+Settings, Backups restores the whole database from a copy, or only one note or one discipline, with an Undo. Before a whole restore, Curodav keeps a copy of the data as it is. The same page makes a backup by hand. Settings, Data checks the database's integrity and exports a full JSON backup, ICS, CSV and VCF files to take elsewhere; Settings, Storage shows what takes room.
 
-Each copy is checked before it is kept. Once a week Curodav also rehearses a restore: it restores the newest copy into a throw-away folder, checks it whole, starts it on this version and counts what it holds. The Restore check row on Settings, Data shows the last result, with Rehearse now. When the newest copy is older than a day, a rehearsal fails, or the second disk has no recent copy, the bell says so once a day.
+Each copy is checked before it is kept. Once a week Curodav also rehearses a restore: it restores the newest copy into a throw-away folder, checks it whole, starts it on this version and counts what it holds. The Restore check row on Settings, Backups shows the last result, with Rehearse now. When the newest copy is older than a day, a rehearsal fails, or the second disk has no recent copy, the bell says so once a day.
 
 A copy on the same disk as the data is lost with that disk. On a curodav-ctl server, mount a second disk (in `/etc/fstab` with `nofail`), then:
 
@@ -55,12 +55,13 @@ One disk is enough. It protects against mistakes and damaged data, not against t
 
 | Setup | What the snapshots hold |
 |---|---|
-| One disk | Everything in `backups/restic`. Books, music, films, pictures and photos only while a tenth of the disk (at least 5 GB) stays free; otherwise they are left out and Settings, Data says so |
+| One disk | Everything in `backups/restic`. Books, music, films, pictures and photos only while a tenth of the disk (at least 5 GB) stays free; otherwise they are left out and Settings, Backups says so |
 | With a second disk | Everything in `curodav-backups/restic` on that disk; the data's own disk keeps the same without books, music, films, pictures and photos |
 
-Write the password down and keep it off the server, because the snapshots open only with it. Settings, Data, Backup password shows it after you type your account's password. The bell reminds you once a week until you press I wrote it down. On the server:
+Write the password down and keep it off the server, because the snapshots open only with it. Settings, Backups, Backup password shows it after you type your account's password. The bell reminds you once a week until you press I wrote it down. On the server:
 
 ```bash
+sudo curodav-ctl backup now                         # a copy and a snapshot now
 sudo curodav-ctl backup password                    # shows the password
 sudo curodav-ctl backup snapshots                   # the snapshots there are, with their ids
 sudo curodav-ctl backup restore latest --to /mnt/big/curodav-back   # one snapshot into a new folder
@@ -68,7 +69,7 @@ sudo curodav-ctl backup restore latest --to /mnt/big/curodav-back   # one snapsh
 
 A snapshot is made after each scheduled backup. Old ones go by the same rule as the database copies, and once a week Curodav restores the newest database into a throw-away copy and reads part of the stored data back. Problems reach the bell. The first snapshot copies everything and can take hours; Curodav works meanwhile. An empty `CC_RESTIC_BIN=` in the environment file turns them off.
 
-`backup restore` never touches the live data. It writes a new folder laid out like `/srv/curodav/shared/data`, without `secrets.json`. Copy a lost file back from it, or for a whole restore stop Curodav and put the folder in place of the old one, owned by the `curodav` user. API tokens in it are those of the snapshot's day, so look at them in Settings, API access afterwards.
+Settings, Backups, Snapshots lists them. Each one compares with now like a database copy: bring back one note or one discipline, the whole database, or Put into a folder, which restores all of it into `backups/restored/<id>` and tells the bell where. `backup restore` never touches the live data either. It writes a new folder laid out like `/srv/curodav/shared/data`, without `secrets.json`. Copy a lost file back from it, or for a whole restore stop Curodav and put the folder in place of the old one, owned by the `curodav` user. API tokens in it are those of the snapshot's day, so look at them in Settings, API access afterwards.
 
 On a new server with the old second disk, set the disk up again and run `sudo curodav-ctl backup setup --existing`, which asks for the password you wrote down. The snapshots also open without Curodav: `restic -r /mnt/backupdisk/curodav-backups/restic snapshots`.
 

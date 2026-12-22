@@ -15,7 +15,7 @@ Curodav (FastAPI) ──► SQLite database: records and the index of your files
 ```
 
 - Your files are the truth. Notes, books, music, films, pictures and photos are real files in the `files` folder next to the database. The database indexes them and holds the records that are not files: tasks, events, contacts, transactions and tracked titles.
-- Back up the database and the `files` folder and you have everything. Settings, Data does both.
+- Back up the database and the `files` folder and you have everything. Settings, Backups does both.
 - There is no CalDAV server any more. Phones get the calendar and contacts through Curodav Mini.
 
 ## Running it on your own computer
